@@ -18,9 +18,6 @@ import java.util.Set;
 })
 @EnableScheduling
 public class AccountserviceApplication {
-	@Autowired
-	private JustProcessedBalanceChangeEventsProducer producer;
-
 	public static void main(String[] args) {
 		SpringApplication.run(AccountserviceApplication.class, args);
 	}
@@ -30,7 +27,7 @@ public class AccountserviceApplication {
 	@Bean
 	public CommandLineRunner commandLineRunner() {
 		return args -> {
-			producer.unmandatorySend(Set.of("a","b","c"));
+
 
 			System.out.println("Account service started///////////////////////");
 		};
