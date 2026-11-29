@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class UserPrincipal implements UserDetails {
+    private String userId;
     private String username;
     private List<SimpleGrantedAuthority> grantedUserAuthorities;
 
@@ -64,5 +65,11 @@ public class UserPrincipal implements UserDetails {
 
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public UserPrincipal withUserId(final String userId) {
+        this.userId = userId;
+
+        return this;
     }
 }

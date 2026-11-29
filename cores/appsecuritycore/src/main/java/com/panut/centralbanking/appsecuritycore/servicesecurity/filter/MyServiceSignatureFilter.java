@@ -36,7 +36,7 @@ public class MyServiceSignatureFilter implements WebFilter, Ordered {
                         CoreHeaders.USER_AUTHORIZATION_HEADER)
                 .flatMap(body -> {
                     boolean isUserCallRequest = body.isUserCallRequest();
-                    if (!body.headerExists()) {
+                    if (!body.headerExists() || isUserCallRequest) {
                         log.debug("MyServiceSignatureFilter request has no expected header.");
                         return withNoAuthentication(ServiceSecurityContext.emptyContext(),
                                 chain, exchange);

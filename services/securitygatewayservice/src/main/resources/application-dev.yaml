@@ -1,3 +1,31 @@
+server:
+  port: 8073
+
 spring:
   application:
     name: securitygatewayservice
+
+
+  r2dbc:
+    url: r2dbc:mysql://localhost:3306/multicurrency_bank
+    username: root
+    password: a11211121A_
+
+access:
+  expiry:
+    minutes: 15
+
+app:
+  security:
+    core:
+      securityMode: TEST
+
+      mySecretKey: gatewaySecurityService
+      apiKey: apiKey
+      hourOffset: 7
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8500/eureka/

@@ -6,4 +6,5 @@ public class ServiceIds {
     public static final String ACCOUNTSERVICE = "ACCOUNTSERVICE";
     public static final String FXRATESERVICE = "FXRATESERVICE";
     public static final String TRANSACTIONSERVICE = "TRANSACTIONSERVICE";
+    public static final String SECURITYGATEWAYSERVICE = "SECURITYGATEWAYSERVICE";
 }
