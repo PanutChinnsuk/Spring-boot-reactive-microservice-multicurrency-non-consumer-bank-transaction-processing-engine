@@ -1,5 +1,6 @@
 package com.panut.centralbanking.transactionservice.application.transactions.line.service;
 
+import com.panut.centralbanking.transactionservice.application.transactions.line.TransactionLineConnectionFactory;
 import com.panut.centralbanking.transactionservice.application.transactions.line.TransactionLineRepositoryManager;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.create.data.TransactionLineCreateData;
 import com.panut.centralbanking.transactionservice.infrastructure.model.Transaction;
@@ -12,9 +13,12 @@ import java.util.List;
 @Service
 public class TransactionLineCreateService {
     private final TransactionLineRepositoryManager manager;
+    private final TransactionLineConnectionFactory connectionFactory;
 
-    public TransactionLineCreateService(TransactionLineRepositoryManager manager) {
+    public TransactionLineCreateService(TransactionLineRepositoryManager manager,
+                                        TransactionLineConnectionFactory connectionFactory) {
         this.manager = manager;
+        this.connectionFactory = connectionFactory;
     }
 
 
@@ -30,5 +34,10 @@ public class TransactionLineCreateService {
                         .direction(data.getDirection())
                         .ledgerAccountId(data.getLedgerAccountId())
                         .build()).toList());
+    }
+
+    public Mono<List<TransactionLine>> createLinesV2(final Transaction transaction,
+                                    final List<TransactionLineCreateData> datas) {
+        return connectionFactory.multiRowInsert(transaction, datas);
     }
 }

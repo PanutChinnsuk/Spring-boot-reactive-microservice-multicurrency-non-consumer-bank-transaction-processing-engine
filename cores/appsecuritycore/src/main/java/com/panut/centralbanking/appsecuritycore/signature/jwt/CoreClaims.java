@@ -16,6 +16,7 @@ public class CoreClaims {
     public static final String USER_ID_CLAIM = "userId";
     public static final String USER_AUTHORITIES_CLAIM = "userAuthorities";
     public static final String USER_NAME_CLAIM = "username";
+    public static final String VERSION = "version";
 
     public static final String SERVICE_AUTHORITIES_CLAIM = "serviceAuthorities";
 

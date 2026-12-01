@@ -42,6 +42,7 @@ public class JwtService {
                     .claim(CoreClaims.USER_ID_CLAIM, access.getUserId())
                     .claim(CoreClaims.USER_AUTHORITIES_CLAIM, r.getUserRoles())
                     .claim(CoreClaims.USER_NAME_CLAIM, r.getUsername())
+                    .claim(CoreClaims.VERSION, access.getDefaultVersionValue())
                     .signWith(secretKey)
                     .compact();
 

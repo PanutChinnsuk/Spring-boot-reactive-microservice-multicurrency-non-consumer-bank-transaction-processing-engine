@@ -3,8 +3,26 @@ server:
     8080
 
 spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+      health-check-interval-minutes: 1
+      connection-after-failed-backoff-minutes: 5
+      command-timeout-seconds: 3
+      socket-timeout-seconds: 5
+      shutdown-timeout-seconds: 10
+
+      access-expires-minutes: 20
+
   application:
     name: securitygateway
+
+  r2dbc:
+    url: r2dbc:mysql://localhost:3306/multicurrency_bank
+    username: root
+    password: a11211121A_
 
 
 eureka:
@@ -15,8 +33,4 @@ eureka:
       defaultZone: http://localhost:8500/eureka/
 
 
-spring:
-  data:
-    redis:
-      host: localhost
-      port: 6379
+

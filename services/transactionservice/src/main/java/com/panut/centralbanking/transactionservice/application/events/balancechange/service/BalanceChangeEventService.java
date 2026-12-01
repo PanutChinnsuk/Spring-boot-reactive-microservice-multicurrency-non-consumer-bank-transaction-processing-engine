@@ -10,7 +10,6 @@ import com.panut.centralbanking.transactionservice.infrastructure.repository.que
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
 
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -75,6 +74,8 @@ public class BalanceChangeEventService {
     public Flux<BalanceChangeEvent> flush(final Collection<BalanceChangeEvent> events) {
         return manager.saveAll(events);
     }
+
+
 
 
 }
