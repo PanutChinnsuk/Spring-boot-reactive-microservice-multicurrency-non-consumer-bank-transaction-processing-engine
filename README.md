@@ -209,10 +209,5 @@ Rather than treating financial transactions as simple balance updates, the syste
 
 
 
-## Documentation Notes
 
-- Document implemented behavior accurately; identify planned or experimental capabilities separately.
-- Use diagrams where they clarify architecture, data relationships, or transaction workflows.
-- Include representative examples while avoiding real customer data, credentials, secrets, and sensitive operational details.
-- Explain important design decisions and trade-offs, not just what each component does.
 
