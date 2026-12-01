@@ -3,52 +3,53 @@
 
 # Reactive Microservice Multicurrency Non-Consumer Bank Transaction Processing Engine
 
+> **Note:** This project is under active development, and its documentation is being progressively written.
 ---
 
 ## Table of Contents
 
 1. [Overview](#1-overview)
-2. [System Architecture](#2-system-architecture)
-3. [Current Implemented Features](#3-current-implemented-features)
-4. [Customer & Account Registration Workflows](#4-customer--account-registration-workflows)
-   - [4.1 B2B Customer Onboarding](#41-b2b-customer-onboarding)
-   - [4.2 User Registration & Authorization](#42-user-registration--authorization)
-   - [4.3 Account Provisioning](#43-account-provisioning)
-5. [Financial Transaction System](#5-financial-transaction-system)
-   - [5.1 Transaction Types](#51-transaction-types)
-   - [5.2 Same-Currency Transfers](#52-same-currency-transfers)
-   - [5.3 Foreign Exchange Operations](#53-foreign-exchange-operations)
-   - [5.4 Multi-Leg Transaction Processing](#54-multi-leg-transaction-processing)
-   - [5.5 Transaction Approval & Execution](#55-transaction-approval--execution)
-6. [Transaction Processing Pipelines](#6-transaction-processing-pipelines)
-   - [6.1 Registration Pipeline](#61-registration-pipeline)
-   - [6.2 Validation Pipeline](#62-validation-pipeline)
-   - [6.3 Transaction Creation Pipeline](#63-transaction-creation-pipeline)
-   - [6.4 Execution & Ledger Posting Pipeline](#64-execution--ledger-posting-pipeline)
-   - [6.5 Concurrency Control & Worker Coordination](#65-concurrency-control--worker-coordination)
-7. [Financial Ledger & Accounting](#7-financial-ledger--accounting)
-   - [7.1 Double-Entry Bookkeeping](#71-double-entry-bookkeeping)
-   - [7.2 Immutable Ledger Entries](#72-immutable-ledger-entries)
-   - [7.3 Accounting Invariants & Ledger Balancing](#73-accounting-invariants--ledger-balancing)
-8. [Transaction Lifecycle Management](#8-transaction-lifecycle-management)
-   - [8.1 Transaction State Management](#81-transaction-state-management)
-   - [8.2 Cancellation & Reversal Operations](#82-cancellation--reversal-operations)
-   - [8.3 Refund Processing](#83-refund-processing)
-   - [8.4 Overdraft & Balance Shortfall Management](#84-overdraft--balance-shortfall-management)
-9. [Cross-Service Communication & Authorization](#9-cross-service-communication--authorization)
-   - [9.1 Service Identity Management](#91-service-identity-management)
-   - [9.2 JWT-Based Service Authorization](#92-jwt-based-service-authorization)
-   - [9.3 Controller-Level Access Enforcement](#93-controller-level-access-enforcement)
-10. [Data Handling & Database Optimization](#10-data-handling--database-optimization)
-    - [10.1 Database Design](#101-database-design)
-    - [10.2 Data Consistency & Integrity](#102-data-consistency--integrity)
-    - [10.3 Query Optimization](#103-query-optimization)
-    - [10.4 Failure Handling & Data Recovery](#104-failure-handling--data-recovery)
-11. [Internal Libraries & Shared Components](#11-internal-libraries--shared-components)
-12. [Technology Stack](#12-technology-stack)
-13. [Project Structure](#13-project-structure)
-14. [Installation & Local Development](#14-installation--local-development)
-15. [References & Technical Documentation](#15-references--technical-documentation)
+2. [System Architecture](docs/Architecture/SystemArchitecture.md)
+3. [Current Implemented Features](docs/CurrentImplementation/CurrentFeatures.md)
+4. [Customer & Account Registration Workflows](docs/CustomerCases/CustomerCaseOverview.md)
+   - [4.1 B2B Customer Onboarding](docs/CustomerCases/B2BCustomerOnboarding.md)
+   - [4.2 User Registration & Authorization](docs/CustomerCases/UserRegistrationAuthorization.md)
+   - [4.3 Account Provisioning](docs/CustomerCases/AccountProvisioning.md)
+5. [Financial Transaction System](docs/FinancialTransactionSystem/TransactionSystemOverview.md)
+   - [5.1 Transaction Types](docs/FinancialTransactionSystem/TransactionTypes.md)
+   - [5.2 Same-Currency Transfers](docs/FinancialTransactionSystem/SameCurrencyHandling.md)
+   - [5.3 Foreign Exchange Operations](docs/FinancialTransactionSystem/ForeignExchangeHandling.md)
+   - [5.4 Multi-Leg Transaction Processing](docs/FinancialTransactionSystem/MultiLegHandling.md)
+   - [5.5 Transaction Approval & Execution](docs/FinancialTransactionSystem/ApprovalAndExecution.md)
+6. [Transaction Processing Pipelines](docs/TransactionProcessingPipelines/PIpelinesOverview.md)
+   - [6.1 Registration Pipeline](docs/TransactionProcessingPipelines/RegistrationPipeline.md)
+   - [6.2 Validation Pipeline](docs/TransactionProcessingPipelines/ValidationPipeline.md)
+   - [6.3 Transaction Creation Pipeline](docs/TransactionProcessingPipelines/TransactionCreationPipeline.md)
+   - [6.4 Execution & Ledger Posting Pipeline](docs/TransactionProcessingPipelines/ExecutionLedgerPostingPipeline.md)
+   - [6.5 Concurrency Control & Worker Coordination](docs/TransactionProcessingPipelines/ConcurrencyAndWorkers.md)
+7. [Financial Ledger & Accounting](docs/FinancialLedgerAccounting/FinancialOverview.md)
+   - [7.1 Double-Entry Bookkeeping](docs/FinancialLedgerAccounting/EntryBookkeepingHandling.md)
+   - [7.2 Immutable Ledger Entries](docs/FinancialLedgerAccounting/LedgerEntries.md)
+   - [7.3 Accounting Invariants & Ledger Balancing](docs/FinancialLedgerAccounting/InvariantAndBalancingHandling.md)
+8. [Transaction Lifecycle Management](docs/TransactionLifecycleManagement/LifecycleOverview.md)
+   - [8.1 Transaction State Management](docs/TransactionLifecycleManagement/TransactionStateHandling.md)
+   - [8.2 Cancellation & Reversal Operations](docs/TransactionLifecycleManagement/ReversalCancellationHandling.md)
+   - [8.3 Refund Processing](docs/TransactionLifecycleManagement/RefundHandling.md)
+   - [8.4 Overdraft & Balance Shortfall Management](docs/TransactionLifecycleManagement/OverdraftHandling.md)
+9. [Cross-Service Communication & Authorization](docs/CrossServiceCommunicationAuthorization/CrossServiceOverview.md)
+   - [9.1 Service Identity Management](docs/CrossServiceCommunicationAuthorization/ServiceIndentityHandling.md)
+   - [9.2 JWT-Based Service Authorization](docs/CrossServiceCommunicationAuthorization/JWTUsageImplementation.md)
+   - [9.3 Controller-Level Access Enforcement](docs/CrossServiceCommunicationAuthorization/ControllerLevelAccessHandling.md)
+10. [Data Handling & Database Optimization](docs/DataHandlingDatabaseOptimization/DataHandlingOverview.md)
+    - [10.1 Database Design](docs/DataHandlingDatabaseOptimization/DatabaseDesign.md)
+    - [10.2 Data Consistency & Integrity](docs/DataHandlingDatabaseOptimization/ConsistencyIntegrityHandling.md)
+    - [10.3 Query Optimization](docs/DataHandlingDatabaseOptimization/Optimization.md)
+    - [10.4 Failure Handling & Data Recovery](docs/DataHandlingDatabaseOptimization/FailureAndRecoveryHandling.md)
+11. [Internal Libraries & Shared Components](docs/InternalLibrariesSharedComponents/ProjectCoresLibraries.md)
+12. [Technology Stack](docs/TechnologyStack/TechnologyStacks.md)
+13. [Project Structure](docs/ProjectStructure/ProjectStructure.md)
+14. [Installation & Local Development](docs/InstallationLocalDevelopment/LocalDevelopmentOverview.md)
+15. [References & Technical Documentation](docs/ReferencesTechnicalDocumentation/ExtraReferences.md)
 
 ---
 
@@ -64,146 +65,6 @@ Rather than treating financial transactions as simple balance updates, the syste
 
 
 ## 2. System Architecture
-
-
-
-## 3. Current Implemented Features
-
-
-
-## 4. Customer & Account Registration Workflows
-
-### 4.1 B2B Customer Onboarding
-
-
-
-### 4.2 User Registration & Authorization
-
-
-### 4.3 Account Provisioning
-
-
-## 5. Financial Transaction System
-
-### 5.1 Transaction Types
-
-
-
-### 5.2 Same-Currency Transfers
-
-
-
-### 5.3 Foreign Exchange Operations
-
-
-
-### 5.4 Multi-Leg Transaction Processing
-
-
-
-### 5.5 Transaction Approval & Execution
-
-
-## 6. Transaction Processing Pipelines
-
-### 6.1 Registration Pipeline
-
-
-
-### 6.2 Validation Pipeline
-
-
-
-### 6.3 Transaction Creation Pipeline
-
-
-
-### 6.4 Execution & Ledger Posting Pipeline
-
-
-
-### 6.5 Concurrency Control & Worker Coordination
-
-
-
-## 7. Financial Ledger & Accounting
-
-### 7.1 Double-Entry Bookkeeping
-
-
-
-### 7.2 Immutable Ledger Entries
-
-
-### 7.3 Accounting Invariants & Ledger Balancing
-
-
-
-## 8. Transaction Lifecycle Management
-
-### 8.1 Transaction State Management
-
-
-
-### 8.2 Cancellation & Reversal Operations
-
-
-
-### 8.3 Refund Processing
-
-
-
-### 8.4 Overdraft & Balance Shortfall Management
-
-
-
-## 9. Cross-Service Communication & Authorization
-
-### 9.1 Service Identity Management
-
-
-
-### 9.2 JWT-Based Service Authorization
-
-
-
-### 9.3 Controller-Level Access Enforcement
-
-
-## 10. Data Handling & Database Optimization
-
-### 10.1 Database Design
-
-
-
-### 10.2 Data Consistency & Integrity
-
-
-
-### 10.3 Query Optimization
-
-
-### 10.4 Failure Handling & Data Recovery
-
-
-
-## 11. Internal Libraries & Shared Components
-
-
-
-## 12. Technology Stack
-
-
-
-## 13. Project Structure
-
-
-
-## 14. Installation & Local Development
-
-
-
-## 15. References & Technical Documentation
 
 
 
