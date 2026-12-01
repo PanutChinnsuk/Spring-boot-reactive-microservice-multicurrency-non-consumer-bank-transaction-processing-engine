@@ -3,9 +3,6 @@
 
 # Reactive Microservice Multicurrency Non-Consumer Bank Transaction Processing Engine
 
-> A reactive, microservice-oriented financial transaction processing engine designed for non-consumer banking operations, supporting multicurrency transactions, financial ledger management, controlled account provisioning, and orchestrated transaction workflows.
-
-
 ---
 
 ## Table of Contents
@@ -57,6 +54,13 @@
 
 ## 1. Overview
 
+This project was independently undertaken as a personal engineering challenge to push beyond my existing technical capabilities, explore unfamiliar areas of software engineering, and confront complex problems I had never encountered before. It provided an opportunity to deepen my understanding through hands-on problem solving, architectural exploration, and the implementation of a complex financial transaction processing system from the ground up.
+
+The system provides an integrated foundation for customer onboarding, account provisioning, multicurrency transaction processing, financial ledger management, and controlled transaction execution. It is designed around complex financial workflows involving same-currency transfers, foreign exchange operations, multi-leg transactions, internal transfers, and multi-stage approval processes.
+
+Built (Primarily) with **Java, Spring Boot, and Spring WebFlux**, the system emphasizes financial integrity, execution consistency, concurrency safety, and controlled inter-service communication. Its transaction architecture includes immutable ledger entries, double-entry bookkeeping, accounting invariant validations, coordinated processing pipelines, and comprehensive transaction lifecycle management.
+
+Rather than treating financial transactions as simple balance updates, the system models them as structured workflows with explicit validation, execution, accounting, cancellation, and reversal handling. This approach is intended to preserve financial traceability and maintain consistent accounting records across complex transaction scenarios.
 
 
 ## 2. System Architecture
