@@ -1,6 +1,7 @@
 package com.panut.centralbanking.securitygateway.infrastructure.security.redis.property;
 
 
+import io.lettuce.core.*;
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
@@ -17,6 +18,8 @@ public class RedisProperty {
     private int socketTimeoutSeconds;
     private int shutdownTimeoutSeconds;
     private int accessExpiresMinutes;
+    private String host;
+    private int port;
 
 
 
@@ -24,4 +27,31 @@ public class RedisProperty {
         return Duration.ofMinutes(accessExpiresMinutes);
     }
 
+
+    public RedisClient getConnectionClient() {
+        return RedisClient
+                .create(RedisURI.builder()
+                                .withHost(host)
+                                .withPort(port)
+                                .build()
+                );
+    }
+
+    public ClientOptions defaultClientOption() {
+        var timeOut = TimeoutOptions
+                .builder()
+                .fixedTimeout(Duration.ofSeconds(commandTimeoutSeconds))
+                .build();
+        var socket = SocketOptions
+                .builder()
+                .connectTimeout(Duration.ofSeconds(socketTimeoutSeconds))
+                .build();
+
+
+        return ClientOptions
+                .builder()
+                .timeoutOptions(timeOut)
+                .socketOptions(socket)
+                .build();
+    }
 }

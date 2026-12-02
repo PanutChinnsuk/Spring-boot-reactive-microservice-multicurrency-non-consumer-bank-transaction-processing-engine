@@ -46,7 +46,15 @@ public class RedisConnectionService {
 
         return anyReactiveTemplate.opsForValue()
                 .set(key, value, redisProperty.getAccessExpiresMinutesDuration())
-                .then();
+                .then()
+                .onErrorResume(error -> {
+                    log.error("{} : Failed to set data for access, error: {}", LOG_NAME,
+                            error.getLocalizedMessage());
+
+                    return Mono.empty();
+                });
+
+
 
     }
 }

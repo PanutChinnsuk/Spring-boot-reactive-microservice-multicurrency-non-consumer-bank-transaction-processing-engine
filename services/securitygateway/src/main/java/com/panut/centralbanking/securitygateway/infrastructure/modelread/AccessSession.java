@@ -1,6 +1,7 @@
-package com.panut.centralbanking.securitygateway.infrastructure.mapmodel;
+package com.panut.centralbanking.securitygateway.infrastructure.modelread;
 
 import com.panut.centralbanking.appR2dbccore.persistence.VersionedUUIDStringEntity;
+import com.panut.centralbanking.appcore.exceptions.Unauthorized;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -34,5 +35,18 @@ public class AccessSession extends VersionedUUIDStringEntity {
 
         this.revoked = false;
         setInsert();
+    }
+
+    public AccessSession validated(final String comparingUserId,
+                         final Long comparingVersion) {
+        var userIdMatched = this.userId.equals(comparingUserId);
+        var versionMatched = this.getVersion().equals(comparingVersion);
+        var expired = !this.expiresAt.isAfter(LocalDateTime.now());
+
+        if (!userIdMatched || !versionMatched || expired)
+            throw new Unauthorized("Invalid access.");
+
+
+        return this;
     }
 }

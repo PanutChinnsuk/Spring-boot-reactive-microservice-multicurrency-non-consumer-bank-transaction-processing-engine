@@ -1,6 +1,6 @@
 package com.panut.centralbanking.securitygateway.infrastructure.security.redis.template;
 
-import com.panut.centralbanking.securitygateway.infrastructure.mapmodel.AccessSession;
+import com.panut.centralbanking.securitygateway.infrastructure.modelread.AccessSession;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.ReactiveRedisConnectionFactory;

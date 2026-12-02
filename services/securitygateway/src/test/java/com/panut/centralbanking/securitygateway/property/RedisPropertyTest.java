@@ -20,5 +20,7 @@ public class RedisPropertyTest implements IntegrationDevTest {
         Assertions.assertTrue(redisProperty.getShutdownTimeoutSeconds() > 0);
         Assertions.assertTrue(redisProperty.getSocketTimeoutSeconds() > 0);
         Assertions.assertTrue(redisProperty.getAccessExpiresMinutes() > 0);
+        Assertions.assertNotNull(redisProperty.getHost());
+        Assertions.assertTrue(redisProperty.getPort() > 0);
     }
 }

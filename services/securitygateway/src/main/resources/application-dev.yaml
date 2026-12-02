@@ -2,6 +2,9 @@ server:
   port:
     8080
 
+
+
+
 spring:
   data:
     redis:
@@ -23,6 +26,26 @@ spring:
     url: r2dbc:mysql://localhost:3306/multicurrency_bank
     username: root
     password: a11211121A_
+
+
+app:
+  security:
+    rate-limiting:
+      redis:
+        eviction-jitter-seconds: 20
+        life-time-minutes: 5
+
+        api-bandwidth-max: 20
+        api-bandwidth-fill-greedy-minutes: 3
+        api-bandwidth-fill-greedy-per-minutes: 20
+
+
+
+      caffeine:
+        life-time-minutes: 2
+
+    core:
+      apiKey: apiKey
 
 
 eureka:

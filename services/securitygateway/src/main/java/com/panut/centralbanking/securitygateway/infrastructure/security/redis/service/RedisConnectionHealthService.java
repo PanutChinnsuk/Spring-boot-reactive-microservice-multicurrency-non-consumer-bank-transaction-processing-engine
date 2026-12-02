@@ -1,6 +1,7 @@
 package com.panut.centralbanking.securitygateway.infrastructure.security.redis.service;
 
 import com.panut.centralbanking.securitygateway.infrastructure.security.redis.property.RedisProperty;
+import io.lettuce.core.RedisConnectionException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.RedisConnectionFailureException;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -41,7 +42,7 @@ public class RedisConnectionHealthService {
                     .get("health");
             log.info("{} : Attempted redis connection", LOG_NAME);
             setUp();
-        }catch (RedisConnectionFailureException e) {
+        }catch (RedisConnectionFailureException | RedisConnectionException e) {
             setDown();
             log.info("{} : Failed redis connection, error: {}", LOG_NAME,
                     e.getLocalizedMessage());
