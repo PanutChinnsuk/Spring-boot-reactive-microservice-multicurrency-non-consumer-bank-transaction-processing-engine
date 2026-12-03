@@ -1,0 +1,207 @@
+SET FOREIGN_KEY_CHECKS = 0;
+
+
+
+CREATE TABLE IF NOT EXISTS `transactions` (
+  `id` varchar(255) NOT NULL,
+  `type` varchar(45) NOT NULL,
+  `status` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `version` bigint NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `id_UNIQUE` (`id`)
+);
+
+LOCK TABLES `transactions` WRITE;
+
+INSERT IGNORE INTO `transactions` VALUES ('TEST','TRANSFER','PENDING','2026-11-05 11:18:14',0),('TEST_ASSET_EXPENSE','ASSET_EXPENSE','PENDING','2026-11-05 11:18:14',228),('TEST_AUTHORIZED_ASSET_EXPENSE','ASSET_EXPENSE','AUTHORIZED','2026-11-05 11:18:14',88),('TEST_AUTHORIZED_NO_ASSET_EXPENSE','TRANSFER','AUTHORIZED','2026-11-05 11:18:14',89),('TEST_AUTHORIZED_OVERDRAFTED','OVERDRAFT_PAYMENT','AUTHORIZED','2026-11-05 11:18:14',0),('TEST_CANCEL_HAS_EVERYTHING','TRANSFER','PENDING_POSTED','2026-11-05 11:18:14',0),('TEST_CANCEL_NO_PROCESSED_EVENT','TRANSFER','PENDING_POSTED','2026-11-05 11:18:14',6),('TEST_CANCEL_PROCESSED_EVENT','TRANSFER','PENDING_POSTED','2026-11-05 11:18:14',0),('TEST_CANCEL_PROCESSED_WITH_OVERDRAFT_CONTENT','TRANSFER','PENDING_POSTED','2026-11-05 11:18:14',0),('TEST_EMPTY','TRANSFER','PENDING','2026-11-05 11:18:14',0),('TEST_EMPTY_OVERDRAFT','OVERDRAFT_PAYMENT','PENDING','2026-11-05 11:18:14',0),('TEST_EMPTY_PENDING_AUTHORIZED','TRANSFER','PENDING_AUTHORIZED','2026-11-05 11:18:14',8),('TEST_EMPTY_PENDING_POSTED','TRANSFER','PENDING_POSTED','2026-11-05 11:18:14',8),('TEST_NO_ASSET_EXPENSE','TRANSFER','PENDING','2026-11-05 11:18:14',232),('TEST_OVERDRAFTED','OVERDRAFT_PAYMENT','PENDING','2026-11-05 11:18:14',0),('TEST_REVERSED_OF_TEST_EMPTY','TRANSFER','PENDING','2026-11-05 11:18:14',50),('TEST_SETTLED','TRANSFER','POSTED','2026-11-05 11:18:14',0),('TEST_SETTLED_WITH_FX_RATE_ID','TRANSFER','POSTED','2026-11-05 11:18:14',0),('TEST2','TRANSFER','PENDING','2026-11-05 11:18:14',0);
+
+UNLOCK TABLES;
+
+
+
+CREATE TABLE IF NOT EXISTS `transaction_balance_change_events` (
+  `id` varchar(255) NOT NULL,
+  `account_id` varchar(255) NOT NULL,
+  `amount` decimal(19,4) NOT NULL,
+  `balance_impact` varchar(45) NOT NULL,
+  `balance_change_type` varchar(45) NOT NULL,
+  `status` varchar(45) NOT NULL,
+  `transaction_id` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `blacklist_expires_at` timestamp NULL DEFAULT NULL,
+  `applying_expires_at` timestamp NULL DEFAULT NULL,
+  `version` bigint NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idtransaction_balance_change_events_UNIQUE` (`id`),
+  KEY `fk_transaction_balance_change_events_account_id_idx` (`account_id`),
+  KEY `fk_transaction_balance_change_events_transaction_id_idx` (`transaction_id`),
+  CONSTRAINT `fk_transaction_balance_change_events_account_id` FOREIGN KEY (`account_id`) REFERENCES `accounts` (`id`),
+  CONSTRAINT `fk_transaction_balance_change_events_transaction_id` FOREIGN KEY (`transaction_id`) REFERENCES `transactions` (`id`)
+);
+
+LOCK TABLES `transaction_balance_change_events` WRITE;
+
+INSERT IGNORE INTO `transaction_balance_change_events` VALUES ('TEST1','TEST',1.0000,'DEDUCT','BALANCE','PENDING','TEST','2026-10-18 15:19:33','2026-11-19 04:21:22','2026-11-19 04:21:22',18),('TEST10','TEST',4.0000,'ADD','RESERVE','COMPLETED','TEST_CANCEL_PROCESSED_EVENT','2026-10-18 15:19:33','2026-11-19 04:21:22','2026-11-19 04:21:22',0),('TEST11','TEST2',3.0000,'ADD','BALANCE','PENDING','TEST_CANCEL_PROCESSED_EVENT','2026-10-18 15:19:33','2026-11-19 04:21:22','2026-11-19 04:21:22',0),('TEST12','TEST2',1.0000,'ADD','BALANCE','COMPLETED','TEST_CANCEL_PROCESSED_EVENT','2026-10-18 15:19:33','2026-11-19 04:21:22','2026-11-19 04:21:22',0),('TEST13','TEST',10.0000,'DEDUCT','OVERDRAFTED','COMPLETED','TEST_CANCEL_PROCESSED_WITH_OVERDRAFT_CONTENT','2026-10-18 15:19:33','2026-11-19 04:21:22','2026-11-19 04:21:22',0),('TEST14','TEST2',10.0000,'ADD','BALANCE','PENDING','TEST_CANCEL_PROCESSED_WITH_OVERDRAFT_CONTENT','2026-10-18 15:19:33','2026-11-19 04:21:22','2026-11-19 04:21:22',0),('TEST15','TEST',50.0000,'DEDUCT','BALANCE','COMPLETED','TEST_CANCEL_HAS_EVERYTHING','2026-10-18 15:19:33','2026-10-18 15:19:33','2026-11-19 04:21:22',0),('TEST16','TEST',50.0000,'ADD','RESERVE','COMPLETED','TEST_CANCEL_HAS_EVERYTHING','2026-10-18 15:19:33','2026-10-18 15:19:33','2026-11-19 04:21:22',0),('TEST17','TEST',50.0000,'DEDUCT','OVERDRAFTED','COMPLETED','TEST_CANCEL_HAS_EVERYTHING','2026-10-18 15:19:33','2026-10-18 15:19:33','2026-11-19 04:21:22',0),('TEST18','TEST2',100.0000,'ADD','BALANCE','COMPLETED','TEST_CANCEL_HAS_EVERYTHING','2026-10-18 15:19:33','2026-10-18 15:19:33','2026-11-19 04:21:22',0),('TEST19','INTERNAL',10.0000,'ADD','RESERVE','COMPLETED','TEST_CANCEL_HAS_EVERYTHING','2026-10-18 15:19:33','2026-10-18 15:19:33','2026-11-19 04:21:22',0),('TEST2','TEST2',1.0000,'ADD','BALANCE','PENDING','TEST','2026-10-18 15:19:33','2026-11-19 04:21:22','2026-11-19 04:21:22',18),('TEST20','INTERNAL2',10.0000,'DEDUCT','RESERVE','COMPLETED','TEST_CANCEL_HAS_EVERYTHING','2026-10-18 15:19:33','2026-10-18 15:19:33','2026-11-19 04:21:22',0),('TEST21','TEST2',5.0000,'ADD','OVERDRAFTED','COMPLETED','TEST_CANCEL_HAS_EVERYTHING','2026-10-18 15:19:33','2026-10-18 15:19:33','2026-11-19 04:21:22',0),('TEST22','TEST2',5.0000,'ADD','RESERVE','COMPLETED','TEST_CANCEL_HAS_EVERYTHING','2026-10-18 15:19:33','2026-10-18 15:19:33','2026-11-19 04:21:22',0),('TEST23','TEST2',10.0000,'DEDUCT','RESERVE','COMPLETED','TEST_CANCEL_HAS_EVERYTHING','2026-10-18 15:19:33','2026-10-18 15:19:33','2026-11-19 04:21:22',0),('TEST24','TEST_EMPTY',10.0000,'ADD','RESERVE','COMPLETED','TEST_CANCEL_HAS_EVERYTHING','2026-10-18 15:19:33','2026-10-18 15:19:33','2026-11-19 04:21:22',0),('TEST25','TEST_EMPTY',5.0000,'DEDUCT','RESERVE','COMPLETED','TEST_CANCEL_HAS_EVERYTHING','2026-10-18 15:19:33','2026-10-18 15:19:33','2026-11-19 04:21:22',0),('TEST26','TEST',7.0000,'ADD','RESERVE','PENDING','TEST_CANCEL_HAS_EVERYTHING','2026-10-18 15:19:33','2026-10-18 15:19:33','2026-11-19 04:21:22',0),('TEST27','TEST',5.0000,'DEDUCT','BALANCE','PENDING','TEST_CANCEL_HAS_EVERYTHING','2026-10-18 15:19:33','2026-10-18 15:19:33','2026-11-19 04:21:22',0),('TEST28','TEST2',12.0000,'ADD','OVERDRAFTED','PENDING','TEST_CANCEL_HAS_EVERYTHING','2026-10-18 15:19:33','2026-10-18 15:19:33','2026-11-19 04:21:22',0),('TEST3','TEST',1.0000,'DEDUCT','BALANCE','PENDING','TEST2','2026-10-18 15:19:33','2026-11-19 04:21:22','2026-11-19 04:21:22',18),('TEST4','TEST2',1.0000,'ADD','BALANCE','PENDING','TEST2','2026-10-18 15:19:33','2026-11-19 04:21:22','2026-11-19 04:21:22',18),('TEST5','TEST',50.0000,'DEDUCT','OVERDRAFTED','PENDING','TEST_EMPTY_OVERDRAFT','2026-10-18 15:19:33','2026-11-19 04:21:22','2026-11-19 04:21:22',23),('TEST6','TEST',2.0000,'DEDUCT','RESERVE','PENDING','TEST_CANCEL_NO_PROCESSED_EVENT','2026-10-18 15:19:33','2026-11-19 04:21:22','2026-11-19 04:21:22',6),('TEST7','TEST2',2.0000,'ADD','BALANCE','PENDING','TEST_CANCEL_NO_PROCESSED_EVENT','2026-10-18 15:19:33','2026-11-19 04:21:22','2026-11-19 04:21:22',6),('TEST8','TEST',4.0000,'DEDUCT','BALANCE','COMPLETED','TEST_CANCEL_PROCESSED_EVENT','2026-10-18 15:19:33','2026-11-19 04:21:22','2026-11-19 04:21:22',0),('TEST9','TEST',4.0000,'DEDUCT','RESERVE','COMPLETED','TEST_CANCEL_PROCESSED_EVENT','2026-10-18 15:19:33','2026-11-19 04:21:22','2026-11-19 04:21:22',0);
+
+UNLOCK TABLES;
+
+
+
+
+CREATE TABLE IF NOT EXISTS `transaction_ledger_accounts` (
+  `id` varchar(255) NOT NULL,
+  `ledger_type` varchar(255) NOT NULL,
+  `code` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `id_UNIQUE` (`id`),
+  UNIQUE KEY `code_UNIQUE` (`code`)
+);
+
+LOCK TABLES `transaction_ledger_accounts` WRITE;
+
+INSERT IGNORE INTO `transaction_ledger_accounts` VALUES ('Default2','LIABILITY','FX_TRANSFER','FX_TRANSFER','2026-10-18 07:25:29'),('Default3','EXPENSE','EXPENSE_TRANSFER','EXPENSE_TRANSFER','2026-10-18 07:25:29'),('Default4','ASSET','ASSET_TRANSFER','ASSET_TRANSFER','2026-10-18 07:25:29'),('DefaultIdWhatever','LIABILITY','COMMON_TRANSFER','COMMON_TRANSFER','2026-10-18 07:25:29'),('TEST','LIABILITY','TEST','TEST','2026-10-18 07:25:29'),('TEST_ASSET','ASSET','TEST_ASSET','TEST_ASSET','2026-11-23 00:48:59'),('TEST_EXPENSE','EXPENSE','TEST_EXPENSE','TEST_EXPENSE','2026-11-23 00:48:59'),('TEST_FLYWAY','LIABILITY','TEST_NO_ASSET_EXPENSE2','TEST_NO_ASSET_EXPENSE2','2026-11-23 00:48:59'),('TEST_NO_ASSET_EXPENSE','LIABILITY','TEST_NO_ASSET_EXPENSE','TEST_NO_ASSET_EXPENSE','2026-11-23 00:48:59');
+
+UNLOCK TABLES;
+
+
+
+CREATE TABLE IF NOT EXISTS `transaction_lines` (
+  `id` varchar(255) NOT NULL,
+  `transaction_id` varchar(255) NOT NULL,
+  `account_id` varchar(255) NOT NULL,
+  `direction` varchar(45) NOT NULL,
+  `based_amount` decimal(19,4) NOT NULL,
+  `converted_amount` decimal(19,4) NOT NULL,
+  `ledger_account_id` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `id_UNIQUE` (`id`),
+  KEY `fk_transaction_lines_transaction_id_idx` (`transaction_id`),
+  KEY `fk_transaction_lines_account_id_idx` (`account_id`),
+  KEY `fk_transaction_lines_ledger_account_id_idx` (`ledger_account_id`),
+  CONSTRAINT `fk_transaction_lines_account_id` FOREIGN KEY (`account_id`) REFERENCES `accounts` (`id`),
+  CONSTRAINT `fk_transaction_lines_ledger_account_id` FOREIGN KEY (`ledger_account_id`) REFERENCES `transaction_ledger_accounts` (`id`),
+  CONSTRAINT `fk_transaction_lines_transaction_id` FOREIGN KEY (`transaction_id`) REFERENCES `transactions` (`id`)
+);
+
+
+LOCK TABLES `transaction_lines` WRITE;
+
+INSERT IGNORE INTO `transaction_lines` VALUES ('TEST','TEST_NO_ASSET_EXPENSE','TEST','DEBIT',1.0000,1.0000,'DefaultIdWhatever'),('TEST_28','TEST_AUTHORIZED_OVERDRAFTED','TEST','DEBIT_OVERDRAFT',5.0000,5.0000,'DefaultIdWhatever'),('TEST_29','TEST_AUTHORIZED_OVERDRAFTED','TEST2','CREDIT',5.0000,5.0000,'DefaultIdWhatever'),('TEST10','TEST2','TEST2','CREDIT',1.0000,1.0000,'DefaultIdWhatever'),('TEST11','TEST_AUTHORIZED_ASSET_EXPENSE','TEST','CREDIT',1.0000,1.0000,'Default3'),('TEST12','TEST_AUTHORIZED_ASSET_EXPENSE','TEST','CREDIT',1.0000,1.0000,'Default3'),('TEST13','TEST_AUTHORIZED_ASSET_EXPENSE','TEST2','DEBIT',2.0000,2.0000,'Default3'),('TEST14','TEST_AUTHORIZED_NO_ASSET_EXPENSE','TEST','DEBIT',1.0000,1.0000,'DefaultIdWhatever'),('TEST15','TEST_AUTHORIZED_NO_ASSET_EXPENSE','TEST','DEBIT',1.0000,1.0000,'DefaultIdWhatever'),('TEST16','TEST_AUTHORIZED_NO_ASSET_EXPENSE','TEST2','CREDIT',2.0000,2.0000,'DefaultIdWhatever'),('TEST17','TEST_SETTLED','TEST','DEBIT',1.0000,1.0000,'DefaultIdWhatever'),('TEST18','TEST_SETTLED','TEST','DEBIT',1.0000,1.0000,'DefaultIdWhatever'),('TEST19','TEST_SETTLED','TEST2','CREDIT',2.0000,2.0000,'DefaultIdWhatever'),('TEST2','TEST_NO_ASSET_EXPENSE','TEST2','CREDIT',2.0000,2.0000,'DefaultIdWhatever'),('TEST20','TEST_SETTLED','INTERNAL','CLEARING_CREDIT',5.0000,5.0000,'DefaultIdWhatever'),('TEST21','TEST_SETTLED','INTERNAL2','CLEARING_DEBIT',5.0000,5.0000,'DefaultIdWhatever'),('TEST22','TEST_SETTLED_WITH_FX_RATE_ID','TEST','DEBIT',5.0000,5.0000,'DefaultIdWhatever'),('TEST23','TEST_SETTLED_WITH_FX_RATE_ID','TEST2','CREDIT',5.0000,5.0000,'DefaultIdWhatever'),('TEST24','TEST_SETTLED_WITH_FX_RATE_ID','INTERNAL','CLEARING_DEBIT',50.0000,50.0000,'DefaultIdWhatever'),('TEST25','TEST_SETTLED_WITH_FX_RATE_ID','INTERNAL2','CLEARING_CREDIT',50.0000,50.0000,'DefaultIdWhatever'),('TEST26','TEST_OVERDRAFTED','TEST','DEBIT_OVERDRAFT',5.0000,5.0000,'DefaultIdWhatever'),('TEST27','TEST_OVERDRAFTED','TEST2','CREDIT',5.0000,5.0000,'DefaultIdWhatever'),('TEST3','TEST_ASSET_EXPENSE','TEST','CREDIT',1.0000,1.0000,'Default3'),('TEST4','TEST_ASSET_EXPENSE','TEST2','DEBIT',2.0000,2.0000,'Default4'),('TEST5','TEST_NO_ASSET_EXPENSE','TEST','DEBIT',1.0000,1.0000,'DefaultIdWhatever'),('TEST6','TEST_ASSET_EXPENSE','TEST','CREDIT',1.0000,1.0000,'Default3'),('TEST7','TEST','TEST','DEBIT',1.0000,1.0000,'DefaultIdWhatever'),('TEST8','TEST','TEST2','CREDIT',1.0000,1.0000,'DefaultIdWhatever'),('TEST9','TEST2','TEST','DEBIT',1.0000,1.0000,'DefaultIdWhatever');
+
+UNLOCK TABLES;
+
+
+
+CREATE TABLE IF NOT EXISTS `transaction_multi_fx_contents` (
+  `id` varchar(255) NOT NULL,
+  `transaction_id` varchar(255) NOT NULL,
+  `fx_rate_id` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_transaction_multi_fx_contents_transaction_id_idx` (`transaction_id`),
+  KEY `fk_transaction_multi_fx_contents_fx_rate_id_idx` (`fx_rate_id`),
+  CONSTRAINT `fk_transaction_multi_fx_contents_fx_rate_id` FOREIGN KEY (`fx_rate_id`) REFERENCES `fx_rates` (`id`),
+  CONSTRAINT `fk_transaction_multi_fx_contents_transaction_id` FOREIGN KEY (`transaction_id`) REFERENCES `transactions` (`id`)
+);
+
+LOCK TABLES `transaction_multi_fx_contents` WRITE;
+
+INSERT IGNORE INTO `transaction_multi_fx_contents` VALUES ('223fbe9a-82bf-450d-868c-2f3e18e261e5','49cf36e8-216f-495b-b509-380e5879efe5','TEST'),('3901f5fd-8b6d-4a01-9a1c-8414340f2c39','efa5c018-b4aa-4f9c-9eeb-e1d0888b43fd','TEST'),('cb42755c-599c-472f-9675-176fa28882ec','72f8cbc3-6b88-45d8-b717-3759154e5121','TEST'),('e62caaa7-9aa6-4a87-8163-5cd2195276e4','3843c998-e01d-4b7b-9281-756738ee8b92','TEST');
+
+UNLOCK TABLES;
+
+
+CREATE TABLE IF NOT EXISTS `transaction_multi_fx_direction_contents` (
+  `id` varchar(255) NOT NULL,
+  `transaction_id` varchar(255) NOT NULL,
+  `transaction_line_id` varchar(255) NOT NULL,
+  `fx_direction` varchar(45) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `id_UNIQUE` (`id`),
+  KEY `fk_transaction_multi_fx_direction_contents_transaction_line_idx` (`transaction_line_id`),
+  KEY `fk_transaction_multi_fx_direction_contents_transaction_id_idx` (`transaction_id`),
+  CONSTRAINT `fk_transaction_multi_fx_direction_contents_transaction_id` FOREIGN KEY (`transaction_id`) REFERENCES `transactions` (`id`),
+  CONSTRAINT `fk_transaction_multi_fx_direction_contents_transaction_line_id` FOREIGN KEY (`transaction_line_id`) REFERENCES `transaction_lines` (`id`)
+);
+
+LOCK TABLES `transaction_multi_fx_direction_contents` WRITE;
+
+INSERT IGNORE INTO `transaction_multi_fx_direction_contents` VALUES ('0c38260f-26ee-4080-a6a5-f0708c84a3ad','55021f47-4d43-4ff5-afbc-fff7dce2bf0b','15389136-03f3-4d58-9b29-ca4ceeac2473','ASK'),('121024f3-a32a-4738-8d9e-bb914af6269b','55021f47-4d43-4ff5-afbc-fff7dce2bf0b','6d6956b4-ce16-4806-8a27-d740c3686eba','ASK'),('1276655f-5d64-480f-9368-2675a9446395','7bf7a00a-3218-42c1-88d0-64b1d480f6ac','e6e24ddb-bbd1-4eb6-a756-809e08a405de','ASK'),('1847642e-cb52-4cf6-a7b2-4a1011a6b5c2','0661cf52-9547-4d66-9d6a-61c20c8198ee','3550b82c-8ade-4927-966a-8c8f5639ac4b','ASK'),('4d6eb104-1fce-4425-baf1-f6b6d12b5f51','7bf7a00a-3218-42c1-88d0-64b1d480f6ac','1c0061a8-3d89-49c7-9937-298260395374','ASK'),('502ed64b-9127-47c2-889b-40ec04592929','b51038fc-ea00-4073-9733-185e5bcb6519','7af3a93d-0420-44a6-a271-9a32c69c71a1','BID'),('5bb83161-6826-4efa-a2f2-b9d764d2047d','7bf7a00a-3218-42c1-88d0-64b1d480f6ac','690667f6-17b9-40bc-bc09-307ab0cbaed1','ASK'),('618bb14b-ae9a-4832-a772-d88efeec586e','0661cf52-9547-4d66-9d6a-61c20c8198ee','8defc6c7-96ec-4655-b0a6-5f28a01118a3','ASK'),('70f58524-8047-4365-bc3d-f53424b53c13','b51038fc-ea00-4073-9733-185e5bcb6519','b4da9054-caea-439f-9cf6-18c61855b6c9','BID'),('85615987-5216-450a-be6f-78bb88acbe56','7bf7a00a-3218-42c1-88d0-64b1d480f6ac','c4906abd-8dc1-452d-a1ef-e93b1e329d7c','ASK'),('94309552-1d53-41fc-aefe-84a25ee67705','7bf7a00a-3218-42c1-88d0-64b1d480f6ac','30813529-6881-4459-8504-9b4be3406dfe','ASK'),('970bc872-7795-4676-b465-28eff1aad347','55021f47-4d43-4ff5-afbc-fff7dce2bf0b','47e03ebc-700b-44ee-8d18-0d67b9f37d41','ASK'),('9d3c78d6-2f3b-4d9d-808c-070917df7e38','7bf7a00a-3218-42c1-88d0-64b1d480f6ac','29568ed6-2c5f-4ffc-a3bd-dd8e95faf576','BID'),('aa4685e4-93a4-496b-bbb1-cb94dfdf10b5','55021f47-4d43-4ff5-afbc-fff7dce2bf0b','b6a62df8-6fce-4043-855a-005ad44f1511','ASK'),('b596423c-3713-4694-9574-cd7579c07bcf','55021f47-4d43-4ff5-afbc-fff7dce2bf0b','52b9d99a-a298-4ae9-b4c7-cefef37c2b7c','ASK'),('be44804d-2bb7-461a-82e2-1ef657cba0c1','7bf7a00a-3218-42c1-88d0-64b1d480f6ac','eef25d9a-ec0c-4fee-9a75-cb4d6619d733','ASK'),('bf70a4ae-6758-4fd7-a788-d0f9a2064ed2','55021f47-4d43-4ff5-afbc-fff7dce2bf0b','fc7cbf17-bb98-4124-8af8-d8cf062f926c','ASK'),('d90341fc-8bbe-4157-9eeb-49d99698c6eb','0661cf52-9547-4d66-9d6a-61c20c8198ee','109ec8f2-57d1-4ef3-b45b-a7e004ca4834','ASK'),('e0b04219-d424-47e0-860b-ffc6e08b0f70','7bf7a00a-3218-42c1-88d0-64b1d480f6ac','aaddd6b9-eb13-4a7e-a3c9-c5b9b04fc4bf','ASK'),('e6cbed68-df19-4d70-a2c2-842742aee5d8','7bf7a00a-3218-42c1-88d0-64b1d480f6ac','09a92e8f-b727-4c7d-8113-618f418c8743','ASK'),('f6f5dacd-53d7-4245-a2c0-72123b82f6e5','7bf7a00a-3218-42c1-88d0-64b1d480f6ac','8b214ba5-7c8f-42b4-b9f9-f9c625226c4e','ASK');
+
+UNLOCK TABLES;
+
+CREATE TABLE IF NOT EXISTS `transaction_overdraft_content` (
+  `id` varchar(255) NOT NULL,
+  `transaction_id` varchar(255) NOT NULL,
+  `overdraft_id` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `id_UNIQUE` (`id`),
+  KEY `fk_transaction_overdraft_content_transaction_id_idx` (`transaction_id`),
+  KEY `fk_transaction_overdraft_content_overdraft_id_idx` (`overdraft_id`),
+  CONSTRAINT `fk_transaction_overdraft_content_overdraft_id` FOREIGN KEY (`overdraft_id`) REFERENCES `account_overdrafts` (`id`),
+  CONSTRAINT `fk_transaction_overdraft_content_transaction_id` FOREIGN KEY (`transaction_id`) REFERENCES `transactions` (`id`)
+);
+
+
+LOCK TABLES `transaction_overdraft_content` WRITE;
+
+INSERT IGNORE INTO `transaction_overdraft_content` VALUES ('TEST','TEST_EMPTY_OVERDRAFT','TEST_EMPTY'),('TEST2','TEST_EMPTY_OVERDRAFT','TEST_EMPTY2'),('TEST3','TEST_CANCEL_PROCESSED_WITH_OVERDRAFT_CONTENT','TEST_EMPTY'),('TEST4','TEST_CANCEL_PROCESSED_WITH_OVERDRAFT_CONTENT','TEST_EMPTY2'),('TEST5','TEST_CANCEL_HAS_EVERYTHING','TEST_EMPTY'),('TEST6','TEST_CANCEL_HAS_EVERYTHING','TEST_EMPTY2');
+
+UNLOCK TABLES;
+
+
+
+
+CREATE TABLE IF NOT EXISTS `transaction_profiles` (
+  `id` varchar(255) NOT NULL,
+  `fx_direction` varchar(45) NOT NULL,
+  `fx_rate_id` varchar(255) DEFAULT NULL,
+  `posted_at` timestamp NULL DEFAULT NULL,
+  `reversed_of_transaction_id` varchar(255) DEFAULT NULL,
+  `version` bigint NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `transaction_id_UNIQUE` (`id`),
+  UNIQUE KEY `reversed_of_transaction_id_UNIQUE` (`reversed_of_transaction_id`),
+  KEY `fk_transaction_profiles_fx_rate_id_idx` (`fx_rate_id`),
+  KEY `fk_transaction_profiles_reversed_of_transaction_id_optional_idx` (`reversed_of_transaction_id`),
+  CONSTRAINT `fk_transaction_profiles_fx_rate_id` FOREIGN KEY (`fx_rate_id`) REFERENCES `fx_rates` (`id`),
+  CONSTRAINT `fk_transaction_profiles_reversed_of_transaction_id_optional` FOREIGN KEY (`reversed_of_transaction_id`) REFERENCES `transactions` (`id`),
+  CONSTRAINT `fk_transaction_profiles_transaction_id` FOREIGN KEY (`id`) REFERENCES `transactions` (`id`)
+);
+
+
+
+LOCK TABLES `transaction_profiles` WRITE;
+
+INSERT IGNORE INTO `transaction_profiles` VALUES ('TEST','NONE',NULL,NULL,NULL,0),('TEST_ASSET_EXPENSE','NONE',NULL,NULL,NULL,0),('TEST_AUTHORIZED_ASSET_EXPENSE','NONE',NULL,NULL,NULL,0),('TEST_AUTHORIZED_NO_ASSET_EXPENSE','NONE',NULL,NULL,NULL,0),('TEST_AUTHORIZED_OVERDRAFTED','NONE',NULL,NULL,NULL,0),('TEST_CANCEL_HAS_EVERYTHING','NONE',NULL,NULL,NULL,0),('TEST_CANCEL_NO_PROCESSED_EVENT','NONE',NULL,NULL,NULL,0),('TEST_CANCEL_PROCESSED_EVENT','NONE',NULL,NULL,NULL,0),('TEST_CANCEL_PROCESSED_WITH_OVERDRAFT_CONTENT','NONE',NULL,NULL,NULL,0),('TEST_EMPTY_PENDING_POSTED','NONE',NULL,NULL,NULL,0),('TEST_NO_ASSET_EXPENSE','NONE',NULL,NULL,NULL,0),('TEST_OVERDRAFTED','NONE',NULL,NULL,NULL,0),('TEST_REVERSED_OF_TEST_EMPTY','NONE',NULL,NULL,'TEST_EMPTY',0),('TEST_SETTLED','BID',NULL,NULL,NULL,0),('TEST_SETTLED_WITH_FX_RATE_ID','NONE','TEST',NULL,NULL,0),('TEST2','NONE',NULL,NULL,NULL,0);
+
+UNLOCK TABLES;
+
+
+
+CREATE TABLE IF NOT EXISTS `transaction_service_workers` (
+  `id` varchar(255) NOT NULL,
+  `worker_name` varchar(100) NOT NULL,
+  `last_worked` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `version` bigint NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `id_UNIQUE` (`id`),
+  UNIQUE KEY `worker_name_UNIQUE` (`worker_name`)
+);
+
+LOCK TABLES `transaction_service_workers` WRITE;
+
+INSERT IGNORE INTO `transaction_service_workers` VALUES ('Default','TRANSACTION','2026-11-19 05:50:40',3);
+
+UNLOCK TABLES;
+
+
+
+
+
+
+
+
+SET FOREIGN_KEY_CHECKS = 1;

@@ -19,6 +19,9 @@ public class RedisRateLimitingPropertyTest implements IntegrationDevTest {
         Assertions.assertTrue(property.getApiBandwidthFillGreedyMinutes() > 0);
         Assertions.assertTrue(property.getApiBandwidthFillGreedyPerMinutes() > 0);
         Assertions.assertTrue(property.getLifeTimeMinutes() > 0);
+        Assertions.assertTrue(property.getEvictionJitterSeconds() > 0);
+
+
 
     }
 }

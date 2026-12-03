@@ -7,6 +7,7 @@ import org.springframework.data.redis.RedisConnectionFailureException;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Mono;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -79,6 +80,13 @@ public class RedisConnectionHealthService {
         var isDown = !isStatusUp();
 
         return isDuringFailure || isDown;
+    }
+
+
+    public Mono<Boolean> isDuringConnectionFailureStartMono() {
+        return Mono.defer(() -> {
+            return Mono.just(isDuringConnectionFailure());
+        });
     }
 
 }

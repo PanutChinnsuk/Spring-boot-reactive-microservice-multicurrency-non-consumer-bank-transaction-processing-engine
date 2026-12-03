@@ -10,8 +10,10 @@ import java.util.List;
 import java.util.Objects;
 
 public class UserPrincipal implements UserDetails {
+    private String sessionId;
     private String userId;
     private String username;
+    private Long version;
     private List<SimpleGrantedAuthority> grantedUserAuthorities;
 
 
@@ -21,10 +23,11 @@ public class UserPrincipal implements UserDetails {
                 .toList();
     }
 
-    public UserPrincipal(List<String> userAuthorities,
+    public UserPrincipal(final List<String> userAuthorities,
                          String username) {
         Objects.requireNonNull(userAuthorities);
         Objects.requireNonNull(username);
+        Objects.requireNonNull(sessionId);
         toGrantedAuthority(userAuthorities);
         this.username = username;
     }
@@ -71,5 +74,35 @@ public class UserPrincipal implements UserDetails {
         this.userId = userId;
 
         return this;
+    }
+
+    public UserPrincipal withSessionId(final String sessionId) {
+        this.sessionId = sessionId;
+
+        return this;
+    }
+
+    public UserPrincipal withVersion(final Long version) {
+        this.version = version;
+
+        return this;
+    }
+
+
+
+    public List<SimpleGrantedAuthority> getGrantedUserAuthorities() {
+        return grantedUserAuthorities;
+    }
+
+    public String getSessionId() {
+        return sessionId;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public Long getVersion() {
+        return version;
     }
 }

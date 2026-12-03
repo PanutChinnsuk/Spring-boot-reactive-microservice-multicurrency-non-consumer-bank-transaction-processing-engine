@@ -49,9 +49,24 @@ public class CoreClaims {
         return listOf;
     }
 
+    public static String getId(Claims validatedClaim) {
+        String value = validatedClaim.getId();
+        if (value == null) throwClaimNotFound("Id");
+
+        return value;
+    }
+
     public static String getValue(Claims validatedClaim,
                                   String claim) {
         String value = validatedClaim.get(claim, String.class);
+        if (value == null) throwClaimNotFound(claim);
+
+        return value;
+    }
+
+    public static Long getLongValue(Claims validatedClaim,
+                                  String claim) {
+        Long value = validatedClaim.get(claim, Long.class);
         if (value == null) throwClaimNotFound(claim);
 
         return value;

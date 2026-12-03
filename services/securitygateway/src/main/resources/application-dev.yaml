@@ -39,12 +39,17 @@ app:
         api-bandwidth-fill-greedy-minutes: 3
         api-bandwidth-fill-greedy-per-minutes: 20
 
-
-
       caffeine:
-        life-time-minutes: 2
+        expires-after-access-minutes: 5
+        life-time-minutes: 5
+
+        api-maximum-size: 50000
+        api-bandwidth-max: 10
+        api-bandwidth-fill-greedy-minutes: 3
+        api-bandwidth-fill-greedy-per-minutes: 5
 
     core:
+      securityMode: TEST
       apiKey: apiKey
 
 

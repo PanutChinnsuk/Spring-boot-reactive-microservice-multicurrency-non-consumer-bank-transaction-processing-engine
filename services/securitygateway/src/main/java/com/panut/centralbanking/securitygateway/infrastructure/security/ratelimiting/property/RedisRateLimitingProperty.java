@@ -9,7 +9,7 @@ import java.time.Duration;
 @Component
 @ConfigurationProperties(prefix = "app.security.rate-limiting.redis")
 @Data
-public class RedisRateLimitingProperty {
+public class RedisRateLimitingProperty implements RateLimitingProperty{
     private int lifeTimeMinutes;
     private int apiBandwidthMax;
     private int apiBandwidthFillGreedyMinutes;
