@@ -16,6 +16,7 @@ public interface TransactionOverdraftContentRepository extends
         ReactiveCrudRepository<TransactionOverdraftContent, String> {
 
 
+    Flux<TransactionOverdraftContent> findByTransactionId(String transactionId);
 
     @Query("""
             SELECT DISTINCT ct.* FROM transaction_overdraft_content ct

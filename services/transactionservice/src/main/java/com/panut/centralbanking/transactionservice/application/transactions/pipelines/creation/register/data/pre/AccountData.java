@@ -65,7 +65,7 @@ public class AccountData {
         return this;
     }
 
-    private static AccountData reverse(final TransactionLine line,
+    public static AccountData reverse(final TransactionLine line,
                                       final TransactionLineDirection reversedDirection,
                                       final BigDecimal revertedConverted) {
         return new AccountData(line.getAccountId(),
@@ -75,6 +75,16 @@ public class AccountData {
                 reversedDirection,
                 null);
     }
+
+    public static AccountData copy(final TransactionLine line) {
+        return new AccountData(line.getAccountId(),
+                line.getBasedAmount(),
+                line.getConvertedAmount(),
+                line.getLedgerAccountId(),
+                line.getDirection(),
+                null);
+    }
+
 
 
     public static AccountData reverseLine(final TransactionLine line,

@@ -44,6 +44,8 @@ public class TransactionProfile extends VersionedUUIDStringEntity {
     ) {
         if (transactionReversalContext == null)
             return this;
+        if (transactionReversalContext.getOfTransactionId() == null)
+            return this;
 
         this.reversedOfTransactionId = transactionReversalContext.getOfTransactionId();
         return this;

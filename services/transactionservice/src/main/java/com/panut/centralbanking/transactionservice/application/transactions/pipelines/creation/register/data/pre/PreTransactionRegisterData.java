@@ -3,6 +3,7 @@ package com.panut.centralbanking.transactionservice.application.transactions.pip
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateMultiGetResponse;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.TransferPipeline.TransferMultiGetPipelineChain;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionMultiFxContext;
+import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionOverdraftContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionReversalContext;
 import com.panut.centralbanking.transactionservice.core.FxDirection;
 import com.panut.centralbanking.transactionservice.core.TransactionType;
@@ -26,6 +27,8 @@ public class PreTransactionRegisterData {
     private final FxRateData fxRateData;
     private TransactionReversalContext transactionReversalContext;
     private TransactionMultiFxContext transactionMultiFxContext;
+    private TransactionOverdraftContext transactionOverdraftContext;
+
 
 
 
@@ -50,6 +53,14 @@ public class PreTransactionRegisterData {
             final TransactionReversalContext transactionReversalContext
     ) {
         this.transactionReversalContext = transactionReversalContext;
+
+        return this;
+    }
+
+    public PreTransactionRegisterData withTransactionOverdraftContext(
+            final TransactionOverdraftContext transactionOverdraftContext
+    ) {
+        this.transactionOverdraftContext = transactionOverdraftContext;
 
         return this;
     }

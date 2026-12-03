@@ -2,12 +2,12 @@ package com.panut.centralbanking.transactionservice.application.transactions.pip
 
 import com.panut.centralbanking.transactionservice.application.transactions.contents.multifx.service.TransactionMultiFxContentService;
 import com.panut.centralbanking.transactionservice.application.transactions.contents.multifxdirection.service.TransactionMultiFxDirectionContentService;
+import com.panut.centralbanking.transactionservice.application.transactions.contents.overdraft.service.TransactionOverdraftContentService;
 import com.panut.centralbanking.transactionservice.application.transactions.line.service.TransactionLineCreateService;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.TransactionCreationPipelineResult;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.post.PostTransactionRegisterData;
 import com.panut.centralbanking.transactionservice.application.transactions.profile.service.TransactionProfileCreateService;
 import com.panut.centralbanking.transactionservice.application.transactions.transaction.service.TransactionCreateService;
-import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiFxDirectionContent;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
@@ -23,18 +23,21 @@ public class TransactionCreationPipeline {
     private final TransactionLineCreateService transactionLineCreateService;
     private final TransactionMultiFxContentService multiFxContentService;
     private final TransactionMultiFxDirectionContentService multiFxDirectionContentService;
+    private final TransactionOverdraftContentService overdraftContentService;
 
 
     public TransactionCreationPipeline(TransactionCreateService transactionCreateService,
                                        TransactionProfileCreateService transactionProfileCreateService,
                                        TransactionLineCreateService transactionLineCreateService,
                                        TransactionMultiFxContentService multiFxContentService,
-                                       TransactionMultiFxDirectionContentService multiFxDirectionContentService) {
+                                       TransactionMultiFxDirectionContentService multiFxDirectionContentService,
+                                       TransactionOverdraftContentService overdraftContentService) {
         this.transactionCreateService = transactionCreateService;
         this.transactionProfileCreateService = transactionProfileCreateService;
         this.transactionLineCreateService = transactionLineCreateService;
         this.multiFxContentService = multiFxContentService;
         this.multiFxDirectionContentService = multiFxDirectionContentService;
+        this.overdraftContentService = overdraftContentService;
     }
 
 
@@ -59,16 +62,24 @@ public class TransactionCreationPipeline {
                         .doOnNext(a -> log.info("Transaction lines to chain."))
                 )
                 .flatMap(chain -> {
-                    if (data.getTransactionMultiFxContext() == null)
+                    if (data.getPossibleTransactionMultiFxContext() == null)
                         return Mono.just(chain);
 
-                    var context = data.getTransactionMultiFxContext();
+                    var context = data.getPossibleTransactionMultiFxContext();
                     var transaction = chain.getTransaction();
                     log.info("Transaction has TransactionMultiFxContext");
-                    return multiFxContentService
-                            .include(context, transaction)
+                    return multiFxContentService.include(context, transaction)
                             .then(multiFxDirectionContentService
                                     .trackDirections(context, transaction))
+                            .thenReturn(chain);
+                })
+                .flatMap(chain -> {
+                    if (data.getPossibleTransactionOverdraftContext() == null)
+                        return Mono.just(chain);
+
+                    var context = data.getPossibleTransactionOverdraftContext();
+                    var transaction = chain.getTransaction();
+                    return overdraftContentService.include(context, transaction)
                             .thenReturn(chain);
                 })
                 .doOnNext(a -> log.info("Created transaction lines."))

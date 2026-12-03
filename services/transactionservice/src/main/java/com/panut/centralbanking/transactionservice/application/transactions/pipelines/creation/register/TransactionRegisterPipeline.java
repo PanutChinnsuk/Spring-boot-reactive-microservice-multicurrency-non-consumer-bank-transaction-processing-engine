@@ -62,7 +62,8 @@ public class TransactionRegisterPipeline {
                         registerData.getFxRateData().getFxDirection(),
                         registerData.getUsingAccountIds(),
                         registerData.getTransactionReversalContext(),
-                        registerData.getTransactionMultiFxContext())
+                        registerData.getTransactionMultiFxContext(),
+                        registerData.getTransactionOverdraftContext())
                 )
                 .doOnNext(a -> log.info("RegisterPipelineChain to " +
                         "PostTransactionRegisterData"))

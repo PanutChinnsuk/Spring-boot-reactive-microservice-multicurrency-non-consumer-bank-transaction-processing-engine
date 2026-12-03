@@ -1,9 +1,11 @@
 package com.panut.centralbanking.transactionservice.application.transactions.contents.overdraft.query;
 
 import com.panut.centralbanking.appR2dbccore.data.MapListSorter;
+import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionOverdraftContent;
 import com.panut.centralbanking.transactionservice.infrastructure.repository.TransactionOverdraftContentRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.HashMap;
@@ -19,6 +21,9 @@ public class TransactionOverdraftContentQuery {
         this.repository = repository;
     }
 
+    public Flux<TransactionOverdraftContent> getFrom(final String transactionId) {
+        return repository.findByTransactionId(transactionId);
+    }
 
 
     public Mono<Map<String, List<String>>> getOverdraftIdsMap(final List<String> eventIds) {
