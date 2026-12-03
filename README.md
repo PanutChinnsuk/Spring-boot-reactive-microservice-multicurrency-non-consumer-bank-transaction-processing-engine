@@ -64,7 +64,7 @@ Built (Primarily) with **Java, Spring Boot, and Spring WebFlux**, the system emp
 Rather than treating financial transactions as simple balance updates, the system models them as structured workflows with explicit validation, execution, accounting, cancellation, and reversal handling. This approach is intended to preserve financial traceability and maintain consistent accounting records across complex transaction scenarios.
 
 
-## 2. System Architecture
+
 
 
 
