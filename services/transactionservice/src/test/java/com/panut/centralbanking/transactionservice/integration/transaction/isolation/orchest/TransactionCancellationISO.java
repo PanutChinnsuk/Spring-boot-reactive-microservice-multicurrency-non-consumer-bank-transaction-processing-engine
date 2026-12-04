@@ -55,8 +55,12 @@ public class TransactionCancellationISO {
         var r2 = transactionISO.transaction();
         var r2p = transactionISO.transactionProfile(r2, r1);
 
+        var r3 = transactionISO.transaction();
+        var r3p = transactionISO.transactionProfile(r3, original);
+
         return List.of(r2.getId(),
-                r1.getId());
+                r1.getId(),
+                r3.getId());
     }
 
     public Transaction worstCaseWithEverything() {

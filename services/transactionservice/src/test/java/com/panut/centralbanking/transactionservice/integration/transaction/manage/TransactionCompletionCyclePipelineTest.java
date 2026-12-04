@@ -12,7 +12,6 @@ import com.panut.centralbanking.transactionservice.infrastructure.model.Transact
 import com.panut.centralbanking.transactionservice.infrastructure.model.events.BalanceChangeEvent;
 import com.panut.centralbanking.transactionservice.infrastructure.repository.TransactionRepository;
 import com.panut.centralbanking.transactionservice.integration.transaction.cleanrepo.RepositoryCleanUp;
-import com.panut.centralbanking.transactionservice.integration.transaction.cleanrepo.TransactionManageTestRepositoryCleanup;
 import com.panut.centralbanking.transactionservice.integration.transaction.isolation.orchest.TransactionCompletionCycleISO;
 import com.panut.centralbanking.transactionservice.testrepository.BalanceChangeEventTestRepository;
 import com.panut.centralbanking.transactionservice.testrepository.TransactionLineTestRepository;

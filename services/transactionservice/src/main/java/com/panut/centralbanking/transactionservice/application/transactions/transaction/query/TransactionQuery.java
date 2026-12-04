@@ -5,6 +5,7 @@ import com.panut.centralbanking.transactionservice.core.TransactionStatus;
 import com.panut.centralbanking.transactionservice.infrastructure.model.Transaction;
 import com.panut.centralbanking.transactionservice.infrastructure.repository.TransactionRepository;
 import org.springframework.stereotype.Component;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.Arrays;
@@ -30,7 +31,7 @@ public class TransactionQuery {
                 ));
     }
 
-    public Mono<Transaction> getReversed(final String transactionId) {
+    public Flux<Transaction> getReversed(final String transactionId) {
         return transactionRepository.getReversedTransactionId(transactionId);
     }
 }

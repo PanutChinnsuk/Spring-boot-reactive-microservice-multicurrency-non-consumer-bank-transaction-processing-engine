@@ -54,7 +54,7 @@ public class AccessService {
 
 
 
-    public Mono<Void> validate(final String sessionId) {
+    public Mono<AccessSession> validate() {
         return ReactiveSecurityContextHolder.getContext()
                 .map(ctx -> {
                     var auth = ctx.getAuthentication();
@@ -71,6 +71,8 @@ public class AccessService {
                     return new ValidationChain().userPrincipal((UserPrincipal) principal);
                 })
                 .flatMap(chain -> {
+                    var sessionId = chain.getUserPrincipal()
+                            .getSessionId();
                     if (redisConnectionHealthService.isDuringConnectionFailure()) {
                         log.info("redis is during connection failure, returning from server right away");
                         return databaseSession(sessionId)
@@ -98,7 +100,7 @@ public class AccessService {
                     var access = chain.getAccessSession();
 
                     return access.validated(user.getUserId(), user.getVersion());
-                }).then();
+                });
 
     }
 

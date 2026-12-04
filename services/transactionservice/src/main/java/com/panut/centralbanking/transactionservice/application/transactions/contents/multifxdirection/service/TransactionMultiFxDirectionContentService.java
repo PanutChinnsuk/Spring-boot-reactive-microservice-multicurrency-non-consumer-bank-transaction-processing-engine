@@ -37,6 +37,8 @@ public class TransactionMultiFxDirectionContentService {
                           ctn.withTransactionId(transaction.getId()))
                   .toList();
 
+
+
           return manager.saveAll(directions)
                   .doOnNext(a ->
                           log.info("track multi fx direction: {}",

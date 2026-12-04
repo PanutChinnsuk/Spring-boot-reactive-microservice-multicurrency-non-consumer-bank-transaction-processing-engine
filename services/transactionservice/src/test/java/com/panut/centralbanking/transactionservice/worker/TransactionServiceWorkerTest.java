@@ -4,6 +4,7 @@ package com.panut.centralbanking.transactionservice.worker;
 import com.panut.centralbanking.transactionservice.IntegrationDevTest;
 import com.panut.centralbanking.transactionservice.application.worker.WorkerService;
 import com.panut.centralbanking.transactionservice.core.WorkerName;
+import com.panut.centralbanking.transactionservice.infrastructure.model.worker.TransactionServiceWorker;
 import com.panut.centralbanking.transactionservice.integration.transaction.isolation.WorkerISO;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
@@ -38,11 +39,11 @@ public class TransactionServiceWorkerTest implements IntegrationDevTest {
         ExecutorService executorService = Executors.newFixedThreadPool(2);
 
 
-        Future<Void> c1 = executorService.submit(
+        Future<TransactionServiceWorker> c1 = executorService.submit(
                 () -> workerService.initWorker(workerName).block()
         );
 
-        Future<Void> c2 = executorService.submit(
+        Future<TransactionServiceWorker> c2 = executorService.submit(
                 () -> workerService.initWorker(workerName).block()
         );
 

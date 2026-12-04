@@ -19,7 +19,7 @@ public class WorkerService {
     }
 
 
-    public Mono<Void> initWorker(final WorkerName workerName) {
+    public Mono<TransactionServiceWorker> initWorker(final WorkerName workerName) {
         return repository.getWorker(workerName)
                 .switchIfEmpty(Mono.error(
                         () -> new BusinessException("Worker name of " + workerName +
@@ -27,7 +27,6 @@ public class WorkerService {
                 ))
                 .flatMap(worker ->
                         repository.save(worker.applyLastWorked()))
-                .then()
                 .doOnSuccess(a -> log.info("Get and init'd worker name, {}",
                         workerName));
     }

@@ -1,11 +1,14 @@
 package com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data;
 
+import com.panut.centralbanking.appcore.util.ListValues;
 import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiFxContent;
 import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiFxDirectionContent;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.apache.kafka.shaded.com.google.protobuf.ListValue;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @NoArgsConstructor
@@ -17,12 +20,10 @@ public class TransactionMultiFxContext {
 
 
     public boolean hasContents() {
-        return contents != null &
-                !contents.isEmpty();
+        return ListValues.hasValue(contents);
     }
 
     public boolean hasDirectionContents() {
-        return directionContents != null &
-                !directionContents.isEmpty();
+        return ListValues.hasValue(directionContents);
     }
 }

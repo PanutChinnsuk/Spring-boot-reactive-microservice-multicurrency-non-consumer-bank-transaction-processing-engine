@@ -26,6 +26,7 @@ import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;
 
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.util.*;
 
 record ProcLedgerResult(BigDecimal leftOver,
@@ -405,13 +406,13 @@ public class TransactionCancellationPipeline {
     //future does NOT required its profile
     public Mono<TransactionManagePipelineResult> cancel(final String transactionId) {
         return workerService.initWorker(WorkerName.TRANSACTION)
-                .then(transactionQuery.getReversed(transactionId))
+                .thenMany(transactionQuery.getReversed(transactionId))
                 .expand(nested ->
                     manager.save(nested
                             .changeStatus(TransactionStatus.CANCELLED))
                             .doOnNext(a -> log.info("nested reversed id, {}",
                                     nested.getId()))
-                            .flatMap(saved ->
+                            .flatMapMany(saved ->
                                     transactionQuery.getReversed(saved.getId()))
                 )
                 .then(repository.justTransaction(transactionId,

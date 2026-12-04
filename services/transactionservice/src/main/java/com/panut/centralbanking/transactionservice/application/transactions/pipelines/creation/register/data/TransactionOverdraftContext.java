@@ -1,5 +1,6 @@
 package com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data;
 
+import com.panut.centralbanking.appcore.util.ListValues;
 import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionOverdraftContent;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -16,7 +17,6 @@ public class TransactionOverdraftContext {
 
 
     public boolean hasContents() {
-        return this.contents != null &&
-                !this.contents.isEmpty();
+        return ListValues.hasValue(contents);
     }
 }

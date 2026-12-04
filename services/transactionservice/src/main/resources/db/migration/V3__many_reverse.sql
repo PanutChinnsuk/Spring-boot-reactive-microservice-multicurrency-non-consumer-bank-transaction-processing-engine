@@ -1,0 +1,4 @@
+
+
+ALTER TABLE transaction_profiles
+DROP INDEX reversed_of_transaction_id_UNIQUE

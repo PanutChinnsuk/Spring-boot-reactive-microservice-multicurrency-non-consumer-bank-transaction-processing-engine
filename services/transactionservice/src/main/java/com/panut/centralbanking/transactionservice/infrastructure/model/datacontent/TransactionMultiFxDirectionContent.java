@@ -36,4 +36,13 @@ public class TransactionMultiFxDirectionContent extends UUIDBasedStringEntity {
 
         return this;
     }
+
+
+    public TransactionMultiFxDirectionContent withTransactionLineId(
+            final String transactionLineId) {
+        this.transactionLineId = transactionLineId;
+
+        return this;
+    }
+
 }

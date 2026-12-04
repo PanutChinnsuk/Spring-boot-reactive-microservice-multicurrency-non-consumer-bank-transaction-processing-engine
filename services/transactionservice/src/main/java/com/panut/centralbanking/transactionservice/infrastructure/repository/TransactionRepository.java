@@ -82,7 +82,7 @@ public interface TransactionRepository extends ReactiveCrudRepository<Transactio
             ON tp.reversed_of_transaction_id = :transactionId AND
             tp.id = t.id
             """)
-    Mono<Transaction> getReversedTransactionId(@Param("transactionId") String fromTransactionId);
+    Flux<Transaction> getReversedTransactionId(@Param("transactionId") String fromTransactionId);
 
 
 

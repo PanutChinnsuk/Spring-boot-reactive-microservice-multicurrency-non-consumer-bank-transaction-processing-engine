@@ -33,6 +33,7 @@ public class RepositoryCleanUp {
     @Autowired
     private TransactionMultiFxDirectionContentTestRepository directionContentTestRepository;
 
+
     public List<String> transactionIds = new ArrayList<>();
     public List<String> transactionLineIds = new ArrayList<>();
 
@@ -69,6 +70,7 @@ public class RepositoryCleanUp {
     public void hardCleanUp(List<String> transactionIds) {
         cleanUpEvents(transactionIds);
         cleanUpOverdraftContents(transactionIds);
+        cleanUpMultiFxs(transactionIds);
 
 
         transactionIds.forEach(id -> {
@@ -106,5 +108,14 @@ public class RepositoryCleanUp {
         });
     }
 
+
+    public void cleanUpMultiFxs(List<String> transactionIds) {
+        transactionIds.forEach(id -> {
+            log.info("deleting fxs by tx id {}", id);
+
+            fxContentTestRepository.deleteByTransactionId(id).block();
+            directionContentTestRepository.deleteByTransactionId(id).block();
+        });
+    }
 
 }

@@ -27,6 +27,8 @@ public class AccountData {
     @Nullable
     private CustomAccountTransferDataFxContext passedTransferDataFxContext;
 
+
+
     public AccountData passContexts(final CustomAccountTransferData customAccountTransferData) {
         this.passedTransferDataFxContext = customAccountTransferData.getFxContext();
 
