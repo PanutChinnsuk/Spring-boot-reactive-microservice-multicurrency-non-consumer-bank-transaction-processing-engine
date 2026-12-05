@@ -56,9 +56,9 @@ public class TransactionAuthorizePipeline {
                 })
                 .map(line -> {
                     chain.addBalanceChangeEvent(eventService.create(line,
-                            ChangingBalance.balanceDeduct()));
+                            ChangingBalance.balanceDeduct()), line);
                     chain.addBalanceChangeEvent(eventService.create(line,
-                            ChangingBalance.reserveAdd()));
+                            ChangingBalance.reserveAdd()), line);
 
                     log.info("account: {} deduct balance to reserve",
                             line.getAccountId());

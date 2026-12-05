@@ -96,8 +96,12 @@ public class OverdraftTransferData implements AbstractPipelineTransferData{
     }
 
     public boolean hasOfTransactionId() {
-        return this.possibleOfTransactionId != null &&
-                this.possibleTransactionLineId != null;
+        return this.possibleOfTransactionId != null;
+    }
+
+
+    public boolean hasTransactionLinePinPoint() {
+        return this.possibleTransactionLineId != null;
     }
 
 

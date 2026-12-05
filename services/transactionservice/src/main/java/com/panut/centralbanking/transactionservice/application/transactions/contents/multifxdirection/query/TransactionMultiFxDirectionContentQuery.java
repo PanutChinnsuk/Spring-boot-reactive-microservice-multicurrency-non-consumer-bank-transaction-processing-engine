@@ -19,9 +19,7 @@ public class TransactionMultiFxDirectionContentQuery {
         return repository.findByTransactionId(transactionId);
     }
 
-    public Mono<TransactionMultiFxDirectionContent> getWithLine(final String transactionId,
-                                                                final String transactionLineId) {
-        return repository.findByTransactionIdAndTransactionLineId(transactionId,
-                transactionLineId);
+    public Mono<TransactionMultiFxDirectionContent> getWithLine(final String transactionLineId) {
+        return repository.findByTransactionLineId(transactionLineId);
     }
 }

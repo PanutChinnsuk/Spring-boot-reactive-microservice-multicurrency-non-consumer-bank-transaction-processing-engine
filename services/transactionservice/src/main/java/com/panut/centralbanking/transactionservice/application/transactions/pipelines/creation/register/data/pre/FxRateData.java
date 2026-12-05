@@ -3,6 +3,7 @@ package com.panut.centralbanking.transactionservice.application.transactions.pip
 import com.panut.centralbanking.appcore.exceptions.SystemMisused;
 import com.panut.centralbanking.appcurrencycore.CurrencyCode;
 import com.panut.centralbanking.transactionservice.core.FxDirection;
+import com.panut.centralbanking.transactionservice.infrastructure.model.TransactionProfile;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
@@ -77,6 +78,13 @@ public class FxRateData {
 
         this.fxRateId = fxRateId;
         return this;
+    }
+
+    public FxRateData withTransactionProfile(final TransactionProfile profile) {
+        if (profile == null)
+            return this;
+
+        return withId(profile.getFxRateId());
     }
 
     public CurrencyCode getQuoteCurrency() {

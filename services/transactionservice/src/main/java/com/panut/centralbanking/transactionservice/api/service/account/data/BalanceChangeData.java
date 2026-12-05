@@ -29,6 +29,7 @@ public class BalanceChangeData {
     private LocalDateTime createdAt;
     private String transactionId;
     private LocalDateTime blacklistExpiry;
+    private String transactionLineId;
 
     private OverdraftChangeContext overdraftChangeContext;
 
@@ -43,6 +44,7 @@ public class BalanceChangeData {
                 event.getCreatedAt(),
                 event.getTransactionId(),
                 event.getBlacklistExpiresAt(),
+                event.getTransactionLineId(),
                 null);
     }
 

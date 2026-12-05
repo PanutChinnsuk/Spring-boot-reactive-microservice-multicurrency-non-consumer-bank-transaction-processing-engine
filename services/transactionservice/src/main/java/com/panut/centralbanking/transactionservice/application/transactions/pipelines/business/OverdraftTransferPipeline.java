@@ -35,11 +35,6 @@ public class OverdraftTransferPipeline {
                         .expectedInternalSize(data.getFixedInternalSize())
                         .expectedAllAccountStatusActive()
                         .expectedBaseCurrencyInternalAccounts())
-                .map(info -> {
-                    info.getAccount(data.getFromAccountId()).notExpectedAccountBaseCurrency();
-
-                    return info;
-                })
                 .flatMap(info ->
                         v1Module.transferOverdraft(data, info))
                 .doOnSuccess(a ->

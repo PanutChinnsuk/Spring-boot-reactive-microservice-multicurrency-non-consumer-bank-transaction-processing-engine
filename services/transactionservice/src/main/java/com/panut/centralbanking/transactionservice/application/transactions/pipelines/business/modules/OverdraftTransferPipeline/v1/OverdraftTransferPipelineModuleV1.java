@@ -172,10 +172,9 @@ public class OverdraftTransferPipelineModuleV1 {
                         .flatMap(chain::ledgerAccountId)
                 )
                 .flatMap(chain -> {
-                    if (data.hasOfTransactionId())
+                    if (data.hasTransactionLinePinPoint())
                         return fxDirectionContentQuery
-                                .getWithLine(data.getPossibleOfTransactionId(),
-                                        data.getPossibleTransactionLineId())
+                                .getWithLine(data.getPossibleTransactionLineId())
                                 .flatMap(chain::fxDirectionContent)
                                 .doOnNext(a ->
                                         log.info("data provided multi fx direction " +
@@ -186,48 +185,48 @@ public class OverdraftTransferPipelineModuleV1 {
                 .flatMap(chain -> {
                     List<AccountData> accountDatas = new ArrayList<>();
                     var ledgerAccountId = chain.getLedgerAccountId();
-                    var transaction = chain.getPossibleOfTransaction();
-                    var fxDirection = transaction.getFxDirection();
-                    var latestConversion = chain.getPossibleLatestConversion();
+
+
 
                     var collectorAccount = accountsInfo
                             .getAccount(data.getCollectorAccountId());
                     var fromAccount = accountsInfo
                             .getAccount(data.getFromAccountId());
 
-                    var fxRateData = FxRateData.empty(fxDirection)
-                            .withId(transaction.getFxRateId());
+
 
                     var originalAmount = data.getAmount();
                     BigDecimal modifyingAmount = data.getAmount();
 
-                    if (fxDirection.MULTI()) {
-                        var fromMultiDirection = chain.hasMultiFxDirection()
-                                ? chain.getPossibleFxDirectionContent().getFxDirection()
-                                : FxDirection.TREASURY;
 
-                        modifyingAmount = FxRateCurrencyConversion
-                                .V1
-                                .divide(modifyingAmount, latestConversion, fromMultiDirection);
-                    }
+                    var fxRateData = FxRateData.empty();
 
-                    if (fxDirection.isAppliable()) {
-                        modifyingAmount = FxRateCurrencyConversion
-                                .V1
-                                .convertDivide(modifyingAmount, latestConversion, fxRateData);
-                    }
+                    if (!fromAccount.isBaseCurrency()) {
+                        var fxDirection = FxDirection.TREASURY;
 
-                    var fromAccoutData = AccountData
-                            .V1
-                            .fxDebit(fromAccount, originalAmount, modifyingAmount,
-                                    ledgerAccountId);
-                    var collector = AccountData
-                            .V1
-                            .linearCredit(collectorAccount, modifyingAmount, ledgerAccountId);
-                    accountDatas.add(collector);
-                    accountDatas.add(fromAccoutData);
+                        if (chain.hasTransaction())
+                            fxDirection = chain.getPossibleOfTransaction().getFxDirection();
 
-                    if (originalAmount.compareTo(modifyingAmount) != 0) {
+                        //Mandatory
+                        var latestConversion = chain.getPossibleLatestConversion();
+
+                        if (fxDirection.MULTI() || chain.hasMultiFxDirection()) {
+                            var fromMultiDirection = chain.getPossibleFxDirectionContent()
+                                    .getFxDirection();
+
+
+                            modifyingAmount = FxRateCurrencyConversion
+                                    .V1
+                                    .divide(modifyingAmount, latestConversion, fromMultiDirection);
+                        }else {
+                            modifyingAmount = FxRateCurrencyConversion
+                                    .V1
+                                    .divide(modifyingAmount, latestConversion, fxDirection
+                                    );
+                        }
+
+
+                        fxRateData = FxRateData.empty(fxDirection);
                         var clearing = chain.getPossibleClearingAccounts()
                                 .getFxClearingInternalAccountId();
 
@@ -240,6 +239,18 @@ public class OverdraftTransferPipelineModuleV1 {
                                         ledgerAccountId,
                                         TransactionLineDirection.CLEARING_CREDIT));
                     }
+
+
+                    var fromAccoutData = AccountData
+                            .V1
+                            .accountData(fromAccount, originalAmount, modifyingAmount,
+                                    ledgerAccountId, TransactionLineDirection.DEBIT_OVERDRAFT);
+                    var collector = AccountData
+                            .V1
+                            .linearCredit(collectorAccount, modifyingAmount, ledgerAccountId);
+                    accountDatas.add(collector);
+                    accountDatas.add(fromAccoutData);
+
 
                     var registerData = new PreTransactionRegisterData(
                              TransactionType.OVERDRAFT_PAYMENT,

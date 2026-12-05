@@ -4,6 +4,7 @@ import com.panut.centralbanking.appR2dbccore.persistence.VersionedUUIDStringEnti
 import com.panut.centralbanking.transactionservice.api.service.account.data.related.BalanceChangeType;
 import com.panut.centralbanking.transactionservice.api.service.account.data.related.BalanceImpact;
 import com.panut.centralbanking.transactionservice.core.BalanceChangeEventStatus;
+import com.panut.centralbanking.transactionservice.infrastructure.model.TransactionLine;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -45,13 +46,15 @@ public class BalanceChangeEvent extends VersionedUUIDStringEntity {
     @Column("applying_expires_at")
     private LocalDateTime applyingExpiresAt;
 
+    @Column("transaction_line_id")
+    private String transactionLineId;
+
 
     public BalanceChangeEvent balanceChangeEvent(String accountId,
                               BigDecimal amount,
                               BalanceImpact balanceImpact,
                               BalanceChangeType balanceChangeType,
-                              String transactionId,
-                                                 BalanceChangeEventStatus status) {
+                              String transactionId, BalanceChangeEventStatus status) {
         this.accountId = accountId;
         this.amount = amount;
         this.balanceImpact = balanceImpact;
@@ -60,6 +63,18 @@ public class BalanceChangeEvent extends VersionedUUIDStringEntity {
         this.status = status == null
                 ? BalanceChangeEventStatus.PENDING
                 : status;
+
+        return this;
+    }
+
+    public BalanceChangeEvent ofTransactionLine(String transactionLineId) {
+        this.transactionLineId = transactionLineId;
+
+        return this;
+    }
+
+    public BalanceChangeEvent ofTransactionLine(TransactionLine transactionLine) {
+        this.transactionLineId = transactionLine.getId();
 
         return this;
     }
@@ -80,7 +95,8 @@ public class BalanceChangeEvent extends VersionedUUIDStringEntity {
                               BalanceChangeType balanceChangeType,
                               String transactionId,
                               String id,
-                              BalanceChangeEventStatus status) {
+                              BalanceChangeEventStatus status,
+                              String transactionLineId) {
         balanceChangeEvent(accountId,
                 amount,
                 balanceImpact,

@@ -123,6 +123,10 @@ public class TransactionCompletionCyclePipelineTest implements IntegrationDevTes
                 .findByTransactionId(transactionId)
                 .collectList().block();
 
+        events.forEach(event -> {
+            Assertions.assertNotNull(event.getTransactionLineId(), "lines");
+        });
+
         return events
                 .stream()
                 .filter(event -> event.getBalanceImpact().equals(balanceImpact)

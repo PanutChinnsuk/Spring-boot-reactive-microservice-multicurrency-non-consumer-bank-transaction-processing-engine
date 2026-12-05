@@ -114,8 +114,9 @@ public class TransactionManageChain {
     }
 
 
-    public void addBalanceChangeEvent(final BalanceChangeEvent event) {
-        balanceChangeEvents.add(event);
+    public void addBalanceChangeEvent(final BalanceChangeEvent event,
+                                      final TransactionLine line) {
+        balanceChangeEvents.add(event.ofTransactionLine(line));
         log.info("added balance change event");
     }
 

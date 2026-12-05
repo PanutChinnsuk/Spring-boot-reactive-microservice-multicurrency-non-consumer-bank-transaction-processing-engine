@@ -1,6 +1,7 @@
 package com.panut.centralbanking.transactionservice.infrastructure.model.datacontent;
 
 import com.panut.centralbanking.appR2dbccore.persistence.UUIDBasedStringEntity;
+import com.panut.centralbanking.appcore.exceptions.SystemMisused;
 import com.panut.centralbanking.transactionservice.core.FxDirection;
 import lombok.Builder;
 import lombok.Getter;
@@ -25,6 +26,10 @@ public class TransactionMultiFxDirectionContent extends UUIDBasedStringEntity {
     @Builder
     public TransactionMultiFxDirectionContent(String transactionLineId,
                                               FxDirection fxDirection) {
+        if (fxDirection.MULTI())
+            throw new SystemMisused("TransactionMultiFxDirectionContent can't contain " +
+                    "nested MULTI fx direction.");
+
         this.transactionLineId = transactionLineId;
         this.fxDirection = fxDirection;
         setInsert();

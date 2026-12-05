@@ -53,7 +53,8 @@ public interface BalanceChangeEventRepository
 
     @Query("""
             SELECT e.id AS event_id, e.account_id, e.amount, e.balance_change_type, e.balance_impact,
-            e.created_at, e.transaction_id, e.blacklist_expires_at AS blacklist_expiry
+            e.created_at, e.transaction_id, e.blacklist_expires_at AS blacklist_expiry,
+            e.transaction_line_id
             FROM transaction_balance_change_events e
             WHERE e.status = :eventStatus AND
             e.id IN (:eventIds)

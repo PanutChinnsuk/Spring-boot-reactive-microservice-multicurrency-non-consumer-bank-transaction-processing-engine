@@ -48,18 +48,18 @@ public class TransactionPostPipeline {
         if (isAssetExpense) {
             if (isCredit)
                 chain.addBalanceChangeEvent(eventService.create(line,
-                        ChangingBalance.reserveDeduct()));
+                        ChangingBalance.reserveDeduct()), line);
             if (isDebit)
                 chain.addBalanceChangeEvent(eventService.create(line,
-                        ChangingBalance.balanceAdd()));
+                        ChangingBalance.balanceAdd()), line);
 
         }else {
             if (isCredit)
                 chain.addBalanceChangeEvent(eventService.create(line,
-                        ChangingBalance.balanceAdd()));
+                        ChangingBalance.balanceAdd()), line);
             if (isDebit)
                 chain.addBalanceChangeEvent(eventService.create(line,
-                        ChangingBalance.reserveDeduct()));
+                        ChangingBalance.reserveDeduct()), line);
         }
     }
 
@@ -91,7 +91,8 @@ public class TransactionPostPipeline {
 
                     }
 
-                    chain.addBalanceChangeEvent(eventService.create(line, changingBalance));
+                    chain.addBalanceChangeEvent(eventService.create(line, changingBalance),
+                            line);
 
                     return line;
                 })

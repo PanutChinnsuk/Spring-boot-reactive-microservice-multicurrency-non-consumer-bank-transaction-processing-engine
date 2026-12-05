@@ -13,8 +13,7 @@ extends ReactiveCrudRepository<TransactionMultiFxDirectionContent, String> {
 
 
 
-    Mono<TransactionMultiFxDirectionContent> findByTransactionIdAndTransactionLineId(
-            String transactionId,
-            String transactionLineId
+    Mono<TransactionMultiFxDirectionContent> findByTransactionLineId(
+             String transactionLineId
     );
 }

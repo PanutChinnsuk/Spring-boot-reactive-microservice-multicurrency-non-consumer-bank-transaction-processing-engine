@@ -1,0 +1,8 @@
+
+ALTER TABLE transaction_balance_change_events
+ADD transaction_line_id varchar(255);
+
+ALTER TABLE transaction_balance_change_events
+ADD CONSTRAINT fk_transaction_balance_change_events_transaction_line_id
+FOREIGN KEY (transaction_line_id)
+REFERENCES transaction_lines(id);
