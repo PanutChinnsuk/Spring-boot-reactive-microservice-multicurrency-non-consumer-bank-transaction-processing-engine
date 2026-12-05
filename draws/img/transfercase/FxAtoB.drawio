@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="nqsmsZnL9JoK8Zwhaalc">
+    <mxGraphModel dx="773" dy="246" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dQp6mSn3E-Pm-KXOUk9M-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account THB" vertex="1">
+          <mxGeometry height="60" width="120" x="-44" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="dQp6mSn3E-Pm-KXOUk9M-2" edge="1" parent="1" source="dQp6mSn3E-Pm-KXOUk9M-1" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="dQp6mSn3E-Pm-KXOUk9M-3" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="116" y="247" as="sourcePoint" />
+            <mxPoint x="266" y="177" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dQp6mSn3E-Pm-KXOUk9M-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account USD" vertex="1">
+          <mxGeometry height="60" width="120" x="150" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="dQp6mSn3E-Pm-KXOUk9M-11" edge="1" parent="1" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dQp6mSn3E-Pm-KXOUk9M-12" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.3601" as="geometry">
+            <mxPoint x="83.8" y="127.64" as="sourcePoint" />
+            <mxPoint x="109" y="213.78" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dQp6mSn3E-Pm-KXOUk9M-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Internal Accounts (Clearing, Profit, Tax, Fee)" vertex="1">
+          <mxGeometry height="60" width="120" x="49" y="188" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

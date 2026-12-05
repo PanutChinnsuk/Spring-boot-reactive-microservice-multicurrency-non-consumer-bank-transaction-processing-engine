@@ -4,56 +4,8 @@
 # Reactive Microservice Multicurrency Non-Consumer Bank Transaction Processing Engine
 
 > **Note:** This project is under active development, and its documentation is being progressively written.
----
 
-## Table of Contents
-
-1. [Overview](#1-overview)
-2. [System Architecture](docs/Architecture/SystemArchitecture.md)
-3. [Current Implemented Features](docs/CurrentImplementation/CurrentFeatures.md)
-4. [Customer & Account Registration Workflows](docs/CustomerCases/CustomerCaseOverview.md)
-   - [4.1 B2B Customer Onboarding](docs/CustomerCases/B2BCustomerOnboarding.md)
-   - [4.2 User Registration & Authorization](docs/CustomerCases/UserRegistrationAuthorization.md)
-   - [4.3 Account Provisioning](docs/CustomerCases/AccountProvisioning.md)
-5. [Financial Transaction System](docs/FinancialTransactionSystem/TransactionSystemOverview.md)
-   - [5.1 Transaction Types](docs/FinancialTransactionSystem/TransactionTypes.md)
-   - [5.2 Same-Currency Transfers](docs/FinancialTransactionSystem/SameCurrencyHandling.md)
-   - [5.3 Foreign Exchange Operations](docs/FinancialTransactionSystem/ForeignExchangeHandling.md)
-   - [5.4 Multi-Leg Transaction Processing](docs/FinancialTransactionSystem/MultiLegHandling.md)
-   - [5.5 Transaction Approval & Execution](docs/FinancialTransactionSystem/ApprovalAndExecution.md)
-6. [Transaction Processing Pipelines](docs/TransactionProcessingPipelines/PIpelinesOverview.md)
-   - [6.1 Registration Pipeline](docs/TransactionProcessingPipelines/RegistrationPipeline.md)
-   - [6.2 Validation Pipeline](docs/TransactionProcessingPipelines/ValidationPipeline.md)
-   - [6.3 Transaction Creation Pipeline](docs/TransactionProcessingPipelines/TransactionCreationPipeline.md)
-   - [6.4 Execution & Ledger Posting Pipeline](docs/TransactionProcessingPipelines/ExecutionLedgerPostingPipeline.md)
-   - [6.5 Concurrency Control & Worker Coordination](docs/TransactionProcessingPipelines/ConcurrencyAndWorkers.md)
-7. [Financial Ledger & Accounting](docs/FinancialLedgerAccounting/FinancialOverview.md)
-   - [7.1 Double-Entry Bookkeeping](docs/FinancialLedgerAccounting/EntryBookkeepingHandling.md)
-   - [7.2 Immutable Ledger Entries](docs/FinancialLedgerAccounting/LedgerEntries.md)
-   - [7.3 Accounting Invariants & Ledger Balancing](docs/FinancialLedgerAccounting/InvariantAndBalancingHandling.md)
-8. [Transaction Lifecycle Management](docs/TransactionLifecycleManagement/LifecycleOverview.md)
-   - [8.1 Transaction State Management](docs/TransactionLifecycleManagement/TransactionStateHandling.md)
-   - [8.2 Cancellation & Reversal Operations](docs/TransactionLifecycleManagement/ReversalCancellationHandling.md)
-   - [8.3 Refund Processing](docs/TransactionLifecycleManagement/RefundHandling.md)
-   - [8.4 Overdraft & Balance Shortfall Management](docs/TransactionLifecycleManagement/OverdraftHandling.md)
-9. [Cross-Service Communication & Authorization](docs/CrossServiceCommunicationAuthorization/CrossServiceOverview.md)
-   - [9.1 Service Identity Management](docs/CrossServiceCommunicationAuthorization/ServiceIndentityHandling.md)
-   - [9.2 JWT-Based Service Authorization](docs/CrossServiceCommunicationAuthorization/JWTUsageImplementation.md)
-   - [9.3 Controller-Level Access Enforcement](docs/CrossServiceCommunicationAuthorization/ControllerLevelAccessHandling.md)
-10. [Data Handling & Database Optimization](docs/DataHandlingDatabaseOptimization/DataHandlingOverview.md)
-    - [10.1 Database Design](docs/DataHandlingDatabaseOptimization/DatabaseDesign.md)
-    - [10.2 Data Consistency & Integrity](docs/DataHandlingDatabaseOptimization/ConsistencyIntegrityHandling.md)
-    - [10.3 Query Optimization](docs/DataHandlingDatabaseOptimization/Optimization.md)
-    - [10.4 Failure Handling & Data Recovery](docs/DataHandlingDatabaseOptimization/FailureAndRecoveryHandling.md)
-11. [Internal Libraries & Shared Components](docs/InternalLibrariesSharedComponents/ProjectCoresLibraries.md)
-12. [Technology Stack](docs/TechnologyStack/TechnologyStacks.md)
-13. [Project Structure](docs/ProjectStructure/ProjectStructure.md)
-14. [Installation & Local Development](docs/InstallationLocalDevelopment/LocalDevelopmentOverview.md)
-15. [References & Technical Documentation](docs/ReferencesTechnicalDocumentation/ExtraReferences.md)
-
----
-
-## 1. Overview
+## Overview
 
 This project was independently undertaken as a personal engineering challenge to push beyond my existing technical capabilities, explore unfamiliar areas of software engineering, and confront complex problems I had never encountered before. It provided an opportunity to deepen my understanding through hands-on problem solving, architectural exploration, and the implementation of a complex financial transaction processing system from the ground up.
 
@@ -67,7 +19,53 @@ Rather than treating financial transactions as simple balance updates, the syste
 
 
 
+---
 
+## Table of Contents
+
+
+1. [Current Transfer Features](docs/CurrentImplementation/CurrentTransferFeatures.md)
+2. [Customer & Account Registration Workflows](docs/CustomerCases/CustomerCaseOverview.md)
+   - [2.1 B2B Customer Onboarding](docs/CustomerCases/B2BCustomerOnboarding.md)
+   - [2.2 User Registration & Authorization](docs/CustomerCases/UserRegistrationAuthorization.md)
+   - [2.3 Account Provisioning](docs/CustomerCases/AccountProvisioning.md)
+3. [Financial Transaction System](docs/FinancialTransactionSystem/TransactionSystemOverview.md)
+   - [3.1 Transaction Types](docs/FinancialTransactionSystem/TransactionTypes.md)
+   - [3.2 Same-Currency Transfers](docs/FinancialTransactionSystem/SameCurrencyHandling.md)
+   - [3.3 Foreign Exchange Operations](docs/FinancialTransactionSystem/ForeignExchangeHandling.md)
+   - [3.4 Multi-Leg Transaction Processing](docs/FinancialTransactionSystem/MultiLegHandling.md)
+   - [3.5 Transaction Approval & Execution](docs/FinancialTransactionSystem/ApprovalAndExecution.md)
+4. [Transaction Processing Pipelines](docs/TransactionProcessingPipelines/PIpelinesOverview.md)
+   - [4.1 Registration Pipeline](docs/TransactionProcessingPipelines/RegistrationPipeline.md)
+   - [4.2 Validation Pipeline](docs/TransactionProcessingPipelines/ValidationPipeline.md)
+   - [4.3 Transaction Creation Pipeline](docs/TransactionProcessingPipelines/TransactionCreationPipeline.md)
+   - [4.4 Execution & Ledger Posting Pipeline](docs/TransactionProcessingPipelines/ExecutionLedgerPostingPipeline.md)
+   - [4.5 Concurrency Control & Worker Coordination](docs/TransactionProcessingPipelines/ConcurrencyAndWorkers.md)
+5. [Financial Ledger & Accounting](docs/FinancialLedgerAccounting/FinancialOverview.md)
+   - [5.1 Double-Entry Bookkeeping](docs/FinancialLedgerAccounting/EntryBookkeepingHandling.md)
+   - [5.2 Immutable Ledger Entries](docs/FinancialLedgerAccounting/LedgerEntries.md)
+   - [5.3 Accounting Invariants & Ledger Balancing](docs/FinancialLedgerAccounting/InvariantAndBalancingHandling.md)
+6. [Transaction Lifecycle Management](docs/TransactionLifecycleManagement/LifecycleOverview.md)
+   - [6.1 Transaction State Management](docs/TransactionLifecycleManagement/TransactionStateHandling.md)
+   - [6.2 Cancellation & Reversal Operations](docs/TransactionLifecycleManagement/ReversalCancellationHandling.md)
+   - [6.3 Refund Processing](docs/TransactionLifecycleManagement/RefundHandling.md)
+   - [6.4 Overdraft & Balance Shortfall Management](docs/TransactionLifecycleManagement/OverdraftHandling.md)
+7. [Cross-Service Communication & Authorization](docs/CrossServiceCommunicationAuthorization/CrossServiceOverview.md)
+   - [7.1 Service Identity Management](docs/CrossServiceCommunicationAuthorization/ServiceIndentityHandling.md)
+   - [7.2 JWT-Based Service Authorization](docs/CrossServiceCommunicationAuthorization/JWTUsageImplementation.md)
+   - [7.3 Controller-Level Access Enforcement](docs/CrossServiceCommunicationAuthorization/ControllerLevelAccessHandling.md)
+8. [Data Handling & Database Optimization](docs/DataHandlingDatabaseOptimization/DataHandlingOverview.md)
+   - [8.1 Database Design](docs/DataHandlingDatabaseOptimization/DatabaseDesign.md)
+   - [8.2 Data Consistency & Integrity](docs/DataHandlingDatabaseOptimization/ConsistencyIntegrityHandling.md)
+   - [8.3 Query Optimization](docs/DataHandlingDatabaseOptimization/Optimization.md)
+   - [8.4 Failure Handling & Data Recovery](docs/DataHandlingDatabaseOptimization/FailureAndRecoveryHandling.md)
+9. [Internal Libraries & Shared Components](docs/InternalLibrariesSharedComponents/ProjectCoresLibraries.md)
+10. [Technology Stack](docs/TechnologyStack/TechnologyStacks.md)
+11. [Project Structure](docs/ProjectStructure/ProjectStructure.md)
+12. [Installation & Local Development](docs/InstallationLocalDevelopment/LocalDevelopmentOverview.md)
+13. [References & Technical Documentation](docs/ReferencesTechnicalDocumentation/ExtraReferences.md)
+
+---
 
 
 
