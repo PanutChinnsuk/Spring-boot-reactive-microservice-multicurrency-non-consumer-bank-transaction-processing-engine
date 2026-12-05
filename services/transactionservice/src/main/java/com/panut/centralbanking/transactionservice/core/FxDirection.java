@@ -13,4 +13,12 @@ public enum FxDirection {
         return this != MULTI &&
                 this != NONE;
     }
+
+    public boolean MULTI() {
+        return this == MULTI;
+    }
+
+    public boolean NONE() {
+        return this == NONE;
+    }
 }

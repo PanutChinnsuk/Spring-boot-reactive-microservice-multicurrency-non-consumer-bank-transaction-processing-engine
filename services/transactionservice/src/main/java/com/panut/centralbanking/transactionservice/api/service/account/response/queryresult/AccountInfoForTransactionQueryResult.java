@@ -71,6 +71,16 @@ public class AccountInfoForTransactionQueryResult {
     }
 
     @JsonIgnore
+    public AccountInfoForTransactionQueryResult notExpectedAccountBaseCurrency() {
+        return notExpectedAccountCurrency(CurrencyCode.getBaseCurrency());
+    }
+
+    @JsonIgnore
+    public AccountInfoForTransactionQueryResult expectedAccountBaseCurrency() {
+        return expectedAccountCurrency(CurrencyCode.getBaseCurrency());
+    }
+
+    @JsonIgnore
     public boolean isBaseCurrency() {
        return this.accountCurrency.equals(CurrencyCode.getBaseCurrency());
     }

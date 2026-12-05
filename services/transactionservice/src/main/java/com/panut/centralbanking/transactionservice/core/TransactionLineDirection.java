@@ -53,6 +53,18 @@ public enum TransactionLineDirection {
         return this == NONE;
     }
 
+    public TransactionLineDirection getSwitchedDirection() {
+        return switch (this) {
+            case NONE -> TransactionLineDirection.NONE;
+            case CLEARING_DEBIT -> TransactionLineDirection.CLEARING_CREDIT;
+            case CREDIT -> TransactionLineDirection.DEBIT;
+            case DEBIT -> TransactionLineDirection.CREDIT;
+            case CLEARING_CREDIT -> TransactionLineDirection.CLEARING_DEBIT;
+            case DEBIT_OVERDRAFT -> TransactionLineDirection.CREDIT_OVERDRAFT;
+            case CREDIT_OVERDRAFT -> TransactionLineDirection.DEBIT_OVERDRAFT;
+        };
+    }
+
 
 
 }

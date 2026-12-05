@@ -123,10 +123,8 @@ public class FxTransferPipeline {
                 .doOnNext(a -> log.info(
                         "Validated response info from account service"))
                 .map(response -> {
-                    response.getAccount(data.getFromAccountId()).notExpectedAccountCurrency(
-                            CurrencyCode.getBaseCurrency());
-                    response.getAccount(data.getToAccountId()).expectedAccountCurrency(
-                            CurrencyCode.getBaseCurrency());
+                    response.getAccount(data.getFromAccountId()).notExpectedAccountBaseCurrency();
+                    response.getAccount(data.getToAccountId()).expectedAccountBaseCurrency();
 
                     return response;
                 })
@@ -166,10 +164,8 @@ public class FxTransferPipeline {
                 .doOnNext(a -> log.info(
                         "Validated response info from account service"))
                 .map(response -> {
-                    response.getAccount(data.getFromAccountId()).expectedAccountCurrency(
-                            CurrencyCode.getBaseCurrency());
-                    response.getAccount(data.getToAccountId()).notExpectedAccountCurrency(
-                            CurrencyCode.getBaseCurrency());
+                    response.getAccount(data.getFromAccountId()).expectedAccountBaseCurrency();
+                    response.getAccount(data.getToAccountId()).notExpectedAccountBaseCurrency();
 
                     return response;
                 })

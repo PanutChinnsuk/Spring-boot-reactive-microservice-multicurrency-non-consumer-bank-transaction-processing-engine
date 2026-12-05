@@ -90,4 +90,9 @@ public class TransactionProfile extends VersionedUUIDStringEntity {
     }
 
 
+    public boolean isMultiFx() {
+        return this.fxDirection.MULTI();
+    }
+
+
 }

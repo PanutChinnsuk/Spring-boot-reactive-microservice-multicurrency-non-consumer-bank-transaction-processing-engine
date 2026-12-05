@@ -37,9 +37,9 @@ public class InternalTransferPipelinePolicies {
                         if (policy.IS_INTERNAL())
                             account.expectedInternalAccount();
                         if (policy.IS_BASE_CURRENCY())
-                            account.expectedAccountCurrency(CurrencyCode.getBaseCurrency());
+                            account.expectedAccountBaseCurrency();
                         if (policy.IS_FOREIGN_CURRENCY())
-                            account.notExpectedAccountCurrency(CurrencyCode.getBaseCurrency());
+                            account.notExpectedAccountBaseCurrency();
 
                     });
                 });

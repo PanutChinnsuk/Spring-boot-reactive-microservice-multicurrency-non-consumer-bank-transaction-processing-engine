@@ -4,6 +4,7 @@ import com.panut.centralbanking.transactionservice.infrastructure.model.datacont
 import com.panut.centralbanking.transactionservice.infrastructure.repository.TransactionMultiFxDirectionContentRepository;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 @Component
 public class TransactionMultiFxDirectionContentQuery {
@@ -16,5 +17,11 @@ public class TransactionMultiFxDirectionContentQuery {
 
     public Flux<TransactionMultiFxDirectionContent> getFrom(final String transactionId) {
         return repository.findByTransactionId(transactionId);
+    }
+
+    public Mono<TransactionMultiFxDirectionContent> getWithLine(final String transactionId,
+                                                                final String transactionLineId) {
+        return repository.findByTransactionIdAndTransactionLineId(transactionId,
+                transactionLineId);
     }
 }

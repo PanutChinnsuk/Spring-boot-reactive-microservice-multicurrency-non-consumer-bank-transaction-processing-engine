@@ -22,11 +22,18 @@ public class AccountData {
     private BigDecimal amount;
     private BigDecimal convertedAmount;
     private final String ledgerAccountId;
-    private final TransactionLineDirection direction;
+    private TransactionLineDirection direction;
 
     @Nullable
     private CustomAccountTransferDataFxContext passedTransferDataFxContext;
 
+
+
+    public AccountData switchDirection() {
+        this.direction = this.direction.getSwitchedDirection();
+
+        return this;
+    }
 
 
     public AccountData passContexts(final CustomAccountTransferData customAccountTransferData) {
@@ -102,17 +109,29 @@ public class AccountData {
 
 
     public static class V1 {
-        public static AccountData accountData(final AccountInfoForTransactionQueryResult accountInfo,
+        public static AccountData defaultValue(final String accountId,
                                       final BigDecimal transferingAmount,
                                       final BigDecimal convertedTransferingAmount,
                                       final String usedLedgerAccountId,
                                       final TransactionLineDirection direction) {
-            return new AccountData(accountInfo.getId(),
+            return new AccountData(accountId,
                     transferingAmount,
                     convertedTransferingAmount,
                     usedLedgerAccountId,
                     direction,
                     null);
+        }
+
+        public static AccountData accountData(final AccountInfoForTransactionQueryResult accountInfo,
+                                              final BigDecimal transferingAmount,
+                                              final BigDecimal convertedTransferingAmount,
+                                              final String usedLedgerAccountId,
+                                              final TransactionLineDirection direction) {
+            return defaultValue(accountInfo.getId(),
+                    transferingAmount,
+                    convertedTransferingAmount,
+                    usedLedgerAccountId,
+                    direction);
         }
 
         public static AccountData linearCredit(final AccountInfoForTransactionQueryResult accountInfo,

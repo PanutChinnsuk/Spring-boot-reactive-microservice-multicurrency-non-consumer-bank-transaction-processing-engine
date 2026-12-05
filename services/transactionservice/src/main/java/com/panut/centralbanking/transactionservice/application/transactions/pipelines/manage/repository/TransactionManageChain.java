@@ -8,6 +8,9 @@ import com.panut.centralbanking.transactionservice.core.LedgerType;
 import com.panut.centralbanking.transactionservice.infrastructure.model.Transaction;
 import com.panut.centralbanking.transactionservice.infrastructure.model.TransactionLine;
 import com.panut.centralbanking.transactionservice.infrastructure.model.TransactionProfile;
+import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiFxContent;
+import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiFxDirectionContent;
+import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionOverdraftContent;
 import com.panut.centralbanking.transactionservice.infrastructure.model.events.BalanceChangeEvent;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -28,6 +31,10 @@ public class TransactionManageChain {
     private Transaction transaction;
     private TransactionProfile transactionProfile;
     private Flux<TransactionLine> transactionLines;
+    private Flux<TransactionOverdraftContent> overdraftContents;
+    private Flux<TransactionMultiFxContent> multiFxContents;
+    private Flux<TransactionMultiFxDirectionContent> multiFxDirectionContents;
+
     private Map<String, LedgerType> ledgerTypeMap;
     private List<BalanceChangeEvent> balanceChangeEvents = new ArrayList<>();
 
@@ -77,6 +84,35 @@ public class TransactionManageChain {
             return Mono.just(this);
         });
     }
+
+    public Mono<TransactionManageChain> overdraftContents(
+            final Flux<TransactionOverdraftContent> overdraftContents) {
+        return Mono.defer(() -> {
+            this.overdraftContents = overdraftContents;
+
+            return Mono.just(this);
+        });
+    }
+
+    public Mono<TransactionManageChain> multiFxContents(
+            final Flux<TransactionMultiFxContent> multiFxContents) {
+        return Mono.defer(() -> {
+            this.multiFxContents = multiFxContents;
+
+            return Mono.just(this);
+        });
+    }
+
+
+    public Mono<TransactionManageChain> multiFxDirectionContents(
+            final Flux<TransactionMultiFxDirectionContent> multiFxDirectionContents) {
+        return Mono.defer(() -> {
+            this.multiFxDirectionContents = multiFxDirectionContents;
+
+            return Mono.just(this);
+        });
+    }
+
 
     public void addBalanceChangeEvent(final BalanceChangeEvent event) {
         balanceChangeEvents.add(event);
