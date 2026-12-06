@@ -41,6 +41,9 @@ public class BalanceChangeData {
 
     @NotBlank
     private String transactionId;
+    private String transactionLineId;
+
+
 
     @Nullable
     private OverdraftChangeContext overdraftChangeContext;

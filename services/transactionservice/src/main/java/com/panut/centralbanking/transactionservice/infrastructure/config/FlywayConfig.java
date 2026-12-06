@@ -24,6 +24,7 @@ public class FlywayConfig {
                         r2dbcProperties.getPassword())
                 .batch(true)
                 .baselineOnMigrate(true)
+                .table("transaction_service_flyway_history")
                 .load();
         flyway.migrate();
 

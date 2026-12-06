@@ -1,5 +1,5 @@
 
-CREATE TABLE IF NOT EXISTS IF NOT EXISTS `internal_accounts` (
+CREATE TABLE IF NOT EXISTS `internal_accounts` (
   `id` varchar(255) NOT NULL,
   `account_id` varchar(255) NOT NULL,
   `internal_account_type` varchar(45) NOT NULL,
