@@ -9,10 +9,7 @@ import com.panut.centralbanking.transactionservice.api.service.fxRate.response.F
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateMultiGetResponse;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 
 public class DataBuilder {
@@ -33,14 +30,16 @@ public class DataBuilder {
     public static String fxCAD = SeededDatabase.ID_FX_RATE_USD_CAD;
     public static String fxAED = SeededDatabase.ID_FX_RATE_USD_AED;
 
-    public static GetAccountsInfoForTransactionResponse validAccountsInfo(String... accountIds) {
+    public static GetAccountsInfoForTransactionResponse validAccountsInfo(Set<String> markedInternal,
+                                                                          String... accountIds) {
         List<AccountInfoForTransactionQueryResult> queryResults = new ArrayList<>();
 
         Arrays.stream(accountIds).forEach(id -> {
             queryResults.add(
                     new AccountInfoForTransactionQueryResult(id,
                             CurrencyCode.getBaseCurrency(), AccountStatus.ACTIVE,
-                            null)
+                            markedInternal.contains(id)
+                    ? id : null)
             );
         });
 

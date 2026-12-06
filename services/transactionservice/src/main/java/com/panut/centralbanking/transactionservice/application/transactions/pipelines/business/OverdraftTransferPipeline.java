@@ -30,6 +30,7 @@ public class OverdraftTransferPipeline {
                 new GetAccountsInfoForTransactionRequest(data.asAccountIds()))
                 .doOnNext(a -> log.info("get accounts info"))
                 .map(info -> info.compact()
+                        .sort()
                         .expectedSize(data.getFixedSize())
                         .expectedNonInternalSize(data.getFixedNonInternalSize())
                         .expectedInternalSize(data.getFixedInternalSize())

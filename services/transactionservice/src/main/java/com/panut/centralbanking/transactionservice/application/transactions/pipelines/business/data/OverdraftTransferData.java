@@ -4,6 +4,7 @@ import com.panut.centralbanking.appcore.exceptions.BusinessException;
 import com.panut.centralbanking.appcore.exceptions.SystemMisused;
 import com.panut.centralbanking.appcore.util.ListValues;
 import com.panut.centralbanking.transactionservice.application.ledgeraccount.LedgerCode;
+import lombok.Data;
 import lombok.Getter;
 import reactor.core.publisher.Mono;
 
@@ -12,6 +13,7 @@ import java.util.*;
 
 
 @Getter
+@Data
 public class OverdraftTransferData implements AbstractPipelineTransferData{
     private final String fromAccountId;
     private final String collectorAccountId;

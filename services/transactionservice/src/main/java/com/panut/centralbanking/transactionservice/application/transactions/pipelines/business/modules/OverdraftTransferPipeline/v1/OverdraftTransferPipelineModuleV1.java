@@ -1,6 +1,7 @@
 package com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.OverdraftTransferPipeline.v1;
 
 import com.panut.centralbanking.appcore.util.ListValues;
+import com.panut.centralbanking.appcurrencycore.CurrencyCode;
 import com.panut.centralbanking.transactionservice.api.service.account.response.GetAccountsInfoForTransactionResponse;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.FxRateServiceController;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.request.FxRateGetByIdRequest;
@@ -11,6 +12,7 @@ import com.panut.centralbanking.transactionservice.api.service.internalaccount.I
 import com.panut.centralbanking.transactionservice.api.service.internalaccount.response.GetFxInternalAccountResponse;
 import com.panut.centralbanking.transactionservice.application.calculations.conversions.FxRateCurrencyConversion;
 import com.panut.centralbanking.transactionservice.application.ledgeraccount.query.LedgerAccountQuery;
+import com.panut.centralbanking.transactionservice.application.transactions.contents.multifx.query.TransactionMultiFxContentQuery;
 import com.panut.centralbanking.transactionservice.application.transactions.contents.multifxdirection.query.TransactionMultiFxDirectionContentQuery;
 import com.panut.centralbanking.transactionservice.application.transactions.contents.overdraft.query.TransactionOverdraftContentQuery;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.data.OverdraftTransferData;
@@ -26,6 +28,7 @@ import com.panut.centralbanking.transactionservice.core.TransactionLineDirection
 import com.panut.centralbanking.transactionservice.core.TransactionType;
 import com.panut.centralbanking.transactionservice.infrastructure.model.Transaction;
 import com.panut.centralbanking.transactionservice.infrastructure.model.TransactionProfile;
+import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiFxContent;
 import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiFxDirectionContent;
 import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionOverdraftContent;
 import lombok.Getter;
@@ -36,6 +39,7 @@ import reactor.core.publisher.Mono;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @Getter
 class OverdraftTransferChain {
@@ -44,6 +48,7 @@ class OverdraftTransferChain {
     private TransactionProfile possibleOfTransaction;
     private TransactionMultiFxDirectionContent possibleFxDirectionContent;
     private GetFxInternalAccountResponse possibleClearingAccounts;
+    private Map<CurrencyCode, TransactionMultiFxContent> possibleMultiFxContentMap;
 
 
     public Mono<OverdraftTransferChain> ledgerAccountId(final String ledgerAccountId) {
@@ -112,6 +117,7 @@ public class OverdraftTransferPipelineModuleV1 {
     private final LedgerAccountQuery ledgerAccountQuery;
     private final TransactionMultiFxDirectionContentQuery fxDirectionContentQuery;
     private final InternalAccountQueryServiceController internalAccountServiceController;
+    private final TransactionMultiFxContentQuery fxContentQuery;
 
     public OverdraftTransferPipelineModuleV1(TransactionOverdraftContentQuery overdraftContentQuery,
                                              TransactionRegisterPipeline registerPipeline,
@@ -119,7 +125,8 @@ public class OverdraftTransferPipelineModuleV1 {
                                              TransactionProfileQuery transactionProfileQuery,
                                              LedgerAccountQuery ledgerAccountQuery,
                                              TransactionMultiFxDirectionContentQuery fxDirectionContentQuery,
-                                             InternalAccountQueryServiceController internalAccountServiceController) {
+                                             InternalAccountQueryServiceController internalAccountServiceController,
+                                             TransactionMultiFxContentQuery fxContentQuery) {
         this.overdraftContentQuery = overdraftContentQuery;
         this.registerPipeline = registerPipeline;
         this.fxRateServiceController = fxRateServiceController;
@@ -127,12 +134,14 @@ public class OverdraftTransferPipelineModuleV1 {
         this.ledgerAccountQuery = ledgerAccountQuery;
         this.fxDirectionContentQuery = fxDirectionContentQuery;
         this.internalAccountServiceController = internalAccountServiceController;
+        this.fxContentQuery = fxContentQuery;
     }
 
 
     public Mono<TransactionCreationPipelineResult> transferOverdraft(final OverdraftTransferData data,
                                                                      final GetAccountsInfoForTransactionResponse accountsInfo) {
         return Mono.just(new OverdraftTransferChain())
+                .doOnNext(a -> log.info("start overdraft chain"))
                 .flatMap(chain -> {
                     if (data.hasOfTransactionId())
                         return transactionProfileQuery
@@ -157,91 +166,125 @@ public class OverdraftTransferPipelineModuleV1 {
 
 
 
+
                     return Mono.just(chain.hasTransaction())
                             .flatMap(has -> {
-                                var fxRateId = chain.getPossibleOfTransaction()
-                                        .getFxRateId();
-
-                                if (has && fxRateId != null)
+                                if (has && chain.getPossibleOfTransaction()
+                                        .getFxRateId() != null)
                                     return fxRateServiceController
-                                            .getById(new FxRateGetByIdRequest(fxRateId));
+                                            .getById(new FxRateGetByIdRequest(
+                                                    chain.getPossibleOfTransaction()
+                                                            .getFxRateId()
+                                            ))
+                                            .doOnNext(a ->
+                                                    log.info("has fxRateId before hand " +
+                                                            "getting latest conversion by id."));
 
-                                var request = FxRateGetLatestRequest.withDefault(forCurrency);
-                                return fxRateServiceController
-                                        .getLatestFxRate(request);
+                                //TO DO
+                                if (has && chain.getPossibleOfTransaction().isMultiFx());
+
+                                return defaultLatestConversion(forCurrency);
                             })
                             .flatMap(chain::latestConversion)
-                            .doOnError(a ->
+                            .doOnNext(a ->
                                     log.info("required fx rate, put latest conversion " +
                                             "into chain"))
                             .flatMap(overdraftChain ->
                                     internalAccountServiceController.getFxInternalAccounts()
                                             .flatMap(overdraftChain::possibleClearingAccounts)
                             )
-                            .doOnError(a ->
+                            .doOnNext(a ->
                                     log.info("required fx rate, put clearing internal accounts " +
                                             "into chain"));
                 })
                 .flatMap(chain -> ledgerAccountQuery
                         .findIdGeneric(data.getLedgerCode().getValue())
                         .flatMap(chain::ledgerAccountId)
+                        .doOnNext(a -> log.info("map ledger accounts"))
                 )
                 .flatMap(chain -> {
-                    if (data.hasTransactionLinePinPoint())
+                    if (data.hasTransactionLinePinPoint()) {
+                        log.info("pinpointing multi fx direction content");
                         return fxDirectionContentQuery
-                                .getWithLine(data.getPossibleTransactionLineId())
+                                .getWithLine(data.getFromAccountId(),
+                                        data.getPossibleTransactionLineId())
                                 .flatMap(chain::fxDirectionContent)
                                 .doOnNext(a ->
                                         log.info("data provided multi fx direction " +
                                                 "identity, put direction into chain for multi fx"));
 
+                    }
+
+                    log.info("does not pinpoint multi fx direction content");
                     return Mono.just(chain);
                 })
                 .flatMap(chain -> {
                     List<AccountData> accountDatas = new ArrayList<>();
                     var ledgerAccountId = chain.getLedgerAccountId();
 
-
-
                     var collectorAccount = accountsInfo
                             .getAccount(data.getCollectorAccountId());
                     var fromAccount = accountsInfo
                             .getAccount(data.getFromAccountId());
 
-
-
                     var originalAmount = data.getAmount();
                     BigDecimal modifyingAmount = data.getAmount();
+
+
 
 
                     var fxRateData = FxRateData.empty();
 
                     if (!fromAccount.isBaseCurrency()) {
+                        log.info("fromAccount is not base currency");
                         var fxDirection = FxDirection.TREASURY;
+
 
                         if (chain.hasTransaction())
                             fxDirection = chain.getPossibleOfTransaction().getFxDirection();
 
+                        //Handling for system misused
+                        if (fxDirection.NONE())
+                            fxDirection = FxDirection.TREASURY;
+
+
+                        log.info("fxDirection using {}", fxDirection);
+                        log.info("fxRateData: {}", fxRateData);
                         //Mandatory
                         var latestConversion = chain.getPossibleLatestConversion();
 
                         if (fxDirection.MULTI() || chain.hasMultiFxDirection()) {
-                            var fromMultiDirection = chain.getPossibleFxDirectionContent()
-                                    .getFxDirection();
+                            log.info("fx direction is multi? {}, has multi fx direction? {}",
+                                    fxDirection.MULTI(), chain.hasMultiFxDirection());
+
+                            var directionContent = chain.getPossibleFxDirectionContent();
+                            var fromMultiDirection = FxDirection.TREASURY;
+
+                            if (directionContent != null) {
+                                fromMultiDirection = directionContent.getFxDirection();
+                            }
+
+
+
+                            log.info("fromMultiDirection: {}", fromMultiDirection);
 
 
                             modifyingAmount = FxRateCurrencyConversion
                                     .V1
                                     .divide(modifyingAmount, latestConversion, fromMultiDirection);
+
+                            fxRateData = replaced(fromMultiDirection, latestConversion);
                         }else {
                             modifyingAmount = FxRateCurrencyConversion
                                     .V1
                                     .divide(modifyingAmount, latestConversion, fxDirection
                                     );
+                            fxRateData = replaced(fxDirection, latestConversion);
                         }
 
 
-                        fxRateData = FxRateData.empty(fxDirection);
+
+
                         var clearing = chain.getPossibleClearingAccounts()
                                 .getFxClearingInternalAccountId();
 
@@ -253,18 +296,24 @@ public class OverdraftTransferPipelineModuleV1 {
                                 .defaultValue(clearing, originalAmount, originalAmount,
                                         ledgerAccountId,
                                         TransactionLineDirection.CLEARING_CREDIT));
+
+
                     }
 
 
                     var fromAccoutData = AccountData
                             .V1
-                            .accountData(fromAccount, originalAmount, modifyingAmount,
+                            .accountData(fromAccount, originalAmount, originalAmount,
                                     ledgerAccountId, TransactionLineDirection.DEBIT_OVERDRAFT);
                     var collector = AccountData
                             .V1
                             .linearCredit(collectorAccount, modifyingAmount, ledgerAccountId);
                     accountDatas.add(collector);
                     accountDatas.add(fromAccoutData);
+
+                    log.info("final account datas size, {}", accountDatas.size());
+                    log.info("original amount: {}", originalAmount);
+                    log.info("modifyingAmount: {}", modifyingAmount);
 
 
                     var registerData = new PreTransactionRegisterData(
@@ -275,6 +324,12 @@ public class OverdraftTransferPipelineModuleV1 {
                     return registerPipeline.register(registerData);
                 });
 
+    }
+
+    private FxRateData replaced(final FxDirection pointing,
+                               final FxRateGetResponse latestConversion) {
+        return FxRateData.empty(pointing)
+                .withId(latestConversion.getFxRateId());
     }
 
     private TransactionOverdraftContext toOverdraftContext(
@@ -288,13 +343,23 @@ public class OverdraftTransferPipelineModuleV1 {
                             .build())
                     .toList();
 
+            log.info("overdraftTransferData provided overdraftedIds, content size: {}",
+                    contents.size());
+
             return new TransactionOverdraftContext(contents);
         }
 
 
-
-        return new TransactionOverdraftContext();
+        log.info("overdraftTransferData does not provide overdraftedIds, returning nothing");
+        return null;
     }
 
+
+    private Mono<FxRateGetResponse> defaultLatestConversion(final CurrencyCode forCurrency) {
+        var request = FxRateGetLatestRequest.withDefault(forCurrency);
+        return fxRateServiceController
+                .getLatestFxRate(request)
+                .doOnNext(a -> log.info("fall back to getting latest conversion"));
+    }
 
 }

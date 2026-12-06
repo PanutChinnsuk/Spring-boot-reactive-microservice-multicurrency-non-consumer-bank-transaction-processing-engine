@@ -54,6 +54,11 @@ public class Retrieves {
 
 
 
+    private static final Supplier<Throwable> defaultEmptyError() {
+        return () -> new NotFound("Retrives is completed, but reactive value is empty");
+    }
+
+
     public static final <T>Mono<CommonResult<T>> doRequest(final WebClient webClient,
                                                            final String fullPath,
                                                            final Object body,
@@ -70,7 +75,10 @@ public class Retrieves {
                     if (!result.isSuccess()) error(result,
                             onError, name);
                     return Mono.just(result);
-                });
+                })
+                .switchIfEmpty(
+                       Mono.error(defaultEmptyError())
+                );
     }
 
 
@@ -85,7 +93,10 @@ public class Retrieves {
                 .uri(fullPath)
                 .bodyValue(body)
                 .retrieve()
-                .bodyToMono(reference);
+                .bodyToMono(reference)
+                .switchIfEmpty(
+                        Mono.error(defaultEmptyError())
+                );
     }
 
     public static final Mono<CommonResult> doRequest(final WebClient webClient,
@@ -103,7 +114,10 @@ public class Retrieves {
                     if (!result.isSuccess()) error(result,
                             onError, name);
                     return Mono.just(result);
-                });
+                })
+                .switchIfEmpty(
+                        Mono.error(defaultEmptyError())
+                );
     }
 
     public static final <T>Mono<T> doRequest(final WebClient webClient,
@@ -117,7 +131,9 @@ public class Retrieves {
                 .uri(fullPath)
                 .bodyValue(body)
                 .retrieve()
-                .bodyToMono(expectedClass);
+                .bodyToMono(expectedClass).switchIfEmpty(
+                        Mono.error(defaultEmptyError())
+                );
     }
 
     public static final <T>Mono<T> doRequest(final WebClient webClient,
@@ -129,7 +145,9 @@ public class Retrieves {
                 .post()
                 .uri(fullPath)
                 .retrieve()
-                .bodyToMono(expectedClass);
+                .bodyToMono(expectedClass).switchIfEmpty(
+                        Mono.error(defaultEmptyError())
+                );
     }
 
     public static final <T> Flux<T> doRequestFlux(final WebClient webClient,
@@ -141,6 +159,9 @@ public class Retrieves {
                 .post()
                 .uri(fullPath)
                 .retrieve()
-                .bodyToFlux(expectedClass);
+                .bodyToFlux(expectedClass)
+                .switchIfEmpty(
+                        Mono.error(defaultEmptyError())
+                );
     }
 }
