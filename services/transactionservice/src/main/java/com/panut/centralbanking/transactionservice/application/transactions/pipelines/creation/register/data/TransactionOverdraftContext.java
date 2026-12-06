@@ -14,8 +14,6 @@ import java.util.List;
 public class TransactionOverdraftContext {
     private List<TransactionOverdraftContent> contents;
 
-
-
     public boolean hasContents() {
         return ListValues.hasValue(contents);
     }
