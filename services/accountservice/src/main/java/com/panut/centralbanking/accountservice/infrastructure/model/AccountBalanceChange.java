@@ -6,6 +6,7 @@ import com.panut.centralbanking.accountservice.core.BalanceChangeType;
 import com.panut.centralbanking.accountservice.core.BalanceImpact;
 import com.panut.centralbanking.appR2dbccore.persistence.UUIDBasedStringEntity;
 import com.panut.centralbanking.appcore.exceptions.SystemMisused;
+import com.panut.centralbanking.appcore.util.ListValues;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -62,15 +63,21 @@ public class AccountBalanceChange extends UUIDBasedStringEntity {
     @Transient
     private String eventId;
 
+    @Transient
+    private String transactionLineId;
+
 
     public boolean hasOverdraftChangeContext() {
-        return this.overdraftChangeContext != null &&
-                !this.overdraftChangeContext.getAccountOverdraftIds().isEmpty();
+        if (this.overdraftChangeContext == null)
+            return false;
+
+        return ListValues.hasValue(overdraftChangeContext.getAccountOverdraftIds());
     }
 
     public boolean hasEventId() {
         return this.eventId != null;
     }
+
 
 
     public AccountBalanceChange withOverdraftChangeContext(final OverdraftChangeContext ctx) {
@@ -94,6 +101,19 @@ public class AccountBalanceChange extends UUIDBasedStringEntity {
 
         return this;
     }
+
+    public AccountBalanceChange withTransactionLineId(final String transactionLineId) {
+        if (this.transactionLineId != null)
+            throw new SystemMisused("AccountBalanceChange transactionLineId " +
+                    "can only be passed once.");
+
+        this.transactionLineId = transactionLineId;
+
+
+        return this;
+    }
+
+
 
 
 }

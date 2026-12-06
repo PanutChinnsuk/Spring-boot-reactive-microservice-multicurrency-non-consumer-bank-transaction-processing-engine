@@ -221,6 +221,8 @@ public class BalanceChangeServiceImpl implements BalanceChangeService {
                                         chain.getOverdraftMap(),
                                         accountId);
 
+
+
                         if (!possibleOverdrafts.isEmpty())
                             pendingOverdrafts.addAll(possibleOverdrafts);
                         if (!possibleRollbackOverdrafts.isEmpty())
@@ -320,8 +322,8 @@ public class BalanceChangeServiceImpl implements BalanceChangeService {
 
                                     return processed;
                                 })
-                                .doOnSuccess(justProcessed ->
-                                        justProcessedProducer.unmandatorySend(justProcessed))
+                              //IF REQUIRED  .doOnSuccess(justProcessed ->
+                                      //  justProcessedProducer.unmandatorySend(justProcessed))
                         )
 
                         .thenReturn(result)
@@ -355,6 +357,7 @@ public class BalanceChangeServiceImpl implements BalanceChangeService {
                         log.info("safeDatas is empty, skipping the entire bulk method");
                         return Mono.empty();
                     }
+
 
 
                     return recordService.create(datasToRecords(datas))
@@ -430,6 +433,7 @@ public class BalanceChangeServiceImpl implements BalanceChangeService {
                                 .build()
                                 .withOverdraftChangeContext(data.getOverdraftChangeContext())
                                 .withEventId(data.getEventId())
+                                .withTransactionLineId(data.getTransactionLineId())
                 ).toList();
     }
 

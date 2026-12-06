@@ -94,7 +94,8 @@ public class AccountBalance extends VersionedUUIDStringEntity {
         String transactionId = change.getTransactionId();
 
         var overdraftData = AccountOverdraftCreateData
-                .createDefault(accountId, overdrafted, transactionId);
+                .createDefault(accountId, overdrafted, transactionId,
+                        change.getTransactionLineId());
         addOverdraftedSimple(overdrafted);
 
         deductSimple(available, type);
@@ -108,6 +109,7 @@ public class AccountBalance extends VersionedUUIDStringEntity {
                 = new ArrayList<>();
 
         changes.forEach(change -> {
+
             log.info("asc order account balance change orchest {}", change
                     .getBalanceImpact().getAscendingPriority());
 
@@ -351,7 +353,8 @@ public class AccountBalance extends VersionedUUIDStringEntity {
            return AccountOverdraftCreateData.createDefault(
                    accountId,
                    leftover,
-                   change.getTransactionId()
+                   change.getTransactionId(),
+                   change.getTransactionLineId()
            );
         }
 

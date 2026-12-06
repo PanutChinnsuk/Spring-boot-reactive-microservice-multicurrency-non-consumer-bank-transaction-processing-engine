@@ -51,4 +51,7 @@ public interface AccountOverdraftTestRepository
             WHERE od.id IN (:ids)
             """)
     Flux<AccountOverdraft> findByIds(@Param("ids")Collection<String> ids);
+
+
+    Flux<AccountOverdraft> findByAccountId(String accountId);
 }

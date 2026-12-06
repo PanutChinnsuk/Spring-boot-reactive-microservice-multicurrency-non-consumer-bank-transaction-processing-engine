@@ -29,6 +29,8 @@ public class AccountOverdraftCreateData {
 
     private String transactionId;
 
+    private String transactionLineId;
+
     @JsonIgnore
     public AccountOverdraftCreateData addOverdraftAmount(final BigDecimal amount) {
         this.amount = this.amount.add(amount);
@@ -39,8 +41,10 @@ public class AccountOverdraftCreateData {
     @JsonIgnore
     public static AccountOverdraftCreateData createDefault(final String accountId,
                                                            final BigDecimal amount,
-                                                           final @Nullable String transactionId) {
+                                                           final @Nullable String transactionId,
+                                                           final @Nullable String transactionLineId) {
         return new AccountOverdraftCreateData(accountId, amount,
-                LocalDateTime.now(), transactionId);
+                LocalDateTime.now(), transactionId,
+                transactionLineId);
     }
 }

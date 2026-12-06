@@ -66,6 +66,7 @@ public class AccountOverdraftSimpleCycleTest implements IntegrationDevTest {
                         BalanceChangeType.BALANCE,
                         BalanceImpact.DEDUCT,
                         LocalDateTime.now(),
+                        null,
                         null)
         );
     }
@@ -78,6 +79,7 @@ public class AccountOverdraftSimpleCycleTest implements IntegrationDevTest {
                         BalanceChangeType.OVERDRAFTED,
                         BalanceImpact.DEDUCT,
                         LocalDateTime.now(),
+                        null,
                         null)
         );
     }

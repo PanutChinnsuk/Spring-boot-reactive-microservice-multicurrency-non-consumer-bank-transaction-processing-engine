@@ -111,7 +111,8 @@ public class AccountOverdraftCycleTest implements IntegrationDevTest {
                     BalanceChangeType.OVERDRAFTED,
                     balanceImpact,
                     LocalDateTime.now(),
-                    null)
+                    null,
+                    SeededDatabase.ID_TRANSACTION_LINE_1)
                     .withOverdraftChangeContext(
                             new OverdraftChangeContext(ovdIds)
                     )
@@ -128,7 +129,8 @@ public class AccountOverdraftCycleTest implements IntegrationDevTest {
                         BalanceChangeType.OVERDRAFTED,
                         balanceImpact,
                         LocalDateTime.now(),
-                        null)
+                        null,
+                        SeededDatabase.ID_TRANSACTION_LINE_1)
                         .withOverdraftChangeContext(
                                 new OverdraftChangeContext(List.of(
                                         SeededDatabase.ID_INVALID_1,
@@ -411,6 +413,9 @@ public class AccountOverdraftCycleTest implements IntegrationDevTest {
                             .stream().filter(a ->
                             a.getAmount().equals(leftover))
                             .toList().getFirst();
+
+            Assertions.assertNotNull(newCreatedOverdrafted.getTransactionLineId(), "" +
+                    "line pinpoint");
 
             Assertions.assertNotNull(newCreatedOverdrafted, "new overdrafted " +
                     "not null");

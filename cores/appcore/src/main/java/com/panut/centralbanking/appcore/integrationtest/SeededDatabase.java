@@ -73,4 +73,6 @@ public class SeededDatabase {
     public static final String ID_LEDGER_ACCOUNT_NO_ASSET_EXPENSE = "TEST_NO_ASSET_EXPENSE";
     public static final String ID_LEDGER_ACCOUNT_ASSET = "TEST_ASSET";
     public static final String ID_LEDGER_ACCOUNT_EXPENSE = "TEST_EXPENSE";
+
+    public static final String ID_TRANSACTION_LINE_1 = "TEST";
 }

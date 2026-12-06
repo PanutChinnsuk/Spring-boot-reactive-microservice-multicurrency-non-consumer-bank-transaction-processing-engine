@@ -30,6 +30,9 @@ public class AccountOverdraft extends VersionedUUIDStringEntity {
     @Column("transaction_id")
     private String transactionId;
 
+    @Column("transaction_line_id")
+    private String transactionLineId;
+
     @Column("overdrafted_at")
     private LocalDateTime overdraftedAt;
 
@@ -41,7 +44,8 @@ public class AccountOverdraft extends VersionedUUIDStringEntity {
                             BigDecimal amount,
                             BigDecimal paid,
                             String transactionId,
-                            LocalDateTime overdraftedAt) {
+                            LocalDateTime overdraftedAt,
+                            String transactionLineId) {
         this.accountId = accountId;
         this.amount = amount;
         this.paid = paid == null
@@ -50,7 +54,14 @@ public class AccountOverdraft extends VersionedUUIDStringEntity {
         this.transactionId = transactionId;
         this.accountOverdraftStatus = AccountOverdraftStatus.UNPAID;
         this.overdraftedAt = overdraftedAt;
+        this.transactionLineId = transactionLineId;
         setInsert();
+    }
+
+    public AccountOverdraft withTransactionLineId(final String transactionLineId) {
+        this.transactionLineId = transactionLineId;
+
+        return this;
     }
 
     public AccountOverdraft paid(final BigDecimal amount) {

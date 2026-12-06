@@ -64,6 +64,7 @@ public class TransactionBalanceClearingModuleTest implements IntegrationDevTest 
                         BalanceChangeType.BALANCE,
                         BalanceImpact.DEDUCT,
                         LocalDateTime.now(),
+                        null,
                         null),
                 new BalanceChangeData(SeededDatabaseIdFlag.getTestRandomUUIDString(),
                         accountId,
@@ -71,6 +72,7 @@ public class TransactionBalanceClearingModuleTest implements IntegrationDevTest 
                         BalanceChangeType.RESERVE,
                         BalanceImpact.ADD,
                         LocalDateTime.now(),
+                        null,
                         null)
         );
     }

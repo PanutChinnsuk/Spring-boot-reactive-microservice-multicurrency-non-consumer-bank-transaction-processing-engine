@@ -124,6 +124,7 @@ public class AccountOverdraftConnectionFactory {
                                         .accountId(data.getAccountId())
                                         .amount(data.getAmount())
                                         .overdraftedAt(data.getOverdraftedAt())
+                                        .transactionLineId(data.getTransactionLineId())
                                         .build())
                                 .toList();
                 log.info("turn create datas into balance overdraft records");
@@ -138,11 +139,13 @@ public class AccountOverdraftConnectionFactory {
                             paid,
                             status,
                             version,
+                            transaction_line_id,
                             transaction_id
+                            
                        )    
                        VALUES 
                        """);
-                String toAppend = "(?,?,?,?,?,?,?)";
+                String toAppend = "(?,?,?,?,?,?,?,?)";
 
                 log.info("batch insert balance overdraft records");
 
@@ -160,6 +163,7 @@ public class AccountOverdraftConnectionFactory {
 
                     log.info("current statement overdraft id, {}", overdraft.getId());
 
+
                     statement = statement.bind(bindIndex++, overdraft.getId())
                             .bind(bindIndex++, overdraft.getAccountId())
                             .bind(bindIndex++, overdraft.getAmount())
@@ -168,11 +172,18 @@ public class AccountOverdraftConnectionFactory {
                             .bind(bindIndex++, overdraft.getDefaultVersionValue());
 
                     String transactionId = overdraft.getTransactionId();
+                    String lineId = overdraft.getTransactionLineId();
+
+                    if (lineId == null) {
+                        statement = statement.bindNull(bindIndex++, String.class);
+                    }else {
+                        statement = statement.bind(bindIndex++, lineId);
+                    }
 
                     if (transactionId == null) {
                         statement = statement.bindNull(bindIndex++, String.class);
                     }else {
-                        statement = statement.bind(bindIndex++, toAppend);
+                        statement = statement.bind(bindIndex++, transactionId);
                     }
 
 

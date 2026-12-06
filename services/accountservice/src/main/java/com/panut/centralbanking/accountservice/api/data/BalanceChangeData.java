@@ -41,6 +41,7 @@ public class BalanceChangeData {
 
     @NotBlank
     private String transactionId;
+
     private String transactionLineId;
 
 
@@ -55,7 +56,8 @@ public class BalanceChangeData {
                              BalanceChangeType balanceChangeType,
                              BalanceImpact balanceImpact,
                              LocalDateTime createdAt,
-                             String transactionId) {
+                             String transactionId,
+                             String transactionLineId) {
         this.eventId = eventId;
         this.accountId = accountId;
         this.amount = amount;
@@ -63,6 +65,7 @@ public class BalanceChangeData {
         this.balanceImpact = balanceImpact;
         this.createdAt = createdAt;
         this.transactionId = transactionId;
+        this.transactionLineId = transactionLineId;
     }
 
 

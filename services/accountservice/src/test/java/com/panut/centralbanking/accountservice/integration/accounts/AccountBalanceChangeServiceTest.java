@@ -11,11 +11,13 @@ import com.panut.centralbanking.accountservice.core.BalanceChangeType;
 import com.panut.centralbanking.accountservice.core.BalanceImpact;
 import com.panut.centralbanking.accountservice.infrastructure.model.Account;
 import com.panut.centralbanking.accountservice.infrastructure.model.AccountBalance;
+import com.panut.centralbanking.accountservice.infrastructure.model.AccountOverdraft;
 import com.panut.centralbanking.accountservice.infrastructure.model.worker.AccountServiceWorker;
 import com.panut.centralbanking.accountservice.infrastructure.repository.AccountBalanceRepository;
 import com.panut.centralbanking.accountservice.integration.accounts.matcher.AccountBalanceMatcher;
 import com.panut.centralbanking.accountservice.integration.cleanup.RepositoryCleanUp;
 import com.panut.centralbanking.accountservice.integration.isolation.AccountISO;
+import com.panut.centralbanking.accountservice.integration.testrepository.AccountOverdraftTestRepository;
 import com.panut.centralbanking.appcore.common.response.CommonResult;
 import com.panut.centralbanking.appcore.integrationtest.SeededDatabase;
 import com.panut.centralbanking.appcore.integrationtest.SeededDatabaseIdFlag;
@@ -50,6 +52,9 @@ public class AccountBalanceChangeServiceTest implements IntegrationDevTest {
     @Autowired
     private AccountBalanceMatcher accountBalanceMatcher;
 
+    @Autowired
+    private AccountOverdraftTestRepository overdraftTestRepository;
+
 
     @Autowired
     private AccountISO iso;
@@ -62,6 +67,7 @@ public class AccountBalanceChangeServiceTest implements IntegrationDevTest {
 
     private String account1;
     private String account2;
+    private String account3;
 
 
     private List<String> accountIds = new ArrayList<>();
@@ -75,6 +81,7 @@ public class AccountBalanceChangeServiceTest implements IntegrationDevTest {
         data.setAmount(amount);
         data.setBalanceImpact(balanceImpact);
         data.setEventId(SeededDatabaseIdFlag.getTestRandomUUIDString());
+
 
         return data;
     }
@@ -99,9 +106,11 @@ public class AccountBalanceChangeServiceTest implements IntegrationDevTest {
     public void setUp() {
         account1 = iso.accountWithBalance(BigDecimal.valueOf(1000)).getId();
         account2 = iso.accountWithBalance(BigDecimal.valueOf(1000)).getId();
+        account3 = iso.accountWithBalance(BigDecimal.ZERO).getId();
 
         accountIds.add(account1);
         accountIds.add(account2);
+        accountIds.add(account3);
     }
 
     @AfterAll
@@ -238,6 +247,36 @@ public class AccountBalanceChangeServiceTest implements IntegrationDevTest {
 
 
 
+    @Test
+    public void shouldCreateOverdraftedBodyWithExactPinpoint() {
+        var deducting = BigDecimal.TEN;
+        var ofLineId = SeededDatabase.ID_TRANSACTION_LINE_1;
+        var ofTransactionId = SeededDatabase.ID_PENDING_TRANSACTION_1;
+        var data = balanceChangeData(account3,
+                deducting, BalanceImpact.DEDUCT);
+        data.setTransactionId(ofTransactionId);
+        data.setTransactionLineId(ofLineId);
+
+        var result = balanceChangeService
+                .bulkDirect(List.of(data), true).block();
+
+        var overdrafts = overdraftTestRepository
+                .findByAccountId(account3).collectList().block();
+
+        Assertions.assertTrue(!overdrafts.isEmpty());
+
+
+        overdrafts.forEach(a -> {
+            Assertions.assertNotNull(a.getTransactionId(), "tx");
+            Assertions.assertNotNull(a.getTransactionLineId(), "line");
+        });
+
+        Assertions.assertEquals(deducting.setScale(SeededDatabase.DATABASE_DECIMAL_DIGITS),
+                overdrafts.stream().map(AccountOverdraft::getAmount)
+                        .reduce(BigDecimal.ZERO, BigDecimal::add));
+
+
+    }
 
 
 }
