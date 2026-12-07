@@ -11,11 +11,13 @@ import java.util.List;
 
 public class FxDataBuilder {
 
-    public static GetAccountsInfoForTransactionResponse foreignPayOverdraft() {
+    public static GetAccountsInfoForTransactionResponse foreignPayOverdraft(
+            CurrencyCode quote
+    ) {
         List<AccountInfoForTransactionQueryResult> queryResults =
                 List.of(
                         new AccountInfoForTransactionQueryResult(DataBuilder.account1,
-                                CurrencyCode.THB, AccountStatus.ACTIVE,
+                                quote, AccountStatus.ACTIVE,
                                 null),
                         new AccountInfoForTransactionQueryResult(DataBuilder.internalAccount1,
                                 CurrencyCode.getBaseCurrency(), AccountStatus.ACTIVE,

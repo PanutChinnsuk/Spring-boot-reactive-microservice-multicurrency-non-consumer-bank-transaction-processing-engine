@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.util.List;
 import java.util.Set;
 
 @Component
@@ -30,8 +31,11 @@ public class FxRateQuery {
     }
 
     public Flux<FxRate> findMultiLatest(final Set<CurrencyCode> bases,
-                                   final Set<CurrencyCode> quotes) {
-        return fxRateRepository.findMultiLatest(bases, quotes);
+                                   final Set<CurrencyCode> quotes,
+                                        final Set<String> withinIds) {
+        return withinIds == null
+                ? fxRateRepository.findMultiLatest(bases, quotes)
+                : fxRateRepository.findMulti(bases, quotes, withinIds);
     }
 
     public Mono<String> findExistLatest(final CurrencyCode base,
@@ -46,4 +50,6 @@ public class FxRateQuery {
                                 " which id was " + fxRateId)
                 ));
     }
+
+
 }

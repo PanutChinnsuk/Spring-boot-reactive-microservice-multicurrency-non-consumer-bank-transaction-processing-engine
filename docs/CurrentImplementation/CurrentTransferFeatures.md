@@ -111,3 +111,27 @@ This also includes the following scenarios:
 ![Foreign Currency Transfer](../../draws/img/transfercase/FxRareCaseForeignToBaseToForeignToBaseToForeign.jpg)
 
 ![Foreign Currency Transfer](../../draws/img/transfercase/RareCaseManyToManyToManyToOneMultileg.jpg)
+
+---
+
+#### 13. Common Case: Multi-Leg Many Base to Many Foreign Transfer
+
+Supports multiple base currency accounts and multiple foreign currency accounts. <br>
+No limit on the number of accounts on either side.
+
+![Base To Foreign Currency Transfer](../../draws/img/transfercase/NestedBaseToManyForeigns.jpg)
+
+This also includes the following scenario:
+
+![Base To Foreign Currency Transfer](../../draws/img/transfercase/NestedBaseToManyForeigns2.jpg)
+
+---
+
+#### 14. Rare Case: Multi-Leg Chained Many Base to Many Foreign Transfer
+
+Supports multiple base currency accounts and multiple foreign currency accounts. <br>
+No limit on the number of accounts on either side or on the number of chained accounts.
+
+![Base To Foreign Currency Transfer](../../draws/img/transfercase/NestedBaseToManyForeigns3.jpg)
+
+---

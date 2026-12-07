@@ -1,5 +1,7 @@
 package com.panut.centralbanking.transactionservice.api.service.fxRate.response;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.panut.centralbanking.appcore.exceptions.BusinessException;
 import com.panut.centralbanking.appcore.exceptions.SystemMisused;
 import com.panut.centralbanking.appcurrencycore.CurrencyCode;
 import com.panut.centralbanking.transactionservice.core.FxDirection;
@@ -22,6 +24,8 @@ public class FxRateGetResponse {
     private CurrencyCode quoteCurrency;
 
 
+
+    @JsonIgnore
     public BigDecimal getRate(final FxDirection fxDirection) {
         return switch (fxDirection) {
             case ASK -> this.askRate;
@@ -34,6 +38,21 @@ public class FxRateGetResponse {
                     "which does not relies on a single fxRate data.");
         };
     }
+
+    @JsonIgnore
+    public void expectedQuoteCurrency(final CurrencyCode quoteCurrency) {
+        if (!this.quoteCurrency.equals(quoteCurrency))
+            throw new BusinessException("Expecting latest conversion quote currency for " +
+                    quoteCurrency + " but current quote is " + this.quoteCurrency);
+    }
+
+    @JsonIgnore
+    public void expectedBaseCurrency(final CurrencyCode baseCurrency) {
+        if (!this.baseCurrency.equals(baseCurrency))
+            throw new BusinessException("Expecting latest conversion base currency for " +
+                    baseCurrency + " but current base is " + this.baseCurrency);
+    }
+
 
 
 

@@ -86,7 +86,8 @@ public class FxRateServiceImpl implements FxRateService {
     public Mono<CommonResult<FxRateMultiGetResponse>> multiGetLatest(final FxRateMultiGetLatestRequest r) {
         return fxRateQuery
                 .findMultiLatest(r.getBaseCurrencies(),
-                        r.getQuoteCurrencies())
+                        r.getQuoteCurrencies(),
+                        r.getWithinIds())
                 .collectList()
                 .map(list -> list.stream()
                         .map(fx -> FxRateGetResponse.toResponse(fx))

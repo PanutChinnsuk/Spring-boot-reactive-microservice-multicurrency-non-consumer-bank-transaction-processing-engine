@@ -2,6 +2,7 @@ package com.panut.centralbanking.transactionservice.application.transactions.tra
 
 import com.panut.centralbanking.appcore.exceptions.NotFound;
 import com.panut.centralbanking.transactionservice.core.TransactionStatus;
+import com.panut.centralbanking.transactionservice.core.TransactionType;
 import com.panut.centralbanking.transactionservice.infrastructure.model.Transaction;
 import com.panut.centralbanking.transactionservice.infrastructure.repository.TransactionRepository;
 import org.springframework.stereotype.Component;
@@ -20,6 +21,12 @@ public class TransactionQuery {
         this.transactionRepository = transactionRepository;
     }
 
+    public Mono<TransactionType> getTransactionType(final String transactionId) {
+        return transactionRepository.getTransactionType(transactionId)
+                .switchIfEmpty(Mono.error(()
+                -> new NotFound("Transaction type from id of " + transactionId +
+                        " not found.")));
+    }
 
     public Mono<Transaction> findById(final String transactionId,
                                       final TransactionStatus... expectedStatuses) {

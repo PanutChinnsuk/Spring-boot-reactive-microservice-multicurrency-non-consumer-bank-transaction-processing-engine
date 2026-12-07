@@ -63,7 +63,8 @@ public class TransactionRegisterPipeline {
                         registerData.getUsingAccountIds(),
                         registerData.getTransactionReversalContext(),
                         registerData.getTransactionMultiFxContext(),
-                        registerData.getTransactionOverdraftContext())
+                        registerData.getTransactionOverdraftContext(),
+                        registerData.getTransactionMultiCurrencyContext())
                 )
                 .doOnNext(a -> log.info("RegisterPipelineChain to " +
                         "PostTransactionRegisterData"))

@@ -1,5 +1,6 @@
 package com.panut.centralbanking.transactionservice.integration.transaction.isolation;
 
+import com.panut.centralbanking.appcurrencycore.CurrencyCode;
 import com.panut.centralbanking.transactionservice.core.FxDirection;
 import com.panut.centralbanking.transactionservice.infrastructure.model.Transaction;
 import com.panut.centralbanking.transactionservice.infrastructure.model.TransactionLine;
@@ -28,6 +29,21 @@ public class TransactionMultiFxISO {
 
         return multiFxRepo.save(content).block();
     }
+
+    public TransactionMultiFxContent transactionMultiFxContent(final Transaction transaction,
+                                                               final String fxRateId,
+                                                               final CurrencyCode base,
+                                                               final CurrencyCode quote) {
+        var content = TransactionMultiFxContent.builder()
+                .fxRateId(fxRateId)
+                .build()
+                .withTransactionId(transaction.getId())
+                .withBaseCurrency(base)
+                .withQuoteCurrency(quote);
+
+        return multiFxRepo.save(content).block();
+    }
+
 
 
     public TransactionMultiFxDirectionContent transactionMultiFxDirectionContent(final Transaction transaction,

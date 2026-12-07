@@ -1,5 +1,6 @@
 package com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.create;
 
+import com.panut.centralbanking.transactionservice.application.transactions.contents.multicurrency.service.TransactionMultiCurrencyContentService;
 import com.panut.centralbanking.transactionservice.application.transactions.contents.multifx.service.TransactionMultiFxContentService;
 import com.panut.centralbanking.transactionservice.application.transactions.contents.multifxdirection.service.TransactionMultiFxDirectionContentService;
 import com.panut.centralbanking.transactionservice.application.transactions.contents.overdraft.service.TransactionOverdraftContentService;
@@ -24,6 +25,7 @@ public class TransactionCreationPipeline {
     private final TransactionMultiFxContentService multiFxContentService;
     private final TransactionMultiFxDirectionContentService multiFxDirectionContentService;
     private final TransactionOverdraftContentService overdraftContentService;
+    private final TransactionMultiCurrencyContentService multiCurrencyContentService;
 
 
     public TransactionCreationPipeline(TransactionCreateService transactionCreateService,
@@ -31,13 +33,15 @@ public class TransactionCreationPipeline {
                                        TransactionLineCreateService transactionLineCreateService,
                                        TransactionMultiFxContentService multiFxContentService,
                                        TransactionMultiFxDirectionContentService multiFxDirectionContentService,
-                                       TransactionOverdraftContentService overdraftContentService) {
+                                       TransactionOverdraftContentService overdraftContentService,
+                                       TransactionMultiCurrencyContentService multiCurrencyContentService) {
         this.transactionCreateService = transactionCreateService;
         this.transactionProfileCreateService = transactionProfileCreateService;
         this.transactionLineCreateService = transactionLineCreateService;
         this.multiFxContentService = multiFxContentService;
         this.multiFxDirectionContentService = multiFxDirectionContentService;
         this.overdraftContentService = overdraftContentService;
+        this.multiCurrencyContentService = multiCurrencyContentService;
     }
 
 
@@ -78,8 +82,15 @@ public class TransactionCreationPipeline {
                         return Mono.just(chain);
 
                     var context = data.getPossibleTransactionOverdraftContext();
-                    var transaction = chain.getTransaction();
-                    return overdraftContentService.include(context, transaction)
+                    return overdraftContentService.include(context, chain.getTransaction())
+                            .thenReturn(chain);
+                })
+                .flatMap(chain -> {
+                    if (data.getPossibleTransactionMultiCurrencyContext() == null)
+                        return Mono.just(chain);
+
+                    var context = data.getPossibleTransactionMultiCurrencyContext();
+                    return multiCurrencyContentService.include(context, chain.getTransaction())
                             .thenReturn(chain);
                 })
                 .doOnNext(a -> log.info("Created transaction lines."))

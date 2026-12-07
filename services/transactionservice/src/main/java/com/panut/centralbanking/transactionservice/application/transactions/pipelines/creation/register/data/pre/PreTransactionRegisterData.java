@@ -2,6 +2,7 @@ package com.panut.centralbanking.transactionservice.application.transactions.pip
 
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateMultiGetResponse;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.TransferPipeline.TransferMultiGetPipelineChain;
+import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionMultiCurrencyContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionMultiFxContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionOverdraftContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionReversalContext;
@@ -28,6 +29,7 @@ public class PreTransactionRegisterData {
     private TransactionReversalContext transactionReversalContext;
     private TransactionMultiFxContext transactionMultiFxContext;
     private TransactionOverdraftContext transactionOverdraftContext;
+    private TransactionMultiCurrencyContext transactionMultiCurrencyContext;
 
 
 
@@ -92,6 +94,8 @@ public class PreTransactionRegisterData {
                         .map(fxRate -> TransactionMultiFxContent.builder()
                                 .fxRateId(fxRate.getFxRateId())
                                 .build()
+                                .withBaseCurrency(fxRate.getBaseCurrency())
+                                .withQuoteCurrency(fxRate.getQuoteCurrency())
 
                         ).toList();
 
@@ -126,5 +130,13 @@ public class PreTransactionRegisterData {
             final TransferMultiGetPipelineChain chain
     ) {
         return withTransactionMultiFxContext(chain, null);
+    }
+
+    public PreTransactionRegisterData withTransactionMultiCurrencyContext(
+            final TransactionMultiCurrencyContext transactionMultiCurrencyContext
+    ) {
+        this.transactionMultiCurrencyContext = transactionMultiCurrencyContext;
+
+        return this;
     }
 }

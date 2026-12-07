@@ -47,4 +47,8 @@ public enum CurrencyCode {
     public RoundingMode getRoundingMode() {
         return RoundingMode.HALF_EVEN;
     }
+
+    public boolean isBaseCurrency() {
+        return this == getBaseCurrency();
+    }
 }

@@ -1,6 +1,7 @@
 package com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.post;
 
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.create.data.TransactionLineCreateData;
+import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionMultiCurrencyContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionMultiFxContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionOverdraftContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionReversalContext;
@@ -28,6 +29,9 @@ public class PostTransactionRegisterData {
 
     @Nullable
     private final TransactionOverdraftContext possibleTransactionOverdraftContext;
+
+    @Nullable
+    private final TransactionMultiCurrencyContext possibleTransactionMultiCurrencyContext;
 
 
 

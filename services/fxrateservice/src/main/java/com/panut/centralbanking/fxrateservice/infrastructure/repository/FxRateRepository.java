@@ -10,6 +10,7 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.Set;
 
 public interface FxRateRepository extends ReactiveCrudRepository<FxRate, String> {
@@ -43,12 +44,24 @@ public interface FxRateRepository extends ReactiveCrudRepository<FxRate, String>
             SELECT f.base_currency, f.id, f.bid_rate, f.ask_rate, f.mid_rate,
              f.treasury_rate, f.quote_currency
             FROM fx_rates f
-            WHERE f.base_currency = (:baseCurrencies) AND
-            f.quote_currency = (:quoteCurrencies)
+            WHERE f.base_currency IN (:baseCurrencies) AND
+            f.quote_currency IN (:quoteCurrencies)
             ORDER BY f.timestamp DESC 
             """)
     Flux<FxRate> findMultiLatest(@Param("baseCurrencies") Set<CurrencyCode> baseCurrencies,
                                  @Param("quoteCurrencies")Set<CurrencyCode> quoteCurrencies);
+
+    @Query("""
+            SELECT f.base_currency, f.id, f.bid_rate, f.ask_rate, f.mid_rate,
+             f.treasury_rate, f.quote_currency
+            FROM fx_rates f
+            WHERE f.base_currency IN (:baseCurrencies) AND
+            f.quote_currency IN (:quoteCurrencies) AND
+            f.id IN (:withinIds)
+            """)
+    Flux<FxRate> findMulti(@Param("baseCurrencies") Set<CurrencyCode> baseCurrencies,
+                                 @Param("quoteCurrencies")Set<CurrencyCode> quoteCurrencies,
+                                 @Param("withinIds") Collection<String> withinIds);
 
 
     @Query("""

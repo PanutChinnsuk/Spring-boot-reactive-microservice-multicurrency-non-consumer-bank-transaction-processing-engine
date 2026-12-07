@@ -2,6 +2,7 @@ package com.panut.centralbanking.transactionservice.infrastructure.repository;
 
 import com.panut.centralbanking.transactionservice.core.BalanceChangeEventStatus;
 import com.panut.centralbanking.transactionservice.core.TransactionStatus;
+import com.panut.centralbanking.transactionservice.core.TransactionType;
 import com.panut.centralbanking.transactionservice.infrastructure.model.Transaction;
 import com.panut.centralbanking.transactionservice.infrastructure.model.events.BalanceChangeEvent;
 import org.springframework.data.r2dbc.repository.Modifying;
@@ -29,6 +30,11 @@ public interface TransactionRepository extends ReactiveCrudRepository<Transactio
 
 
 
+    @Query("""
+            SELECT t.transaction_type FROM transactions t
+            WHERE t.id = :transactionId
+            """)
+    Mono<TransactionType> getTransactionType(@Param("transactionId") String transactionId);
 
 
     @Query("""
