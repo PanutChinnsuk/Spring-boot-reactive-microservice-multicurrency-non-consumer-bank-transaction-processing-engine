@@ -18,6 +18,10 @@ No limit on the number of accounts that can participate in the same direction.
 
 ![Same Currency Transfer](../../draws/img/transfercase/ABtoC.jpg)
 
+Includes the following scenario:
+
+![Same Currency Transfer](../../draws/img/transfercase/AtoBC.jpg)
+
 ---
 
 #### 3. Common Case: Nested Multi-Leg Same Currency Transfer

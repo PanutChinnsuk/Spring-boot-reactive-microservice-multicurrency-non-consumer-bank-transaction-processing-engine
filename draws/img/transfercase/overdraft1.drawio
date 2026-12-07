@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="QGridzJTRwwf-YIE7l4S">
+    <mxGraphModel dx="933" dy="1015" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account USD" vertex="1">
+          <mxGeometry height="60" width="120" x="310" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-2" edge="1" parent="1" source="-pTgoeEeQjMwGsNfxyBF-1" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="-pTgoeEeQjMwGsNfxyBF-11" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.3791" as="geometry">
+            <mxPoint x="470" y="240" as="sourcePoint" />
+            <mxPoint x="656" y="121" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Internal Accounts (Clearing, Collect base currency)" vertex="1">
+          <mxGeometry height="60" width="120" x="646" y="401" as="geometry" />
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account USD" vertex="1">
+          <mxGeometry height="60" width="120" x="310" y="199" as="geometry" />
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account USD" vertex="1">
+          <mxGeometry height="60" width="120" x="310" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-6" edge="1" parent="1" source="-pTgoeEeQjMwGsNfxyBF-4" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="-pTgoeEeQjMwGsNfxyBF-11" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="531" y="241" as="sourcePoint" />
+            <mxPoint x="631.38" y="233.07999999999998" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-7" edge="1" parent="1" source="-pTgoeEeQjMwGsNfxyBF-5" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="-pTgoeEeQjMwGsNfxyBF-12" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.3333" as="geometry">
+            <mxPoint x="635" y="286" as="sourcePoint" />
+            <mxPoint x="622.46" y="342" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-8" edge="1" parent="1" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="-pTgoeEeQjMwGsNfxyBF-3" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="431" />
+            </Array>
+            <mxPoint x="445" y="342" as="sourcePoint" />
+            <mxPoint x="478.47" y="455.58" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-9" edge="1" parent="1" style="endArrow=none;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="469.14" y="430.7" as="sourcePoint" />
+            <mxPoint x="469.14" y="229.3" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-10" edge="1" parent="1" style="endArrow=none;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="497" y="430.77" as="sourcePoint" />
+            <mxPoint x="497" y="120.58000000000001" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account THB" vertex="1">
+          <mxGeometry height="60" width="120" x="665" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account CAD" vertex="1">
+          <mxGeometry height="60" width="120" x="665" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account USD" vertex="1">
+          <mxGeometry height="60" width="120" x="909" y="221" as="geometry" />
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-14" edge="1" parent="1" source="-pTgoeEeQjMwGsNfxyBF-11" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="-pTgoeEeQjMwGsNfxyBF-13" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="617" y="328" as="sourcePoint" />
+            <mxPoint x="852" y="261" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-15" edge="1" parent="1" source="-pTgoeEeQjMwGsNfxyBF-12" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="-pTgoeEeQjMwGsNfxyBF-13" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="897" y="352" as="sourcePoint" />
+            <mxPoint x="1002" y="416" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Internal Accounts (Clearing, Profit, Tax, Fee)" vertex="1">
+          <mxGeometry height="60" width="120" x="805" y="401" as="geometry" />
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-17" edge="1" parent="1" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="-pTgoeEeQjMwGsNfxyBF-16" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="812.04" y="251.3" as="sourcePoint" />
+            <mxPoint x="1037" y="311" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-pTgoeEeQjMwGsNfxyBF-18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account USD" vertex="1">
+          <mxGeometry height="60" width="120" x="370" y="-45" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
