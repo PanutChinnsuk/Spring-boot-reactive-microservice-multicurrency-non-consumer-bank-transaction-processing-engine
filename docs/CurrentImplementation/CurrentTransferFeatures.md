@@ -139,3 +139,20 @@ No limit on the number of accounts on either side or on the number of chained ac
 ![Base To Foreign Currency Transfer](../../draws/img/transfercase/NestedBaseToManyForeigns3.jpg)
 
 ---
+
+#### 15. Other Foreign/Base cases
+
+Supports multiple base currency accounts and multiple foreign currency accounts. <br>
+No limit on the number of accounts on either side. 
+Such as:
+
+![Other Currency Transfer](../../draws/img/transfercase/BaseToManyForeignGroup1.jpg)
+
+![Other Currency Transfer](../../draws/img/transfercase/BaseToManyForeignGroup2.jpg)
+
+---
+
+#### 16. Common Case: Foreign to Foreign
+Supports two foreign accounts, both must not be base currency, and must not have the same currency.
+
+![Other Currency Transfer](../../draws/img/transfercase/ForeignToForeign.jpg)

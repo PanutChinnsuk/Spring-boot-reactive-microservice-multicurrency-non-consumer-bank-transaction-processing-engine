@@ -27,7 +27,8 @@ public class FxRateServiceConfig {
                 .betweenServicesSecretKey(property.getFxRateServiceKey())
                 .optionalName("FX RATE SERVICE SIGNATURE")
                 .serviceAuthorities(FxRateService.GET_LATEST_METHOD,
-                        FxRateService.GET_BY_ID_METHOD)
+                        FxRateService.GET_BY_ID_METHOD,
+                        FxRateService.MULTI_GET_LATEST_EXPLICTED_METHOD)
                 .ServiceSignatureConfigSecurityContext(context)
                 .build();
     }

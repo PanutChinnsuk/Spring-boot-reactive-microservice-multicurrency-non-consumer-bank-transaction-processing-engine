@@ -2,6 +2,7 @@ package com.panut.centralbanking.transactionservice.infrastructure.model.datacon
 
 import com.panut.centralbanking.appR2dbccore.persistence.UUIDBasedStringEntity;
 import com.panut.centralbanking.appcurrencycore.CurrencyCode;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.springframework.data.relational.core.mapping.Column;
@@ -26,7 +27,7 @@ public class TransactionMultiCurrencyContent extends UUIDBasedStringEntity {
     @Column("to_currency")
     private CurrencyCode toCurrency;
 
-
+    @Builder
     public TransactionMultiCurrencyContent(String fromTransactionLineId,
                                            String toTransactionLineId,
                                            CurrencyCode fromCurrency,

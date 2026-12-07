@@ -7,6 +7,7 @@ import com.panut.centralbanking.fxrateservice.api.request.FxRateGetLatestRequest
 import com.panut.centralbanking.fxrateservice.api.request.FxRateMultiGetLatestRequest;
 import com.panut.centralbanking.fxrateservice.api.response.FxRateCreatedResponse;
 import com.panut.centralbanking.fxrateservice.api.response.FxRateGetResponse;
+import com.panut.centralbanking.fxrateservice.api.response.FxRateMultiGetExplictedResponse;
 import com.panut.centralbanking.fxrateservice.api.response.FxRateMultiGetResponse;
 import com.panut.centralbanking.fxrateservice.application.FxRateRepositoryManager;
 import com.panut.centralbanking.fxrateservice.application.query.FxRateQuery;
@@ -108,6 +109,37 @@ public class FxRateServiceImpl implements FxRateService {
                         log.info("Successfully multi get latest fx rates."))
                 .doOnError(error ->
                         log.error("Failed to multi get latest fx rates, {}",
+                                error.getLocalizedMessage()));
+
+
+    }
+    @Override
+    public Mono<CommonResult<FxRateMultiGetExplictedResponse>> multiGetLatestExplicted(final FxRateMultiGetLatestRequest r) {
+        return fxRateQuery
+                .findMultiLatest(r.getBaseCurrencies(),
+                        r.getQuoteCurrencies(),
+                        r.getWithinIds())
+                .collectList()
+                .map(list -> list.stream()
+                        .map(fx -> FxRateGetResponse.toResponse(fx))
+                        .collect(Collectors.toMap(
+                                fx -> fx.getBaseCurrency().name()
+                                        + fx.getQuoteCurrency().name(),
+                                Function.identity(),
+                                (old,newFx)
+                                        -> newFx
+                        ))
+                )
+                .map(map ->
+                        new FxRateMultiGetExplictedResponse(map))
+                .map(response ->
+                        new CommonResult<>("successfully multi get latest fx rates explicted",
+                                response)
+                )
+                .doOnSuccess(a ->
+                        log.info("Successfully multi get latest fx rates explicted."))
+                .doOnError(error ->
+                        log.error("Failed to multi get latest fx rates explicted, {}",
                                 error.getLocalizedMessage()));
 
 

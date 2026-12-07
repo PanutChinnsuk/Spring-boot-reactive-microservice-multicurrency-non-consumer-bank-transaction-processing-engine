@@ -1,4 +1,4 @@
-package com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.TransferPipeline;
+package com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.chain;
 
 import com.panut.centralbanking.appcore.exceptions.SystemMisused;
 import com.panut.centralbanking.appcurrencycore.CurrencyCode;

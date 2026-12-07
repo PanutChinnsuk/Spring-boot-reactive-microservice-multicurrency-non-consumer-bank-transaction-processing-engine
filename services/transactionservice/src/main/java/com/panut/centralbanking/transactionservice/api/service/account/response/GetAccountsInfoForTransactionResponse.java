@@ -102,7 +102,9 @@ public class GetAccountsInfoForTransactionResponse {
         return this;
     }
 
-    public GetAccountsInfoForTransactionResponse limitedQuoteCurrencySize(final int size) {
+
+
+    public GetAccountsInfoForTransactionResponse expectedQuoteCurrencySize(final int size) {
         int quoteCurrencySize = getStream().filter(query ->
                 !query.getAccountCurrency().equals(
                         CurrencyCode.getBaseCurrency()
@@ -110,9 +112,9 @@ public class GetAccountsInfoForTransactionResponse {
                 .map(AccountInfoForTransactionQueryResult::getAccountCurrency)
                 .collect(Collectors.toSet()).size();
 
-        if (quoteCurrencySize > size)
+        if (quoteCurrencySize != size)
             throw new BusinessException("Total amount of quote currency in current transaction " +
-                    "is " + quoteCurrencySize + " but has limit of " + size);
+                    "is " + quoteCurrencySize + " but expected " + size);
 
         return this;
     }

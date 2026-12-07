@@ -6,7 +6,7 @@ import com.panut.centralbanking.transactionservice.application.calculations.conv
 import com.panut.centralbanking.transactionservice.application.calculations.profits.FxRateProfitCalculator;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.data.BaseBuyForeignTransferData;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.data.ForeignBuyBaseTransferData;
-import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.TransferPipeline.TransferPipelineChain;
+import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.chain.TransferPipelineChain;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.TransactionCreationPipelineResult;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.TransactionRegisterPipeline;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.pre.AccountData;
@@ -37,11 +37,9 @@ public class FxTransferPipelineModuleV1 {
 
     }
 
-    //SELF REMINDER >>> CHANGE TO ACCEPT TRANSACTION TYPE AND GET EXPECTED LEDGER TYPE
-    //ACCORDINGLY IF NEEDED MORE THAN JUST LIABILITY AND NORMAL FX_TRANSFER
-    public final TransactionType FIXED_TRANSACTION_TYPE = TransactionType.FX_TRANSFER;
-    public final Set<LedgerType> FIXED_EXPECTED_LEDGER_TYPES =
-            Set.of(LedgerType.LIABILITY);
+
+    private final TransactionType FIXED_TRANSACTION_TYPE = TransactionType.FX_TRANSFER;
+
 
 
     public Mono<TransactionCreationPipelineResult>

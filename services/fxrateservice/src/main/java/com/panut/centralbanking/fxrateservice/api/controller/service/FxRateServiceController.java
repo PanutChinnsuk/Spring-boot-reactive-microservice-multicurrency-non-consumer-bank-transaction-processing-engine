@@ -7,6 +7,7 @@ import com.panut.centralbanking.fxrateservice.api.request.FxRateGetByIdRequest;
 import com.panut.centralbanking.fxrateservice.api.request.FxRateGetLatestRequest;
 import com.panut.centralbanking.fxrateservice.api.request.FxRateMultiGetLatestRequest;
 import com.panut.centralbanking.fxrateservice.api.response.FxRateGetResponse;
+import com.panut.centralbanking.fxrateservice.api.response.FxRateMultiGetExplictedResponse;
 import com.panut.centralbanking.fxrateservice.api.response.FxRateMultiGetResponse;
 import com.panut.centralbanking.fxrateservice.application.service.FxRateService;
 import jakarta.validation.Valid;
@@ -38,6 +39,13 @@ public class FxRateServiceController {
     public Mono<CommonResult<FxRateMultiGetResponse>> multiGetLatest(@RequestBody @Valid
                                                                      FxRateMultiGetLatestRequest r) {
         return fxRateService.multiGetLatest(r);
+    }
+
+    @ServiceHasAuthorityExpectsMono(com.panut.centralbanking.appcore.servicemaps.map.FxRateService.MULTI_GET_LATEST_EXPLICTED_METHOD)
+    @PostMapping(com.panut.centralbanking.appcore.servicemaps.map.FxRateService.MULTI_GET_LATEST_EXPLICTED_METHOD)
+    public Mono<CommonResult<FxRateMultiGetExplictedResponse>> multiGetLatestExplicted(@RequestBody @Valid
+                                                                     FxRateMultiGetLatestRequest r) {
+        return fxRateService.multiGetLatestExplicted(r);
     }
 
 

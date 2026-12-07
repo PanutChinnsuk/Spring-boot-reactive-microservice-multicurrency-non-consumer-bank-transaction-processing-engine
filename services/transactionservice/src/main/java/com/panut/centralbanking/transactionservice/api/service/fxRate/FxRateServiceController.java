@@ -8,6 +8,7 @@ import com.panut.centralbanking.transactionservice.api.service.fxRate.request.Fx
 import com.panut.centralbanking.transactionservice.api.service.fxRate.request.FxRateGetLatestRequest;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.request.FxRateMultiGetLatestRequest;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateGetResponse;
+import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateMultiGetExplictedResponse;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateMultiGetResponse;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Service;
@@ -27,6 +28,10 @@ public class FxRateServiceController {
 
     ParameterizedTypeReference<CommonResult<FxRateMultiGetResponse>> multiGetFxRateResponseType
             = new ParameterizedTypeReference<CommonResult<FxRateMultiGetResponse>>() {};
+
+    ParameterizedTypeReference<CommonResult<FxRateMultiGetExplictedResponse>>
+            multiGetFxRateExplictedResponseType = new
+            ParameterizedTypeReference<CommonResult<FxRateMultiGetExplictedResponse>>() {};
 
     private final String LOG_NAME = "FxRateService ";
 
@@ -49,6 +54,17 @@ public class FxRateServiceController {
                         NotFound.class,
                         LOG_NAME + "multiGetLatestFxRate",
                         multiGetFxRateResponseType)
+                .map(result -> result.getOptionalBody());
+    }
+
+    public Mono<FxRateMultiGetExplictedResponse> multiGetLatestFxRateExplicted(final FxRateMultiGetLatestRequest r) {
+        return Retrieves
+                .doRequest(fxRateServiceWebClient,
+                        FxRateService.MULTI_GET_LATEST_EXPLICTED_FULL_PATH,
+                        r,
+                        NotFound.class,
+                        LOG_NAME + "multiGetLatestFxRateExplicted",
+                        multiGetFxRateExplictedResponseType)
                 .map(result -> result.getOptionalBody());
     }
 
