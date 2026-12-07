@@ -106,6 +106,8 @@ No limit on the number of accounts on either side or on the number of chained ac
 
 ![Foreign Currency Transfer](../../draws/img/transfercase/FxRareCaseForeignToBaseToForeignToBase.jpg)
 
-This also includes the following scenario:
+This also includes the following scenarios:
 
 ![Foreign Currency Transfer](../../draws/img/transfercase/FxRareCaseForeignToBaseToForeignToBaseToForeign.jpg)
+
+![Foreign Currency Transfer](../../draws/img/transfercase/RareCaseManyToManyToManyToOneMultileg.jpg)
