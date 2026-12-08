@@ -2,12 +2,14 @@ package com.panut.centralbanking.transactionservice.application.transactions.pip
 
 import com.panut.centralbanking.appcore.exceptions.CriticalFailureException;
 import com.panut.centralbanking.transactionservice.application.events.balancechange.service.BalanceChangeEventService;
+import com.panut.centralbanking.transactionservice.application.transactions.contents.ContentService;
 import com.panut.centralbanking.transactionservice.application.transactions.contents.multifx.query.TransactionMultiFxContentQuery;
 import com.panut.centralbanking.transactionservice.application.transactions.contents.multifx.service.TransactionMultiFxContentService;
 import com.panut.centralbanking.transactionservice.application.transactions.contents.multifxdirection.query.TransactionMultiFxDirectionContentQuery;
 import com.panut.centralbanking.transactionservice.application.transactions.contents.overdraft.query.TransactionOverdraftContentQuery;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.TransactionCreationPipelineResult;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.TransactionRegisterPipeline;
+import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionMultiCurrencyContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionMultiFxContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionOverdraftContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionReversalContext;
@@ -36,6 +38,7 @@ public class TransactionCopyPipeline {
     private final TransactionOverdraftContentQuery overdraftContentQuery;
     private final TransactionMultiFxContentQuery multiFxContentQuery;
     private final TransactionMultiFxDirectionContentQuery multiFxDirectionContentQuery;
+    private final ContentService contentService;
 
     public TransactionCopyPipeline(TransactionManagePipelineRepository repository,
                                    TransactionRepositoryManager manager,
@@ -43,7 +46,8 @@ public class TransactionCopyPipeline {
                                    TransactionRegisterPipeline registerPipeline,
                                    TransactionOverdraftContentQuery overdraftContentQuery,
                                    TransactionMultiFxContentQuery multiFxContentQuery,
-                                   TransactionMultiFxDirectionContentQuery multiFxDirectionContentQuery) {
+                                   TransactionMultiFxDirectionContentQuery multiFxDirectionContentQuery,
+                                   ContentService contentService) {
         this.repository = repository;
         this.manager = manager;
         this.eventService = eventService;
@@ -51,6 +55,7 @@ public class TransactionCopyPipeline {
         this.overdraftContentQuery = overdraftContentQuery;
         this.multiFxContentQuery = multiFxContentQuery;
         this.multiFxDirectionContentQuery = multiFxDirectionContentQuery;
+        this.contentService = contentService;
     }
 
 
@@ -61,63 +66,40 @@ public class TransactionCopyPipeline {
         return Mono.zip(
                 manageChain.getTransactionLines().collectList()
                         .doOnNext(a -> log.info("get lines")),
-                overdraftContentQuery.getFrom(transactionId).collectList()
-                        .doOnNext(a -> log.info("get overdrafts")),
-                multiFxContentQuery.getFrom(transactionId).collectList()
-                        .doOnNext(a -> log.info("get multi fx")),
-                multiFxDirectionContentQuery.getFrom(transactionId).collectMap(
-                        ctn -> ctn.getTransactionLineId(),
-                        Function.identity())
-                        .doOnNext(a -> log.info("get multi fx directions"))
-                )
+                contentService.pull(transactionId))
                 .flatMap(tuple -> {
+                    var contentResult = tuple.getT2();
                     var transaction = manageChain.getTransaction();
                     var profile = manageChain.getTransactionProfile();
-                    var modifyingMultiFxDirections = tuple.getT4();
-
-
 
                     List<AccountData> copied = tuple.getT1()
                             .stream()
                             .map(line -> {
-                                var lineId = line.getId();
+                                var oldTransactionLineId = line.getId();
                                 var copiedData = AccountData.copy(line);
-                                var directionContent = modifyingMultiFxDirections.get(lineId);
-                                if (directionContent != null) {
-                                    log.info("directionContent, old line id, {}",
-                                            directionContent.getTransactionLineId());
-                                    directionContent
-                                            .withTransactionLineId(copiedData.getObjectIdentity());
 
-                                    log.info("directionContent, new line id, {}",
-                                            directionContent.getTransactionLineId());
-                                    modifyingMultiFxDirections.put(lineId, directionContent);
-                                }
+                                contentResult.replacedMultiFxDirectionContentLineId(
+                                        oldTransactionLineId,
+                                        copiedData.getObjectIdentity()
+                                );
 
                                 return copiedData;
                             }).toList();
 
-                    var overdraftContext = new TransactionOverdraftContext(
-                            tuple.getT2()
-                    );
 
-                    var multiFxContext = new TransactionMultiFxContext(
-                            tuple.getT3(),
-                            modifyingMultiFxDirections.values().stream().toList()
-                    );
 
                     var reversalContext = new TransactionReversalContext(
                             profile.getReversedOfTransactionId()
                     );
 
+
+
+
                     var fxDirection = profile.getFxDirection();
                     var fxRateData = FxRateData.empty(fxDirection)
                             .withId(profile.getFxRateId());
 
-                    log.info("overdraftContext, has {}, size {}", overdraftContext.hasContents(),
-                            overdraftContext.getContents().size());
-                    log.info("multiFxContext, has {}, fxs {}, directions {}", multiFxContext.hasContents(),
-                            multiFxContext.getContents().size(), multiFxContext.getDirectionContents().size());
+
                     log.info("reversalContext transaction id {}", reversalContext.getOfTransactionId());
                     log.info("fxRateData, direction {}, with fx rate id {}", fxRateData.getFxDirection(),
                             fxRateData.getFxRateId());
@@ -126,9 +108,7 @@ public class TransactionCopyPipeline {
                             transaction.getTransactionType(),
                             copied,
                             fxRateData)
-                            .withTransactionReversalContext(reversalContext)
-                            .withTransactionMultiFxContext(multiFxContext)
-                            .withTransactionOverdraftContext(overdraftContext);
+                            .applyWithContentResult(contentResult, reversalContext);
 
                     return registerPipeline.register(registerData);
                 });

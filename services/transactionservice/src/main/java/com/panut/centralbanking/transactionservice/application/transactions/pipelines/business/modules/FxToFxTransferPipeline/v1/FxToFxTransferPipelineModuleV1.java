@@ -116,7 +116,13 @@ public class FxToFxTransferPipelineModuleV1 {
                                     .fxRateId(baseConversionOfBaseForeign.getFxRateId())
                                     .build()
                                     .withBaseCurrency(baseCurrency)
-                                    .withQuoteCurrency(baseForeignCurrency)
+                                    .withQuoteCurrency(baseForeignCurrency),
+                            TransactionMultiFxContent
+                                    .builder()
+                                    .fxRateId(baseConversionOfBaseForeign.getFxRateId())
+                                    .build()
+                                    .withBaseCurrency(baseCurrency)
+                                    .withQuoteCurrency(targetForeignCurrency)
                     );
 
                     var multiFxDirectionContents = List.of(

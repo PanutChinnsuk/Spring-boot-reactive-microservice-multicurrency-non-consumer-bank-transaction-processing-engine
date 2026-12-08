@@ -1,6 +1,7 @@
 package com.panut.centralbanking.transactionservice.integration.transaction.isolation.orchest;
 
 import com.panut.centralbanking.appcore.integrationtest.SeededDatabase;
+import com.panut.centralbanking.appcurrencycore.CurrencyCode;
 import com.panut.centralbanking.transactionservice.core.FxDirection;
 import com.panut.centralbanking.transactionservice.core.TransactionLineDirection;
 import com.panut.centralbanking.transactionservice.core.TransactionStatus;
@@ -97,10 +98,23 @@ public class TransactionCopyPipelineISO {
         multiFxISO.transactionMultiFxContent(tx, fxRate3);
 
         Assertions.assertTrue(!lines.isEmpty());
+        Assertions.assertEquals(2, lines.size());
         lines.forEach(line -> {
             multiFxISO.transactionMultiFxDirectionContent(tx, line,
                     FxDirection.BID);
         });
+
+        multiFxISO.transactionMultiCurrencyContent(tx,
+                lines.getFirst(),
+                lines.getLast(),
+                CurrencyCode.CAD,
+                CurrencyCode.AED);
+
+        multiFxISO.transactionMultiCurrencyContent(tx,
+                lines.getFirst(),
+                lines.getLast(),
+                CurrencyCode.USD,
+                CurrencyCode.CAD);
 
 
 

@@ -1,13 +1,16 @@
 package com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.pre;
 
+import com.panut.centralbanking.transactionservice.application.transactions.contents.ContentResult;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.chain.TransferMultiGetPipelineChain;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionMultiCurrencyContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionMultiFxContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionOverdraftContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionReversalContext;
 import com.panut.centralbanking.transactionservice.core.TransactionType;
+import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiCurrencyContent;
 import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiFxContent;
 import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiFxDirectionContent;
+import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionOverdraftContent;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
@@ -134,6 +137,55 @@ public class PreTransactionRegisterData {
             final TransactionMultiCurrencyContext transactionMultiCurrencyContext
     ) {
         this.transactionMultiCurrencyContext = transactionMultiCurrencyContext;
+
+        return this;
+    }
+
+
+    public PreTransactionRegisterData applyAllContext(final TransactionReversalContext reversalContext,
+                                                      final TransactionOverdraftContext overdraftContext,
+                                                      final TransactionMultiFxContext multiFxContext,
+                                                      final TransactionMultiCurrencyContext multiCurrencyContext) {
+        this.transactionReversalContext = reversalContext;
+        this.transactionOverdraftContext = overdraftContext;
+        this.transactionMultiFxContext = multiFxContext;
+        this.transactionMultiCurrencyContext = multiCurrencyContext;
+
+
+        return this;
+    }
+
+    public PreTransactionRegisterData applyWithContentResult(
+            final ContentResult contentResult,
+            final TransactionReversalContext reversalContext) {
+
+        var overdraftContext = new TransactionOverdraftContext(
+                contentResult.getOverdraftContents()
+        );
+
+        var multiFxContext = new TransactionMultiFxContext(
+                contentResult.getMultiFxContents(),
+                contentResult.getMultiFxDirectionContents().values().stream().toList()
+        );
+
+        var multiCurrencyContext = new TransactionMultiCurrencyContext(
+                contentResult.getMultiCurrencyContents()
+        );
+
+
+        log.info("overdraftContext, has {}, size {}", overdraftContext.hasContents(),
+                overdraftContext.getContents().size());
+        log.info("multiFxContext, has {}, fxs {}, directions {}", multiFxContext.hasContents(),
+                multiFxContext.getContents().size(), multiFxContext.getDirectionContents().size());
+        log.info("multiCurrencyContext, has {}, size {}", multiCurrencyContext.hasContents(),
+                multiCurrencyContext.getContents().size());
+
+
+        this.transactionReversalContext = reversalContext;
+        this.transactionOverdraftContext = overdraftContext;
+        this.transactionMultiFxContext = multiFxContext;
+        this.transactionMultiCurrencyContext = multiCurrencyContext;
+
 
         return this;
     }

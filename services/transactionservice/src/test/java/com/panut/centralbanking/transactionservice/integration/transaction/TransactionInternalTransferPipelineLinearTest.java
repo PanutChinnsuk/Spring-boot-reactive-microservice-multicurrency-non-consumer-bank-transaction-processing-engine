@@ -42,6 +42,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import reactor.core.publisher.Mono;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -524,9 +525,11 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
                 ));
     }
 
+    private List<String> transactionIds = new ArrayList<>();
+
     @AfterEach
     public void cleanUp() {
-        cleanRepo.cleanUp();
+        cleanRepo.hardCleanUp(transactionIds);
     }
 
     @Test
@@ -543,8 +546,7 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
         TransactionCreationPipelineResult result = internalTransferPipeline
                 .customLinearTransfer(data).block();
 
-        cleanRepo.transactionIds.add(result.getTransactionId());
-        cleanRepo.transactionLineIds.addAll(result.getTransactionLineIds());
+        transactionIds.add(result.getTransactionId());
 
         Map<String, TransactionLine> transactionLineMap = getTransactionLineMap(result.getTransactionId());
         Map<String, CustomAccountTransferData> customAccountTransferDataMap =
@@ -706,8 +708,7 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
         TransactionCreationPipelineResult result = internalTransferPipeline
                 .customLinearTransfer(data).block();
 
-        cleanRepo.transactionIds.add(result.getTransactionId());
-        cleanRepo.transactionLineIds.addAll(result.getTransactionLineIds());
+        transactionIds.add(result.getTransactionId());
 
         Map<String, TransactionLine> transactionLineMap =
                 getTransactionLineMap(result.getTransactionId());

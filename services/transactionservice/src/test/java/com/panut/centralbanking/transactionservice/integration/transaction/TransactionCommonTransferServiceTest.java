@@ -19,6 +19,7 @@ import reactor.core.publisher.Mono;
 
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
@@ -48,10 +49,11 @@ public class TransactionCommonTransferServiceTest implements IntegrationDevTest 
                 BigDecimal.ONE);
     }
 
+    private List<String> transactionIds = new ArrayList<>();
 
     @AfterEach
     public void cleanUp() {
-        cleanUpRepo.cleanUp();
+        cleanUpRepo.hardCleanUp(transactionIds);
     }
 
 
@@ -74,8 +76,7 @@ public class TransactionCommonTransferServiceTest implements IntegrationDevTest 
         Assertions.assertEquals(last.getBasedAmount(), last.getConvertedAmount());
 
 
-        cleanUpRepo.transactionIds.add(result.getTransactionId());
-        cleanUpRepo.transactionLineIds.addAll(result.getTransactionLineIds());
+        transactionIds.add(result.getTransactionId());
     }
 
     private void accountServiceControllerReturnValid() {

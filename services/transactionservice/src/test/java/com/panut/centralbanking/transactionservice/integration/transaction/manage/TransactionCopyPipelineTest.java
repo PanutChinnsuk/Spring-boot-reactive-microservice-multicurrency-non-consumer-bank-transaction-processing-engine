@@ -6,7 +6,10 @@ import com.panut.centralbanking.transactionservice.application.transactions.cont
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.manage.copy.TransactionCopyPipeline;
 import com.panut.centralbanking.transactionservice.core.FxDirection;
 import com.panut.centralbanking.transactionservice.core.TransactionStatus;
+import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiFxContent;
 import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiFxDirectionContent;
+import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionOverdraftContent;
+import com.panut.centralbanking.transactionservice.infrastructure.repository.TransactionMultiCurrencyContentRepository;
 import com.panut.centralbanking.transactionservice.infrastructure.repository.TransactionOverdraftContentRepository;
 import com.panut.centralbanking.transactionservice.integration.transaction.cleanrepo.RepositoryCleanUp;
 import com.panut.centralbanking.transactionservice.integration.transaction.isolation.orchest.TransactionCopyPipelineISO;
@@ -46,6 +49,9 @@ public class TransactionCopyPipelineTest implements IntegrationDevTest {
 
     @Autowired
     private TransactionMultiFxDirectionContentTestRepository directionContentRepository;
+
+    @Autowired
+    private TransactionMultiCurrencyContentRepository currencyContentRepository;
 
     private String commonCaseWithReversedId;
     private String commonCaseWithNoReversedId;
@@ -100,7 +106,9 @@ public class TransactionCopyPipelineTest implements IntegrationDevTest {
     }
 
     private void compareBoth(String original, String copy,
-                             List<TransactionMultiFxDirectionContent> forcedOriginalMultiFxDirections) {
+                             List<TransactionMultiFxDirectionContent> forcedOriginalMultiFxDirections,
+                             List<TransactionMultiFxContent> forcedOriginalMultiDirections,
+                             List<TransactionOverdraftContent> forcedOverdrafts) {
         transactionIds.add(copy);
 
         var tx = transactionTestRepository.findById(original).block();
@@ -129,6 +137,7 @@ public class TransactionCopyPipelineTest implements IntegrationDevTest {
                 "p reverse");
         Assertions.assertEquals(p.getFxRateId(), p2.getFxRateId(), "p fx rate id");
 
+        Assertions.assertTrue(!lines.isEmpty());
         lines.forEach(l -> {
             var match = lines2.get(l.getAccountId());
 
@@ -139,8 +148,7 @@ public class TransactionCopyPipelineTest implements IntegrationDevTest {
         });
 
 
-        Assertions.assertTrue(ovd2.containsAll(ovd), "ovd");
-        Assertions.assertTrue(fx2.containsAll(fx), "fx");
+
 
 
 
@@ -148,6 +156,12 @@ public class TransactionCopyPipelineTest implements IntegrationDevTest {
 
 
         if (forcedOriginalMultiFxDirections != null) {
+            fx = forcedOriginalMultiDirections
+                    .stream().map(a -> a.getFxRateId()).toList();
+            ovd = forcedOverdrafts
+                    .stream().map(a -> a.getOverdraftId()).toList();
+
+
             var originalFxDirections = forcedOriginalMultiFxDirections;
             var copiedFxDirections = fxDirectionContents(copy);
 
@@ -182,9 +196,31 @@ public class TransactionCopyPipelineTest implements IntegrationDevTest {
             });
 
             Assertions.assertTrue(dir.containsAll(dir2), "fx direct");
+
+
+            var multiCurrency = currencyContentRepository
+                    .findByTransactionId(copy).collectList().block();
+
+            Assertions.assertNotNull(multiCurrency, "multi currency");
+            Assertions.assertTrue(multiCurrency.size() >= 2);
         }
 
 
+        if (!fx.isEmpty()) {
+            Assertions.assertTrue(fx.size() >= 2, "fx");
+            Assertions.assertTrue(fx2.size() >= 2, "fx2");
+            Assertions.assertEquals(fx.size(), fx2.size(), "fx size equal");
+        }
+
+        if (!ovd.isEmpty()) {
+            Assertions.assertTrue(ovd.size() >= 2, "ovd");
+            Assertions.assertTrue(ovd2.size() >= 2, "ovd");
+            Assertions.assertEquals(ovd.size(), ovd2.size(), "ovd size equal");
+        }
+
+
+        Assertions.assertTrue(ovd2.containsAll(ovd), "ovd");
+        Assertions.assertTrue(fx2.containsAll(fx), "fx");
 
 
 
@@ -195,6 +231,8 @@ public class TransactionCopyPipelineTest implements IntegrationDevTest {
         var result = copyPipeline.copyTransaction(commonCaseWithReversedId).block();
 
         compareBoth(commonCaseWithReversedId, result.getTransactionId(),
+                null,
+                null,
                 null);
     }
 
@@ -203,6 +241,8 @@ public class TransactionCopyPipelineTest implements IntegrationDevTest {
         var result = copyPipeline.copyTransaction(commonCaseWithNoReversedId).block();
 
         compareBoth(commonCaseWithNoReversedId, result.getTransactionId(),
+                null,
+                null,
                 null);
     }
 
@@ -211,6 +251,8 @@ public class TransactionCopyPipelineTest implements IntegrationDevTest {
         var result = copyPipeline.copyTransaction(commonCaseId).block();
 
         compareBoth(commonCaseId, result.getTransactionId(),
+                null,
+                null,
                 null);
     }
 
@@ -219,9 +261,17 @@ public class TransactionCopyPipelineTest implements IntegrationDevTest {
         var beforeZip = directionContentRepository
                 .findByTransactionId(worstCaseId).collectList()
                 .block();
+        var beforeZipFx = fxContentRepository
+                .findByTransactionId(worstCaseId).collectList()
+                .block();
+
+        var beforeZipOverdraft = overdraftContentRepository
+                .findByTransactionId(worstCaseId).collectList()
+                .block();
 
         var result = copyPipeline.copyTransaction(worstCaseId).block();
 
-        compareBoth(worstCaseId, result.getTransactionId(), beforeZip);
+        compareBoth(worstCaseId, result.getTransactionId(), beforeZip, beforeZipFx,
+                beforeZipOverdraft);
     }
 }

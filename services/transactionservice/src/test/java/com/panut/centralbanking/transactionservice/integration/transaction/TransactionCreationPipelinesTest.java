@@ -19,6 +19,7 @@ import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -31,10 +32,11 @@ public class TransactionCreationPipelinesTest implements IntegrationDevTest {
     private RepositoryCleanUp cleanRepo;
 
 
+    private List<String> transactionIds = new ArrayList<>();
 
     @AfterAll
     public void cleanUp() {
-        cleanRepo.cleanUp();
+        cleanRepo.hardCleanUp(transactionIds);
     }
 
     public AccountData accountData1() {
@@ -85,8 +87,7 @@ public class TransactionCreationPipelinesTest implements IntegrationDevTest {
 
         Assertions.assertEquals(TransactionStatus.PENDING,
                 result.getTransactionStatus());
-        cleanRepo.transactionIds.add(result.getTransactionId());
-        cleanRepo.transactionLineIds.addAll(result.getTransactionLineIds());
+        transactionIds.add(result.getTransactionId());
 
     }
 

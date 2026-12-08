@@ -27,6 +27,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import reactor.core.publisher.Mono;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -72,12 +73,12 @@ public class TransactionFxTransferPipelineTest implements IntegrationDevTest {
     }
 
 
-
+    private List<String> transactionIds = new ArrayList<>();
 
 
     @AfterEach
     public void cleanUp() {
-        cleanRepo.cleanUp();
+        cleanRepo.hardCleanUp(transactionIds);
     }
 
     private void foreignBuyBase(final Long transferingForeignAmount) {
@@ -99,8 +100,7 @@ public class TransactionFxTransferPipelineTest implements IntegrationDevTest {
                 fxTransferPipeline.foreignBuyBase(data)
                         .block();
 
-        cleanRepo.transactionIds.add(result.getTransactionId());
-        cleanRepo.transactionLineIds.addAll(result.getTransactionLineIds());
+        transactionIds.add(result.getTransactionId());
 
 
         BigDecimal profitAmount = FxRateProfitCalculator
@@ -148,8 +148,7 @@ public class TransactionFxTransferPipelineTest implements IntegrationDevTest {
                 fxTransferPipeline.baseBuyForeign(data)
                         .block();
 
-        cleanRepo.transactionIds.add(result.getTransactionId());
-        cleanRepo.transactionLineIds.addAll(result.getTransactionLineIds());
+        transactionIds.add(result.getTransactionId());
 
 
         BigDecimal baseToForeignAmount = FxRateCurrencyConversion

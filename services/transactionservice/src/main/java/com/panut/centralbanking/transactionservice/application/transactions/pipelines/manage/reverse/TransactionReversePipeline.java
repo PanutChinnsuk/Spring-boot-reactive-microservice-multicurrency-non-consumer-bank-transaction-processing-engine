@@ -7,6 +7,12 @@ import com.panut.centralbanking.transactionservice.api.service.account.response.
 import com.panut.centralbanking.transactionservice.api.service.fxRate.FxRateServiceController;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.request.FxRateGetByIdRequest;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateGetResponse;
+import com.panut.centralbanking.transactionservice.application.transactions.contents.ContentResult;
+import com.panut.centralbanking.transactionservice.application.transactions.contents.ContentService;
+import com.panut.centralbanking.transactionservice.application.transactions.contents.multicurrency.query.TransactionMultiCurrencyContentQuery;
+import com.panut.centralbanking.transactionservice.application.transactions.contents.multifx.query.TransactionMultiFxContentQuery;
+import com.panut.centralbanking.transactionservice.application.transactions.contents.multifxdirection.query.TransactionMultiFxDirectionContentQuery;
+import com.panut.centralbanking.transactionservice.application.transactions.contents.overdraft.query.TransactionOverdraftContentQuery;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.TransactionCreationPipelineResult;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.TransactionRegisterPipeline;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionReversalContext;
@@ -24,6 +30,10 @@ import com.panut.centralbanking.transactionservice.core.TransactionLineDirection
 import com.panut.centralbanking.transactionservice.core.TransactionStatus;
 import com.panut.centralbanking.transactionservice.core.WorkerName;
 import com.panut.centralbanking.transactionservice.infrastructure.model.TransactionLine;
+import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiCurrencyContent;
+import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiFxContent;
+import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiFxDirectionContent;
+import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionOverdraftContent;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -39,21 +49,23 @@ import java.util.stream.Collectors;
 @NoArgsConstructor
 class ReversingChain {
     private List<TransactionLine> transactionLines;
-    private FxRateGetResponse fxRateConversion;
     private FxRateData fxRateData;
     private GetAccountsInfoForTransactionResponse accountsInfo;
+    private ContentResult contentResult;
+
+
 
     private Set<String> usingAccountIds;
     private Set<CurrencyCode> usingQuoteCurrencies;
 
-
-    public Mono<ReversingChain> FxRateGetResponse(final FxRateGetResponse fxRateConversion) {
+    public Mono<ReversingChain> contentResult(final ContentResult contentResult) {
         return Mono.defer(() -> {
-            this.fxRateConversion = fxRateConversion;
+            this.contentResult = contentResult;
 
             return Mono.just(this);
         });
     }
+
 
     public Mono<ReversingChain> fxRateData(final FxRateData fxRateData) {
         return Mono.defer(() -> {
@@ -96,6 +108,7 @@ public class TransactionReversePipeline {
     private final AccountServiceController accountServiceController;
     private final WorkerService workerService;
     private final TransactionReversePipelineValidator validator;
+    private final ContentService contentService;
 
     public TransactionReversePipeline(TransactionManagePipelineRepository repository,
                                       TransactionRepositoryManager transactionManager,
@@ -103,7 +116,8 @@ public class TransactionReversePipeline {
                                       TransactionProfileRepositoryManager profileManager,
                                       AccountServiceController accountServiceController,
                                       WorkerService workerService,
-                                      TransactionReversePipelineValidator validator) {
+                                      TransactionReversePipelineValidator validator,
+                                      ContentService contentService) {
         this.repository = repository;
         this.transactionManager = transactionManager;
         this.registerPipeline = registerPipeline;
@@ -111,7 +125,9 @@ public class TransactionReversePipeline {
         this.accountServiceController = accountServiceController;
         this.workerService = workerService;
         this.validator = validator;
+        this.contentService = contentService;
     }
+
 
     private TransactionLineDirection getReverseDirection(final TransactionLineDirection direction) {
         return switch (direction) {
@@ -136,7 +152,6 @@ public class TransactionReversePipeline {
                     var fxRateId = profile.getFxRateId();
                     var fxDirection = profile.getFxDirection();
 
-                    FxRateGetResponse fxRateConversion = null;
                     FxRateData fxRateData = FxRateData.empty(fxDirection);
 
                     log.info("profile has fxRate? {}", profile.hasFxRate());
@@ -148,28 +163,37 @@ public class TransactionReversePipeline {
 
                     return reverseChain.fxRateData(fxRateData);
                 })
+                .flatMap(reversingChain -> contentService
+                        .pull(reversingOfId)
+                        .flatMap(reversingChain::contentResult))
+                .doOnNext(a -> log.info("pulled all contents"))
                 .doOnNext(a -> log.info("reversing lines"))
                 .flatMap(reversingChain -> {
+                    var contentResult = reversingChain.getContentResult();
                     List<AccountData> reversingAccountDatas = new ArrayList<>();
 
                     reversingChain.getTransactionLines().forEach(line -> {
                         var direction = line.getDirection();
                         var reversedDirection = getReverseDirection(direction);
                         String accountId = line.getAccountId();
+                        String oldTransactionLineId = line.getId();
 
+                        var reversedData = AccountData.reverseLine(line,
+                                reversedDirection);
 
-                        reversingAccountDatas.add(AccountData.reverseLine(line,
-                                reversedDirection));
+                        contentResult.replacedMultiFxDirectionContentLineId(oldTransactionLineId,
+                                reversedData.getObjectIdentity());
+
+                        reversingAccountDatas.add(reversedData);
                     });
 
+                    var reversalContext = new TransactionReversalContext(reversingOfId);
 
                     return registerPipeline.register(new PreTransactionRegisterData(chain
                             .getTransaction().getTransactionType(),
                             reversingAccountDatas,
                             reversingChain.getFxRateData())
-                            .withTransactionReversalContext(
-                                    new TransactionReversalContext(reversingOfId)
-                            )
+                            .applyWithContentResult(contentResult, reversalContext)
 
                     );
                 });

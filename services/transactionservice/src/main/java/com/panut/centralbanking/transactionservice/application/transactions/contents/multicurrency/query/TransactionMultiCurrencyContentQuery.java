@@ -5,6 +5,7 @@ import com.panut.centralbanking.appcurrencycore.CurrencyCode;
 import com.panut.centralbanking.transactionservice.infrastructure.model.datacontent.TransactionMultiCurrencyContent;
 import com.panut.centralbanking.transactionservice.infrastructure.repository.TransactionMultiCurrencyContentRepository;
 import org.springframework.stereotype.Component;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Component
@@ -38,6 +39,9 @@ public class TransactionMultiCurrencyContentQuery {
         return repository.pinpointMiddleMan(transactionId, fromLineId, toLineId, currencyCode);
     }
 
+    public Flux<TransactionMultiCurrencyContent> getFrom(final String transactionId) {
+        return repository.findByTransactionId(transactionId);
+    }
 
 
 

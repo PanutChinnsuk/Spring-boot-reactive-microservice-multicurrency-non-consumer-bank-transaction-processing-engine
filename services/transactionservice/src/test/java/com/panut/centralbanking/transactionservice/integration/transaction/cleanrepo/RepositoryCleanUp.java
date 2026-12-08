@@ -33,29 +33,14 @@ public class RepositoryCleanUp {
     @Autowired
     private TransactionMultiFxDirectionContentTestRepository directionContentTestRepository;
 
+    @Autowired
+    private TransactionMultiCurrencyContentTestRepository currencyTestRepository;
 
     public List<String> transactionIds = new ArrayList<>();
     public List<String> transactionLineIds = new ArrayList<>();
 
 
-    public void cleanUp() {
-        transactionIds.forEach(id -> {
-            directionContentTestRepository.deleteByTransactionId(id).block();
-        });
 
-        transactionLineIds.forEach(id -> {
-            lineTestRepository.deleteById(id).block();
-        });
-
-        transactionIds.forEach(id -> {
-            fxContentTestRepository.deleteByTransactionId(id).block();
-            profileTestRepository.deleteById(id).block();
-            transactionTestRepository.deleteById(id).block();
-        });
-
-
-
-    }
 
     public void deleteByListOrder(List<String> any) {
         any.forEach(a -> {
@@ -78,20 +63,18 @@ public class RepositoryCleanUp {
                     .findByTransactionId(id).collectList().block();
 
             lineTestRepository.deleteAll(lines).block();
-
-
             profileTestRepository.deleteById(id).block();
-            transactionTestRepository.deleteById(id).block();
+
         });
 
+
+        transactionTestRepository.deleteAllById(transactionIds).block();
 
 
 
     }
 
     public void cleanUpEvents(List<String> transactionIds) {
-
-
 
         transactionIds.forEach(id -> {
             eventTestRepository
@@ -115,6 +98,8 @@ public class RepositoryCleanUp {
 
             fxContentTestRepository.deleteByTransactionId(id).block();
             directionContentTestRepository.deleteByTransactionId(id).block();
+            currencyTestRepository.deleteByTransactionId(id).block();
+
         });
     }
 
