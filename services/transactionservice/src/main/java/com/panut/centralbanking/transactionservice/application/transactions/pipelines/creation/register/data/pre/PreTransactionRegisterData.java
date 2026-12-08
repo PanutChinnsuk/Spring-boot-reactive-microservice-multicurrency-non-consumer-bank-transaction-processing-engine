@@ -14,6 +14,7 @@ import com.panut.centralbanking.transactionservice.infrastructure.model.datacont
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -24,7 +25,7 @@ import java.util.stream.Collectors;
 @Getter
 public class PreTransactionRegisterData {
     private final TransactionType transactionType;
-    private final List<AccountData> accountDatas;
+    private final Collection<AccountData> accountDatas;
     private final Set<String> usingAccountIds;
     private final FxRateData fxRateData;
     private TransactionReversalContext transactionReversalContext;
@@ -37,7 +38,7 @@ public class PreTransactionRegisterData {
 
 
     public PreTransactionRegisterData(TransactionType transactionType,
-                                      List<AccountData> accountDatas,
+                                      Collection<AccountData> accountDatas,
                                       FxRateData fxRateData) {
         this.transactionType = transactionType;
         this.accountDatas = accountDatas;
@@ -47,6 +48,9 @@ public class PreTransactionRegisterData {
         this.fxRateData = fxRateData;
     }
 
+    public Collection<AccountData> getAccountDatas() {
+        return accountDatas;
+    }
 
     public FxRateData getFxRateData() {
         return fxRateData;
@@ -158,6 +162,7 @@ public class PreTransactionRegisterData {
     public PreTransactionRegisterData applyWithContentResult(
             final ContentResult contentResult,
             final TransactionReversalContext reversalContext) {
+        contentResult.validateVersion();
 
         var overdraftContext = new TransactionOverdraftContext(
                 contentResult.getOverdraftContents()
@@ -169,7 +174,7 @@ public class PreTransactionRegisterData {
         );
 
         var multiCurrencyContext = new TransactionMultiCurrencyContext(
-                contentResult.getMultiCurrencyContents()
+                contentResult.getMultiCurrencyContents().values().stream().toList()
         );
 
 

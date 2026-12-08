@@ -181,11 +181,18 @@ public class TransactionReversePipeline {
                         var reversedData = AccountData.reverseLine(line,
                                 reversedDirection);
 
-                        contentResult.replacedMultiFxDirectionContentLineId(oldTransactionLineId,
+                        contentResult.addObjectIdentityHistory(oldTransactionLineId,
+                                reversedData.getObjectIdentity());
+
+                        contentResult.replacedMultiFxDirectionContentLineId(
+                                oldTransactionLineId,
                                 reversedData.getObjectIdentity());
 
                         reversingAccountDatas.add(reversedData);
                     });
+
+                    if (contentResult.mustApplyChangeToMultiCurrencyContents())
+                        contentResult.applyNewMultiCurrencyDestination(true);
 
                     var reversalContext = new TransactionReversalContext(reversingOfId);
 

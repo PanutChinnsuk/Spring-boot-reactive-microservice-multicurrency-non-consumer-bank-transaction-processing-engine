@@ -86,6 +86,23 @@ public class TransactionReverseCycleISO {
                 .transactionLine(tx, account2, BigDecimal.ONE, BigDecimal.ONE,
                         TransactionLineDirection.CREDIT, ledgerAccount1);
 
+        var line3 = transactionISO
+                .transactionLine(tx, account1, BigDecimal.TEN, BigDecimal.TEN,
+                        TransactionLineDirection.DEBIT_OVERDRAFT, ledgerAccount1);
+        var line4 = transactionISO
+                .transactionLine(tx, account2, BigDecimal.TEN, BigDecimal.TEN,
+                        TransactionLineDirection.CREDIT_OVERDRAFT, ledgerAccount1);
+
+        var line5 = transactionISO
+                .transactionLine(tx, internal2, BigDecimal.TEN, BigDecimal.TEN,
+                        TransactionLineDirection.CLEARING_DEBIT, ledgerAccount1);
+        var line6 = transactionISO
+                .transactionLine(tx, internal1, BigDecimal.valueOf(9), BigDecimal.valueOf(9),
+                        TransactionLineDirection.CLEARING_CREDIT, ledgerAccount1);
+        var line7 = transactionISO
+                .transactionLine(tx, internal1, BigDecimal.ONE, BigDecimal.ONE,
+                        TransactionLineDirection.CLEARING_CREDIT, ledgerAccount1);
+
         overdraftContentISO.transactionOverdraftContent(tx, overdraftId);
         overdraftContentISO.transactionOverdraftContent(tx, overdraftId);
 

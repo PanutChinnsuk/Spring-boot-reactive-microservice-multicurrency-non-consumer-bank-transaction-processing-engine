@@ -33,7 +33,13 @@ public class ContentService {
     public Mono<ContentResult> pull(final String transactionId) {
         return Mono.zip(
                 overdraftContentQuery.getFrom(transactionId).collectList(),
-                multiCurrencyContentQuery.getFrom(transactionId).collectList(),
+                multiCurrencyContentQuery.getFrom(transactionId).collectMap(
+                        ctn -> ctn.getFromTransactionLineId()
+                        + ctn.getToTransactionLineId(),
+                        Function.identity()
+                ),
+
+
                 multiFxContentQuery.getFrom(transactionId).collectList(),
                 multiFxDirectionContentQuery.getFrom(transactionId).collectMap(
                         ctn -> ctn.getTransactionLineId(),
@@ -44,6 +50,8 @@ public class ContentService {
                     var multiCurrency = tuple.getT2();
                     var multiFx = tuple.getT3();
                     var multiFxDirection = tuple.getT4();
+
+
 
                     log.info("overdraft content pulled: {}", overdraft.size());
                     log.info("multiCurrency content pulled: {}", multiCurrency.size());

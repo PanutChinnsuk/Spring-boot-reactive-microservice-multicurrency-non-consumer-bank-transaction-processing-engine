@@ -18,6 +18,7 @@ import java.util.UUID;
 public class AccountData {
     private final String objectIdentity = UUID.randomUUID().toString();
 
+
     private final String accountId;
     private BigDecimal amount;
     private BigDecimal convertedAmount;
@@ -26,6 +27,9 @@ public class AccountData {
 
     @Nullable
     private CustomAccountTransferDataFxContext passedTransferDataFxContext;
+
+    @Nullable
+    private String passOldObjectIdentity;
 
 
 
@@ -38,6 +42,12 @@ public class AccountData {
 
     public AccountData passContexts(final CustomAccountTransferData customAccountTransferData) {
         this.passedTransferDataFxContext = customAccountTransferData.getFxContext();
+
+        return this;
+    }
+
+    public AccountData passOldObjectIdentity(final String oldObjectIdentity) {
+        this.passOldObjectIdentity = oldObjectIdentity;
 
         return this;
     }
@@ -82,6 +92,7 @@ public class AccountData {
                 revertedConverted,
                 line.getLedgerAccountId(),
                 reversedDirection,
+                null,
                 null);
     }
 
@@ -91,6 +102,7 @@ public class AccountData {
                 line.getConvertedAmount(),
                 line.getLedgerAccountId(),
                 line.getDirection(),
+                null,
                 null);
     }
 
@@ -119,6 +131,7 @@ public class AccountData {
                     convertedTransferingAmount,
                     usedLedgerAccountId,
                     direction,
+                    null,
                     null);
         }
 

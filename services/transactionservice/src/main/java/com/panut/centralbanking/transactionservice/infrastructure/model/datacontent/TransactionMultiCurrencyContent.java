@@ -46,4 +46,12 @@ public class TransactionMultiCurrencyContent extends UUIDBasedStringEntity {
 
         return this;
     }
+
+    public TransactionMultiCurrencyContent newDestination(final String fromTransactionLine,
+                                                          final String toTransationLine) {
+        this.fromTransactionLineId = fromTransactionLine;
+        this.toTransactionLineId = toTransationLine;
+
+        return this;
+    }
 }

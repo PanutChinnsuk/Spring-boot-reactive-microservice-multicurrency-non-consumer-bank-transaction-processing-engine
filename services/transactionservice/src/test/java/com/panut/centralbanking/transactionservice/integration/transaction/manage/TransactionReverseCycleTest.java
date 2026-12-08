@@ -1,17 +1,14 @@
 package com.panut.centralbanking.transactionservice.integration.transaction.manage;
 
 
-import com.panut.centralbanking.appcore.integrationtest.SeededDatabase;
 import com.panut.centralbanking.transactionservice.IntegrationDevTest;
 import com.panut.centralbanking.transactionservice.application.transactions.contents.ContentService;
-import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.TransactionCreationPipelineResult;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.manage.TransactionManagePipelineResult;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.manage.reverse.TransactionReversePipeline;
 import com.panut.centralbanking.transactionservice.infrastructure.model.TransactionLine;
 import com.panut.centralbanking.transactionservice.integration.transaction.cleanrepo.RepositoryCleanUp;
 import com.panut.centralbanking.transactionservice.integration.transaction.isolation.orchest.TransactionReverseCycleISO;
 import com.panut.centralbanking.transactionservice.testrepository.TransactionLineTestRepository;
-import com.panut.centralbanking.transactionservice.testrepository.TransactionOverdraftContentTestRepository;
 import com.panut.centralbanking.transactionservice.testrepository.TransactionProfileTestRepository;
 import com.panut.centralbanking.transactionservice.testrepository.TransactionTestRepository;
 import org.junit.jupiter.api.*;
@@ -86,14 +83,15 @@ public class TransactionReverseCycleTest implements IntegrationDevTest {
 
     @Test
     public void shouldReverseWithWorstCase() {
-        var beforeZipResult =
+        var beforeResult =
                 contentService.pull(worstCase).block();
         var result = test(worstCase);
 
-        var reversed = contentService
+        var afterResult = contentService
                 .pull(result.getTransactionId()).block();
 
-        beforeZipResult.compare(reversed, true);
+        Assertions.assertDoesNotThrow(() ->
+                beforeResult.mismatchValidation(afterResult, true));
 
 
     }

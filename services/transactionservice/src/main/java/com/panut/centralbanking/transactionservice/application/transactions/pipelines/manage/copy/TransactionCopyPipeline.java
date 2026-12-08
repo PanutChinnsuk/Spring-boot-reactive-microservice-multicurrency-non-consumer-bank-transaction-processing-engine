@@ -26,7 +26,9 @@ import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Component
@@ -72,20 +74,28 @@ public class TransactionCopyPipeline {
                     var transaction = manageChain.getTransaction();
                     var profile = manageChain.getTransactionProfile();
 
-                    List<AccountData> copied = tuple.getT1()
+
+
+                    List<AccountData> copiedAccountDatasMap = tuple.getT1()
                             .stream()
                             .map(line -> {
                                 var oldTransactionLineId = line.getId();
                                 var copiedData = AccountData.copy(line);
 
-                                contentResult.replacedMultiFxDirectionContentLineId(
-                                        oldTransactionLineId,
-                                        copiedData.getObjectIdentity()
-                                );
+                                if (contentResult.mustApplyChangeToMultiFxDirectionContent())
+                                    contentResult.replacedMultiFxDirectionContentLineId(
+                                            oldTransactionLineId,
+                                            copiedData.getObjectIdentity()
+                                    );
+                                contentResult.addObjectIdentityHistory(oldTransactionLineId,
+                                        copiedData.getObjectIdentity());
 
                                 return copiedData;
                             }).toList();
 
+
+                    if (contentResult.mustApplyChangeToMultiCurrencyContents())
+                        contentResult.applyNewMultiCurrencyDestination(false);
 
 
                     var reversalContext = new TransactionReversalContext(
@@ -106,7 +116,7 @@ public class TransactionCopyPipeline {
 
                     var registerData = new PreTransactionRegisterData(
                             transaction.getTransactionType(),
-                            copied,
+                            copiedAccountDatasMap,
                             fxRateData)
                             .applyWithContentResult(contentResult, reversalContext);
 
