@@ -13,12 +13,14 @@ import com.panut.centralbanking.transactionservice.application.transactions.pipe
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.chain.FxToFxPipelineChain;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.repository.BusinessPipelineRepository;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.TransactionCreationPipelineResult;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;
 
 import java.util.Currency;
 import java.util.Set;
 
+@Slf4j
 @Component
 public class FxToFxTransferPipeline {
     private final BusinessPipelineRepository repository;
@@ -52,6 +54,8 @@ public class FxToFxTransferPipeline {
                         .expectedAllNonInternalNotBaseCurrency()
                         .expectedBaseCurrencyInternalAccounts()
                 )
+                .doOnNext(a -> log.info("compact accounts info " +
+                        "for fx to fx transfer"))
                 .flatMap(info -> {
                     var from = info.getAccount(data.getFromAccountId());
                     var to = info.getAccount(data.getToAccountId());
@@ -61,6 +65,7 @@ public class FxToFxTransferPipeline {
 
                     from.notExpectedAccountCurrency(toCurrency);
 
+                    log.info("making sure both account are not equal and not base");
 
                     var chain = new FxToFxPipelineChain();
                     var explictedFxRateRequest =
@@ -73,14 +78,23 @@ public class FxToFxTransferPipeline {
                             explictedFxRateRequest)
                             .flatMap(chain::fxRateMultiGetExplictedResponse)
                             .flatMap(fxToFxChain -> fxToFxChain
-                                    .accountsInfoForTransactionResponse(info));
+                                    .accountsInfoForTransactionResponse(info))
+                            .doOnNext(a -> log
+                                    .info("request explict fx latest conversions"));
                 })
                 .flatMap(chain -> ledgerAccountQuery
                         .getLedgerAccountMapByCodes(data.getLedgerCodeSet(),
                                 ExpectedLedgerTypes.NORMAL_TRANSFER())
                         .flatMap(chain::ledgerCodeMap)
                 )
+                .doOnNext(a -> log.info("get ledger map"))
                 .flatMap(chain
-                        -> v1Module.fxToFxTransfer(chain, data));
+                        -> v1Module.fxToFxTransfer(chain, data))
+                .doOnSuccess(a -> log.info("Successfully transfered from " +
+                        "foreign to another foreign."))
+                .doOnError(error -> {
+                    log.info("Failed to transfer from foreign to another foreign, {}",
+                            error.getLocalizedMessage());
+                });
     }
 }

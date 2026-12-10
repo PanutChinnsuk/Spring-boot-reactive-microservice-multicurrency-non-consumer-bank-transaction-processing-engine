@@ -160,7 +160,7 @@ public class InternalLinearTransferPipelineModuleV1 {
                     Map<String, AccountData> accountDatas = new HashMap<>();
                     List<PerAccountResult> perAccountResults = new ArrayList<>();
 
-                    perAccountDatas.forEach((accountId, data) -> {
+                    perAccountDatas.forEach((uniqueKey, data) -> {
                         var account = response.getAccount(data.getAccountId());
                         var perAccountResult = handlePerAccount(data, account,
                                 chain);

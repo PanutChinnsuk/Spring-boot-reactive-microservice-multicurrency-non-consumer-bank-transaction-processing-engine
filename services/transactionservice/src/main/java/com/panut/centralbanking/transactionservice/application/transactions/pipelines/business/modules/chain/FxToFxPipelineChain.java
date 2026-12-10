@@ -53,8 +53,7 @@ public class FxToFxPipelineChain {
     public FxRateGetResponse getFxRate(final CurrencyCode base,
                                        final CurrencyCode quote) {
         var latestConversion = fxRateMultiGetExplictedResponse
-                .getFxRateMap()
-                .get(base.name() + quote.name());
+                .getFxRate(base, quote);
 
         if (latestConversion == null)
             throw new CriticalFailureException("Transfer required base of " +

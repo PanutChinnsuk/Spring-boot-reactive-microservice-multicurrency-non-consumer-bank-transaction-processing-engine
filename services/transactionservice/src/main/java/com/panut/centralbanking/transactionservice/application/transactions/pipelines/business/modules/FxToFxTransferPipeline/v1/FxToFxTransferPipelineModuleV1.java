@@ -8,6 +8,8 @@ import com.panut.centralbanking.transactionservice.application.transactions.pipe
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.chain.FxToFxPipelineChain;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.TransactionCreationPipelineResult;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.TransactionRegisterPipeline;
+import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionMultiCurrencyContext;
+import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionMultiFxContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.pre.AccountData;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.pre.FxRateData;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.pre.PreTransactionRegisterData;
@@ -79,7 +81,7 @@ public class FxToFxTransferPipelineModuleV1 {
 
                     var totalDebitClearing =
                             convertedToFinalForeignAmount
-                                    .add(convertedToFinalForeignAmount);
+                                    .add(collectingFromBaseForeignAmount);
 
                     var principal = AccountData.V1.linearDebit(fromAccount,
                             baseAmount,
@@ -92,14 +94,19 @@ public class FxToFxTransferPipelineModuleV1 {
                             collectingFromBaseForeignAmount,
                             ledgerAccountId);
 
+                    log.info("baseAmount, {}", baseAmount);
+                    log.info("convertedToFinalForeignAmount, {}", convertedToFinalForeignAmount);
+                    log.info("totalDebitClearing, {}", totalDebitClearing);
+                    log.info("collectingFromBaseForeignAmount, {}", collectingFromBaseForeignAmount);
+
                     List<AccountData> accountDatas = List.of(
                             principal,
                             target,
                             collector,
-                            AccountData.V1.linearClearingDebit(internalCollector,
+                            AccountData.V1.linearClearingDebit(internalClearing,
                                     totalDebitClearing,
                                     ledgerAccountId),
-                            AccountData.V1.linearClearingCredit(internalCollector,
+                            AccountData.V1.linearClearingCredit(internalClearing,
                                     baseAmount,
                                     ledgerAccountId)
                     );
@@ -128,10 +135,12 @@ public class FxToFxTransferPipelineModuleV1 {
                     var multiFxDirectionContents = List.of(
                             TransactionMultiFxDirectionContent.builder()
                                     .fxDirection(FxDirection.BID)
-                                    .transactionLineId(principal.getObjectIdentity()),
+                                    .transactionLineId(target.getObjectIdentity())
+                                    .build(),
                             TransactionMultiFxDirectionContent.builder()
-                                    .fxDirection(FxDirection.ASK)
+                                    .fxDirection(FxDirection.MULTI)
                                     .transactionLineId(principal.getObjectIdentity())
+                                    .build()
                     );
 
                     //tracking
@@ -140,17 +149,29 @@ public class FxToFxTransferPipelineModuleV1 {
                                     .fromCurrency(baseForeignCurrency)
                                     .toCurrency(targetForeignCurrency)
                                     .fromTransactionLineId(principal.getObjectIdentity())
-                                    .toTransactionLineId(target.getObjectIdentity()),
-                            TransactionMultiCurrencyContent.builder()
-                                    .fromCurrency(baseCurrency)
-                                    .toCurrency(baseForeignCurrency)
-                                    .fromTransactionLineId(principal.getObjectIdentity())
                                     .toTransactionLineId(target.getObjectIdentity())
+                                    .build(),
+                            TransactionMultiCurrencyContent.builder()
+                                    .fromCurrency(baseForeignCurrency)
+                                    .toCurrency(baseCurrency)
+                                    .fromTransactionLineId(principal.getObjectIdentity())
+                                    .toTransactionLineId(collector.getObjectIdentity())
+                                    .build()
                     );
 
 
+
+                    log.info("multiCurrencyContent size, {}", multiCurrencyContents.size());
+                    log.info("multiFxContent size, {}", multiFxContents.size());
+                    log.info("multiFxDirectionContent size, {}", multiFxDirectionContents.size());
+
                     return new PreTransactionRegisterData(FIXED_TRANSACTION_TYPE,
-                            accountDatas, FxRateData.empty(FxDirection.MULTI));
+                            accountDatas, FxRateData.empty(FxDirection.MULTI))
+                            .withTransactionMultiFxContext(
+                                    new TransactionMultiFxContext(multiFxContents,
+                                            multiFxDirectionContents))
+                            .withTransactionMultiCurrencyContext(
+                                    new TransactionMultiCurrencyContext(multiCurrencyContents));
                 })
                 .doOnNext(a -> log.info("pre register fx to fx transfer pipeline"))
                 .flatMap(transactionRegisterPipeline::register);

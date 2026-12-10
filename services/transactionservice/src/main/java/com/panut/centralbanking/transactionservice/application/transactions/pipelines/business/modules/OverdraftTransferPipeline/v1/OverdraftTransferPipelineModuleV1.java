@@ -296,7 +296,10 @@ public class OverdraftTransferPipelineModuleV1 {
                             var fromMultiDirection = FxDirection.TREASURY;
 
                             if (directionContent != null) {
-                                fromMultiDirection = directionContent.getFxDirection();
+                                fromMultiDirection = directionContent.getFxDirection()
+                                        .MULTI()
+                                        ? FxDirection.ASK
+                                        : directionContent.getFxDirection();
                             }
 
 

@@ -6,6 +6,7 @@ import com.panut.centralbanking.transactionservice.api.service.account.data.rela
 import com.panut.centralbanking.transactionservice.api.service.account.response.GetAccountsInfoForTransactionResponse;
 import com.panut.centralbanking.transactionservice.api.service.account.response.queryresult.AccountInfoForTransactionQueryResult;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateGetResponse;
+import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateMultiGetExplictedResponse;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateMultiGetResponse;
 
 import java.math.BigDecimal;
@@ -103,6 +104,34 @@ public class DataBuilder {
                                 BigDecimal.valueOf(180.251),
                                 CurrencyCode.getBaseCurrency(),
                                 quote1))
+        );
+
+    }
+
+    public static FxRateMultiGetExplictedResponse multiGetLatestExplictedConversions(CurrencyCode base1,
+                                                                            CurrencyCode base2,
+                                                                            CurrencyCode quote1,
+                                                                            CurrencyCode quote2) {
+        return new FxRateMultiGetExplictedResponse(
+                Map.of(
+                        base1.name() + quote1.name(), new FxRateGetResponse(
+                                fxCAD,
+                                BigDecimal.valueOf(23.452),
+                                BigDecimal.valueOf(25.621),
+                                BigDecimal.valueOf(24.525),
+                                BigDecimal.valueOf(25.231),
+                                base1,
+                                quote1),
+                        base2.name() + quote2.name(), new FxRateGetResponse(
+                                fxCAD,
+                                BigDecimal.valueOf(1.22),
+                                BigDecimal.valueOf(1.32),
+                                BigDecimal.valueOf(1.29),
+                                BigDecimal.valueOf(1.32),
+                                base2,
+                                quote2)
+                )
+
         );
 
     }

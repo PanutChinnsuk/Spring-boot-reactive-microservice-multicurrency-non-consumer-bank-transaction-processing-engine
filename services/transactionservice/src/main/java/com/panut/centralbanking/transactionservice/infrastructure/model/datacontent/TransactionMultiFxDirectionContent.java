@@ -23,13 +23,10 @@ public class TransactionMultiFxDirectionContent extends UUIDBasedStringEntity {
     private FxDirection fxDirection;
 
 
+
     @Builder
     public TransactionMultiFxDirectionContent(String transactionLineId,
                                               FxDirection fxDirection) {
-        if (fxDirection.MULTI())
-            throw new SystemMisused("TransactionMultiFxDirectionContent can't contain " +
-                    "nested MULTI fx direction.");
-
         this.transactionLineId = transactionLineId;
         this.fxDirection = fxDirection;
         setInsert();
@@ -49,5 +46,7 @@ public class TransactionMultiFxDirectionContent extends UUIDBasedStringEntity {
 
         return this;
     }
+
+
 
 }

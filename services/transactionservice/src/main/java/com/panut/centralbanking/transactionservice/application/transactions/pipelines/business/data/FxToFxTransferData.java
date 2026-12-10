@@ -26,5 +26,18 @@ public class FxToFxTransferData extends BaseBuyForeignTransferData{
         super(fromAccountId, toAccountId, baseAmount);
     }
 
+    public FxToFxTransferData withCollectorAccountId(final String collectorAccountId) {
+        withInternalCollectorAccountId(collectorAccountId);
+
+        return this;
+    }
+
+    public FxToFxTransferData withClearingAccountId(final String clearingAccountId) {
+        withInternalClearingAccountId(clearingAccountId);
+
+        return this;
+    }
+
+
 }
 
