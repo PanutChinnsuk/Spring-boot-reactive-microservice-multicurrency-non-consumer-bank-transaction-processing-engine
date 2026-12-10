@@ -1,0 +1,97 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="QAfgQOwEFu36sCG3-Nyr">
+    <mxGraphModel dx="533" dy="615" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Normal Transfer" vertex="1">
+          <mxGeometry height="60" width="120" x="477" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Transaction Types" vertex="1">
+          <mxGeometry height="60" width="120" x="730" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Asset Expense Transfer" vertex="1">
+          <mxGeometry height="60" width="120" x="730" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="FX Transfer" vertex="1">
+          <mxGeometry height="60" width="120" x="983" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Transaction Request" vertex="1">
+          <mxGeometry height="60" width="120" x="730" y="29" as="geometry" />
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-22" edge="1" parent="1" source="QcmA6-ViI8rcHl-HcRAM-20" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="QcmA6-ViI8rcHl-HcRAM-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="898" y="147" as="sourcePoint" />
+            <mxPoint x="948" y="97" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-23" edge="1" parent="1" source="QcmA6-ViI8rcHl-HcRAM-2" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="QcmA6-ViI8rcHl-HcRAM-1" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.6509" as="geometry">
+            <mxPoint x="620" y="221" as="sourcePoint" />
+            <mxPoint x="620" y="296" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-24" edge="1" parent="1" source="QcmA6-ViI8rcHl-HcRAM-2" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="QcmA6-ViI8rcHl-HcRAM-3" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.618" as="geometry">
+            <mxPoint x="832" y="240" as="sourcePoint" />
+            <mxPoint x="639" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-25" edge="1" parent="1" source="QcmA6-ViI8rcHl-HcRAM-2" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="QcmA6-ViI8rcHl-HcRAM-4" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.5278" as="geometry">
+            <mxPoint x="1098" y="255" as="sourcePoint" />
+            <mxPoint x="905" y="355" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-26" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Standard Debit/Credit direction rules." vertex="1">
+          <mxGeometry height="60" width="187" x="443.5" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-27" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Asset/Expense direction rules." vertex="1">
+          <mxGeometry height="60" width="187" x="696.5" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-28" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="FX Conversion direction rules" vertex="1">
+          <mxGeometry height="60" width="187" x="949.5" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-29" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Process &amp;amp; Ledger Entries" vertex="1">
+          <mxGeometry height="60" width="187" x="696.5" y="592" as="geometry" />
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-30" edge="1" parent="1" source="QcmA6-ViI8rcHl-HcRAM-4" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="QcmA6-ViI8rcHl-HcRAM-28" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.921" as="geometry">
+            <mxPoint x="934" y="504" as="sourcePoint" />
+            <mxPoint x="934" y="574" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-31" edge="1" parent="1" source="QcmA6-ViI8rcHl-HcRAM-3" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="QcmA6-ViI8rcHl-HcRAM-27" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.9643" as="geometry">
+            <mxPoint x="838" y="404" as="sourcePoint" />
+            <mxPoint x="838" y="474" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-32" edge="1" parent="1" source="QcmA6-ViI8rcHl-HcRAM-1" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="QcmA6-ViI8rcHl-HcRAM-26" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.9951" as="geometry">
+            <mxPoint x="862" y="367" as="sourcePoint" />
+            <mxPoint x="862" y="437" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-33" edge="1" parent="1" source="QcmA6-ViI8rcHl-HcRAM-28" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="QcmA6-ViI8rcHl-HcRAM-29" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.9706" as="geometry">
+            <mxPoint x="1042" y="617" as="sourcePoint" />
+            <mxPoint x="1042" y="687" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-34" edge="1" parent="1" source="QcmA6-ViI8rcHl-HcRAM-27" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="QcmA6-ViI8rcHl-HcRAM-29" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.9785" as="geometry">
+            <mxPoint x="1247" y="634" as="sourcePoint" />
+            <mxPoint x="994" y="742" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QcmA6-ViI8rcHl-HcRAM-35" edge="1" parent="1" source="QcmA6-ViI8rcHl-HcRAM-26" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="QcmA6-ViI8rcHl-HcRAM-29" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.9963" as="geometry">
+            <mxPoint x="870" y="586" as="sourcePoint" />
+            <mxPoint x="870" y="694" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
