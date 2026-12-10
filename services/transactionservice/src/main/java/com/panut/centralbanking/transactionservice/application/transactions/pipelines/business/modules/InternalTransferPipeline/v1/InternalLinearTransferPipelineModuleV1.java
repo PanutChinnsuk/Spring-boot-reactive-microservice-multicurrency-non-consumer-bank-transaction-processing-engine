@@ -125,14 +125,12 @@ public class InternalLinearTransferPipelineModuleV1 {
                             if (requiredFxRate) {
                                 Set<CurrencyCode> quoteCurrencies = response.getQuoteCurrencies();
 
-                                //support template for future expansion
-                                //eg, cad:thb, aed:thb
                                 Set<CurrencyCode> baseCurrencies = response.getBaseCurrencies();
 
                                 var multiGetRequest = new FxRateMultiGetLatestRequest(baseCurrencies,
                                         quoteCurrencies);
 
-                                return fxRateServiceController.multiGetLatestFxRate(
+                                return fxRateServiceController.multiGetLatestFxRateExplicted(
                                                 multiGetRequest)
                                         .doOnNext(a ->
                                                 log.info("after get fx rate latest conversion"))
@@ -157,6 +155,7 @@ public class InternalLinearTransferPipelineModuleV1 {
                             chain.getCustomAccountTransferDataMap();
 
 
+
                     Map<String, AccountData> accountDatas = new HashMap<>();
                     List<PerAccountResult> perAccountResults = new ArrayList<>();
 
@@ -166,6 +165,8 @@ public class InternalLinearTransferPipelineModuleV1 {
                                 chain);
                         var accountData = perAccountResult.getAccountData();
                         accountData.passContexts(data);
+
+
 
                         String key = getAccountDataIdentifierKey(accountData,
                                 data.uniqueIdentityKey());
@@ -180,9 +181,14 @@ public class InternalLinearTransferPipelineModuleV1 {
                             accountDatas.put(key, accountData);
                         }
 
-                        perAccountResults.add(perAccountResult);
 
+
+
+
+                        perAccountResults.add(perAccountResult);
                     });
+
+
 
                     var transferPolicies = pipelineData.getLedgerPolicies();
                     if (transferPolicies != null) {
@@ -202,6 +208,7 @@ public class InternalLinearTransferPipelineModuleV1 {
                         fxRateData = FxRateData.empty(FxDirection.MULTI);
 
                     log.info("final fxRateData direction, [}", fxRateData.getFxDirection());
+
 
                     return new PreTransactionRegisterData(FIXED_TRANSACTION_TYPE,
                             accountDatas.values()
@@ -233,6 +240,7 @@ public class InternalLinearTransferPipelineModuleV1 {
                             "is " + fromAccountKey + ", and targetAccountKey is " + targetAccountKey);
 
 
+
                 var fromData = modifiableAccountDatas.get(fromAccountKey);
                 var targetData = modifiableAccountDatas.get(targetAccountKey);
 
@@ -245,6 +253,8 @@ public class InternalLinearTransferPipelineModuleV1 {
 
                 BigDecimal toPassOn = fromData.getConvertedAmount();
 
+
+
                 var targetAccount = chain.getGetAccountsInfoForTransactionResponse()
                                 .getAccount(targetData.getAccountId());
                 var mergingWith = chain.getCustomAccountTransferDataMap()
@@ -254,11 +264,11 @@ public class InternalLinearTransferPipelineModuleV1 {
                         chain);
 
                 log.info("POLICY APPLIED FOR {}, MERGING: {} with {}",targetAccountKey,
-                        targetData,
-                        newResult.getAccountData());
+                        targetData.getConvertedAmount(),
+                        newResult.getAccountData().getConvertedAmount());
                 targetData.merge(newResult.getAccountData());
 
-                log.info("POLICY APPLIED, MERGED RESULT: {}", targetData);
+                log.info("POLICY APPLIED, MERGED RESULT: {}", targetData.getConvertedAmount());
 
                 modifiableAccountDatas.put(targetAccountKey, targetData);
             }
@@ -389,7 +399,7 @@ public class InternalLinearTransferPipelineModuleV1 {
                 log.info("handlePerAccount: account " + account.getId() +
                         " is base currency, but forced fx rate conversion");
 
-                BigDecimal converted =  getConvertedWithFxConversion(data, account,
+                BigDecimal converted = getConvertedWithFxConversion(data, account,
                         latestConversion);
 
                 return new PerAccountResult(AccountData.V1.accountData(account,
@@ -438,10 +448,29 @@ public class InternalLinearTransferPipelineModuleV1 {
 
 
         var latestConversion = chain.getMyFxRate(accountCurrency);
-        if (latestConversion == null)
+
+        if (data.convertFromAnotherForeign()) {
+            var anotherForeign = chain.getGetAccountsInfoForTransactionResponse()
+                    .getAccount(data.getFxContext().getTargetFxAccountCurrencyId());
+            var anotherForeignCurrency = anotherForeign.getAccountCurrency();
+
+            log.info("Account is not base currency, but required to use another foreign as " +
+                    "base instead of system base currency, " + anotherForeignCurrency +
+                    " to " + accountCurrency);
+
+            latestConversion = chain.getMyFxRate(anotherForeign.getAccountCurrency(),
+                    accountCurrency);
+        }
+
+        if (latestConversion == null) {
+            log.info("Latest conversion is null for fx conversion, keys are: {}",
+                    chain.getFxRateMultiGetResponse()
+                            .getFxRateMap().keySet());
             throw new SystemMisused(
                     "Custom internal transfer data required latest fx rate conversion but is null." +
-                            " current account currency: {}" + accountCurrency);
+                            " current account currency: " + accountCurrency);
+        }
+
 
         log.info("handlePerAccount: account " + account.getId() + " is not base currency, " +
                 "performing fx rate conversion");
@@ -474,10 +503,11 @@ public class InternalLinearTransferPipelineModuleV1 {
                     .V1.convertDivide(baseAmount, latestConversion,
                             fxRateData);
 
-        if (policy.BASE_BUY_FOREIGN())
+        if (policy.BASE_BUY_FOREIGN() || policy.FOREIGN_FROM_FOREIGN())
             return FxRateCurrencyConversion
                     .V1.convertMultiply(baseAmount, latestConversion,
                             fxRateData);
+
 
 
 
@@ -501,8 +531,11 @@ public class InternalLinearTransferPipelineModuleV1 {
 
         log.info("handlePerAccount: account {} fx direction, {}",account.getId()
                 , fxContext.getDirectionForFx());
-        log.info("handlePerAccount: account {} converted amount, {}",account.getId()
-                , convertedAmount);
+        log.info("handlePerAccount: account {} converted amount, {}, from base amount, {}, by policy, {}",
+                account.getId(), convertedAmount,
+                data.getBaseAmount(),
+                fxContext.getPolicy()
+        );
 
         return convertedAmount;
     }

@@ -78,32 +78,57 @@ public class DataBuilder {
 
     }
 
-    public static FxRateMultiGetResponse singleMultiGetLatestConversions(CurrencyCode quote) {
-        return new FxRateMultiGetResponse(
-                Map.of(quote, latestConversion())
+    public static FxRateMultiGetExplictedResponse singleMultiGetLatestConversions(CurrencyCode quote) {
+        return new FxRateMultiGetExplictedResponse(
+                Map.of(CurrencyCode.getBaseCurrency().name() +
+                        quote.name(), latestConversion())
         );
 
     }
 
-    public static FxRateMultiGetResponse multiGetLatestConversions(CurrencyCode quote1,
+    public static FxRateMultiGetExplictedResponse multiGetLatestConversions(CurrencyCode quote1,
                                                                    CurrencyCode quote2,
                                                                    CurrencyCode quote3) {
-        return new FxRateMultiGetResponse(
-                Map.of(quote1, new FxRateGetResponse(fxCAD,
+        var base = CurrencyCode.getBaseCurrency();
+        String baseString = base.name();
+        String quote1String = quote1.name();
+        String quote2String = quote2.name();
+        String quote3String = quote3.name();
+
+        return new FxRateMultiGetExplictedResponse(
+                Map.of(baseString + quote1String, new FxRateGetResponse(fxCAD,
                                 BigDecimal.valueOf(5.21),
                                 BigDecimal.valueOf(10.95),
                                 BigDecimal.valueOf(6.214),
                                 BigDecimal.valueOf(7),
                                 CurrencyCode.getBaseCurrency(),
                                 quote1),
-                        quote2, latestConversion(),
-                        quote3, new FxRateGetResponse(fxAED,
+                        baseString + quote2String, latestConversion(quote2),
+
+                        baseString + quote3String, new FxRateGetResponse(fxAED,
                                 BigDecimal.valueOf(104.721),
                                 BigDecimal.valueOf(155.125),
                                 BigDecimal.valueOf(175.214),
                                 BigDecimal.valueOf(180.251),
                                 CurrencyCode.getBaseCurrency(),
-                                quote1))
+                                quote3),
+
+                        quote1String + quote2String, new FxRateGetResponse(fxAED,
+                                BigDecimal.valueOf(50.25),
+                                BigDecimal.valueOf(25.125),
+                                BigDecimal.valueOf(16.214),
+                                BigDecimal.valueOf(22.251),
+                                quote1,
+                                quote2),
+
+                        quote1String + quote3String, new FxRateGetResponse(fxAED,
+                                BigDecimal.valueOf(1565.5111),
+                                BigDecimal.valueOf(1755.1511),
+                                BigDecimal.valueOf(1966.2424),
+                                BigDecimal.valueOf(2222.2190),
+                                quote1,
+                                quote3)
+                )
         );
 
     }

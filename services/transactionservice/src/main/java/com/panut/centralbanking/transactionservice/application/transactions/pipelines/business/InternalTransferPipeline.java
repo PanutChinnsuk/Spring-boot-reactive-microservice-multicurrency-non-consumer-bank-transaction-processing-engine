@@ -38,7 +38,6 @@ public class InternalTransferPipeline {
                         "transaction."))
                 .map(response ->
                         response.compact()
-                                .expectedSize(data.getFixedSize())
                 )
                 .doOnNext(a -> log.info("Validated default requirement " +
                         "for accounts info response"))

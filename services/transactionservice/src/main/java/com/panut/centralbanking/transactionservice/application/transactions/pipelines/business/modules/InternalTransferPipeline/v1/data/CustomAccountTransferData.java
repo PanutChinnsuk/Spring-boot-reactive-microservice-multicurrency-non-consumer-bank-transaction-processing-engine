@@ -5,7 +5,6 @@ import com.panut.centralbanking.appcore.exceptions.BusinessException;
 import com.panut.centralbanking.appcore.exceptions.SystemMisused;
 import com.panut.centralbanking.transactionservice.application.ledgeraccount.LedgerCode;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.policies.CustomPerAccountTransferDataPolicy;
-import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.CustomInternalAccountProfitContext;
 import com.panut.centralbanking.transactionservice.core.FxDirection;
 import com.panut.centralbanking.transactionservice.core.TransactionLineDirection;
 import jakarta.annotation.Nullable;
@@ -45,6 +44,7 @@ public class CustomAccountTransferData {
 
     private CustomAccountTransferDataFxContext fxContext;
     private CustomInternalAccountProfitContext profitContext;
+    private CustomAccountAccumulateContext accumulateContext;
 
     private Set<CustomPerAccountTransferDataPolicy> perAccountPolicies;
 
@@ -53,7 +53,8 @@ public class CustomAccountTransferData {
                                      LedgerCode ledgerCode,
                                      TransactionLineDirection direction,
                                      CustomAccountTransferDataFxContext fxContext,
-                                     CustomInternalAccountProfitContext profitContext) {
+                                     CustomInternalAccountProfitContext profitContext,
+                                     CustomAccountAccumulateContext accumulateContext) {
         this.accountId = accountId;
         this.baseAmount = baseAmount;
         this.customConvertedAmount = customConvertedAmount;
@@ -61,13 +62,22 @@ public class CustomAccountTransferData {
         this.direction = direction;
         this.fxContext = fxContext;
         this.profitContext = profitContext;
+        this.accumulateContext = accumulateContext;
+    }
+
+    @JsonIgnore
+    public boolean convertFromAnotherForeign() {
+        if (fxContext == null)
+            return false;
+
+        return fxContext.getTargetFxAccountCurrencyId() != null;
     }
 
     @JsonIgnore
     public CustomAccountTransferData copyFrom(BigDecimal baseAmount) {
         return new CustomAccountTransferData(accountId, baseAmount,
                 null, ledgerCode,
-                direction, fxContext, profitContext);
+                direction, fxContext, profitContext, accumulateContext);
     }
 
     @Nullable
@@ -112,6 +122,14 @@ public class CustomAccountTransferData {
     public CustomAccountTransferData withProfitContext(CustomInternalAccountProfitContext
                                                        profitContext) {
         this.profitContext = profitContext;
+
+        return this;
+    }
+
+    @JsonIgnore
+    public CustomAccountTransferData withAccumelateContext(CustomAccountAccumulateContext
+                                                               accumulateContext) {
+        this.accumulateContext = accumulateContext;
 
         return this;
     }

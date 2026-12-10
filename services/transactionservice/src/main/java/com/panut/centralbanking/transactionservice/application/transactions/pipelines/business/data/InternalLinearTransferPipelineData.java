@@ -29,6 +29,8 @@ public class InternalLinearTransferPipelineData implements AbstractPipelineTrans
     public InternalLinearTransferPipelineData(List<CustomAccountTransferData> customDatas,
                                               Set<CustomTransferDataPolicy> transferPolicies,
                                               List<CustomTransferLedgerPolicy> ledgerPolicies) {
+
+
         this.customDatas = customDatas;
         this.transferPolicies = transferPolicies;
         this.ledgerPolicies = ledgerPolicies == null

@@ -120,7 +120,7 @@ public class PreTransactionRegisterData {
                                             .build();
                                 }).toList();
 
-        log.info("fxRateMultiGetResponse required auto withTransactionMultiFxContext, content size: {}, content direction size: {}",
+        log.info("fxRateMultiGetResponse required auto withTransactionMultiFxContext, direction content size: {}, fx size: {}",
                 directionContents.size(),
                 contents.size());
 

@@ -9,6 +9,7 @@ import com.panut.centralbanking.transactionservice.api.service.account.data.rela
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.*;
 import java.util.function.Function;
@@ -16,6 +17,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 
+@Slf4j
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
@@ -42,6 +44,7 @@ public class GetAccountsInfoForTransactionResponse {
         if (queryResultMap == null)
             throw new SystemMisused("queryResultMap is null, due to calling getMapValue before " +
                     "compact.");
+
 
         return getMapValue(key, queryResultMap);
     }
@@ -240,9 +243,17 @@ public class GetAccountsInfoForTransactionResponse {
                                                              final Map<String, AccountInfoForTransactionQueryResult>
                                                                      accountsInfoQueryResultList) {
         AccountInfoForTransactionQueryResult value = accountsInfoQueryResultList.get(key);
-        if (value == null)
+
+
+        if (value == null) {
+            log.info("Attempting called from {}",
+                    Thread.currentThread().getStackTrace()[3]
+                            .getMethodName());
+
             throw new BusinessException("Account info required for transaction not found from " +
                     "accountsInfoQueryResultList.");
+
+        }
 
         return value;
     }

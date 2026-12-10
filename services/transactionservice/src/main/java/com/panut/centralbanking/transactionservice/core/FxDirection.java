@@ -10,8 +10,7 @@ public enum FxDirection {
 
 
     public boolean isAppliable() {
-        return this != MULTI &&
-                this != NONE;
+        return this != NONE;
     }
 
     public boolean MULTI() {

@@ -3,6 +3,7 @@ package com.panut.centralbanking.transactionservice.application.transactions.pip
 public enum CustomPerAccountFxTransferDataPolicy {
     FOREIGN_PRINCIPAL,
     FOREIGN_BUY_BASE,
+    FOREIGN_FROM_FOREIGN,
     BASE_BUY_FOREIGN;
 
 
@@ -16,5 +17,9 @@ public enum CustomPerAccountFxTransferDataPolicy {
 
     public boolean FOREIGN_PRINCIPAL() {
         return this == FOREIGN_PRINCIPAL;
+    }
+
+    public boolean FOREIGN_FROM_FOREIGN() {
+        return this == FOREIGN_FROM_FOREIGN;
     }
 }

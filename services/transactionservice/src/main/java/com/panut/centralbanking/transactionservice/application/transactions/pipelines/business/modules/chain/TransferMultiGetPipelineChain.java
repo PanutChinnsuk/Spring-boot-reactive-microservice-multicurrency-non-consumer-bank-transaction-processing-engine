@@ -4,8 +4,10 @@ import com.panut.centralbanking.appcore.exceptions.SystemMisused;
 import com.panut.centralbanking.appcurrencycore.CurrencyCode;
 import com.panut.centralbanking.transactionservice.api.service.account.response.GetAccountsInfoForTransactionResponse;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateGetResponse;
+import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateMultiGetExplictedResponse;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateMultiGetResponse;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.v1.data.CustomAccountTransferData;
+import jakarta.annotation.Nullable;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import reactor.core.publisher.Mono;
@@ -20,7 +22,7 @@ import java.util.stream.Collectors;
 @Slf4j
 @Getter
 public class TransferMultiGetPipelineChain {
-    private FxRateMultiGetResponse fxRateMultiGetResponse;
+    private FxRateMultiGetExplictedResponse fxRateMultiGetResponse;
     private Map<String, String> ledgerCodeMap;
     private GetAccountsInfoForTransactionResponse getAccountsInfoForTransactionResponse;
     private Map<String, CustomAccountTransferData> customAccountTransferDataMap;
@@ -30,7 +32,13 @@ public class TransferMultiGetPipelineChain {
 
 
     public FxRateGetResponse getTargetFxRate(final CustomAccountTransferData data) {
+        if (possibleSingleFxRate != null) {
+            log.info("possibleSingleFxRate found due to single size fx rate map");
+            return possibleSingleFxRate;
+        }
+
         String ofAccountId = null;
+
 
         if (data.hasFxContext()) {
             ofAccountId = data.getFxContext().getTargetFxAccountCurrencyId();
@@ -44,12 +52,6 @@ public class TransferMultiGetPipelineChain {
         }
 
 
-        if (possibleSingleFxRate != null) {
-            log.info("possibleSingleFxRate found due to single size fx rate map");
-            return possibleSingleFxRate;
-        }
-
-
 
 
 
@@ -58,17 +60,23 @@ public class TransferMultiGetPipelineChain {
         var accountCurrency = account.getAccountCurrency();
 
 
-
         return getMyFxRate(accountCurrency);
     }
 
-    public FxRateGetResponse getMyFxRate(final CurrencyCode accountCurrency) {
-        var fxRate = fxRateMultiGetResponse.getFxRateMap()
-                .get(accountCurrency);
+    public FxRateGetResponse getMyFxRate(
+            final @Nullable CurrencyCode base,
+            final CurrencyCode accountCurrency) {
 
-        log.info("gets fx rate base of quote currency: {}", accountCurrency);
+
+        var fxRate = fxRateMultiGetResponse.getFxRate(base, accountCurrency);
+
+
 
         return fxRate;
+    }
+
+    public FxRateGetResponse getMyFxRate(final CurrencyCode accountCurrency) {
+        return getMyFxRate(null, accountCurrency);
     }
 
     public boolean hasFxDirection() {
@@ -78,7 +86,7 @@ public class TransferMultiGetPipelineChain {
     }
 
 
-    public Mono<TransferMultiGetPipelineChain> fxRateMultiGetResponse(final FxRateMultiGetResponse fxRateMultiGetResponse) {
+    public Mono<TransferMultiGetPipelineChain> fxRateMultiGetResponse(final FxRateMultiGetExplictedResponse fxRateMultiGetResponse) {
         return Mono.defer(() -> {
             Objects.requireNonNull(fxRateMultiGetResponse.getFxRateMap());
 

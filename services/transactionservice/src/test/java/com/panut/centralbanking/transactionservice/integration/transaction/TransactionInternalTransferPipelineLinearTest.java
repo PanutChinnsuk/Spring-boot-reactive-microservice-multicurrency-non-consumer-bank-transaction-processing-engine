@@ -1,22 +1,21 @@
 package com.panut.centralbanking.transactionservice.integration.transaction;
 
-import com.panut.centralbanking.appcore.integrationtest.SeededDatabase;
 import com.panut.centralbanking.appcurrencycore.CurrencyCode;
 import com.panut.centralbanking.transactionservice.IntegrationDevTest;
 import com.panut.centralbanking.transactionservice.api.service.account.AccountServiceController;
 import com.panut.centralbanking.transactionservice.api.service.account.request.GetAccountsInfoForTransactionRequest;
 import com.panut.centralbanking.transactionservice.api.service.account.response.GetAccountsInfoForTransactionResponse;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.FxRateServiceController;
-import com.panut.centralbanking.transactionservice.api.service.fxRate.request.FxRateGetLatestRequest;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.request.FxRateMultiGetLatestRequest;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateGetResponse;
-import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateMultiGetResponse;
+import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateMultiGetExplictedResponse;
 import com.panut.centralbanking.transactionservice.application.calculations.conversions.FxRateCurrencyConversion;
 import com.panut.centralbanking.transactionservice.application.ledgeraccount.LedgerCode;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.InternalTransferPipeline;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.data.InternalLinearTransferPipelineData;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.policies.CustomTransferDataPolicy;
-import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.CustomInternalAccountProfitContext;
+import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.v1.data.CustomAccountAccumulateContext;
+import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.v1.data.CustomInternalAccountProfitContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.policies.CustomPerAccountFxTransferDataPolicy;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.policies.CustomPerAccountTransferDataPolicy;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.policies.ledger.CustomTransferLedgerPolicy;
@@ -24,7 +23,6 @@ import com.panut.centralbanking.transactionservice.application.transactions.pipe
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.v1.data.CustomAccountTransferData;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.v1.data.CustomAccountTransferDataFxContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.TransactionCreationPipelineResult;
-import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.TransactionMultiFxContext;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.creation.register.data.pre.FxRateData;
 import com.panut.centralbanking.transactionservice.core.FxDirection;
 import com.panut.centralbanking.transactionservice.core.TransactionLineDirection;
@@ -141,6 +139,7 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
                 optionalUniqueIdentityKey,
                 null,
                 null,
+                null,
                 null);
     }
 
@@ -162,6 +161,7 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
                 LedgerCode.COMMON_TRANSFER,
                 direction,
                 optionalUniqueIdentityKey,
+                null,
                 null,
                 null,
                 null);
@@ -306,8 +306,17 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
         String targetToForeignAccountKey = "cont4";
         String targetClearForeignAccountKey = "cont5";
 
+        //fx to fx
+        String toForeignFirst = "cont6";
+        String accumelatedToClearingDebitFirst = "cont8";
+
+        String toForeignSecond = "cont9";
+        String accumelatedToClearingDebitSecond = "cont10";
+
+
 
         List<CustomAccountTransferData> perAccounts = List.of(
+
                 customAccountTransferData(foreign1, foreignAmount1,
                         TransactionLineDirection.DEBIT)
                         .withFxContext(new CustomAccountTransferDataFxContext(
@@ -401,7 +410,71 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
                         )),
                 customAccountTransferData(internal1, BigDecimal.ZERO,
                         TransactionLineDirection.CLEARING_DEBIT,
-                        targetClearForeignAccountKey)
+                        targetClearForeignAccountKey),
+
+
+
+
+                //Fx to Fx chain
+                /// ////////////////////////
+               customAccountTransferData(foreign1, foreignAmount1,
+                        TransactionLineDirection.DEBIT)
+                        .withFxContext(new CustomAccountTransferDataFxContext(
+                                FxDirection.MULTI,
+                                CustomPerAccountFxTransferDataPolicy.FOREIGN_PRINCIPAL
+                        )),
+                customAccountTransferData(foreign2, foreignAmount1,
+                        TransactionLineDirection.CREDIT, toForeignFirst)
+                        .withFxContext(new CustomAccountTransferDataFxContext(
+                                FxDirection.BID,
+                                CustomPerAccountFxTransferDataPolicy.FOREIGN_FROM_FOREIGN,
+                                foreign1
+                        )),
+                customAccountTransferData(internal1, foreignAmount1,
+                        TransactionLineDirection.CREDIT)
+                        .withFxContext(new CustomAccountTransferDataFxContext(
+                                FxDirection.ASK,
+                                CustomPerAccountFxTransferDataPolicy.FOREIGN_BUY_BASE,
+                                foreign1
+                        )),
+
+                customAccountTransferData(internal1, BigDecimal.ZERO,
+                        TransactionLineDirection.CLEARING_DEBIT,
+                        accumelatedToClearingDebitFirst),
+
+                customAccountTransferData(internal2, foreignAmount1,
+                        TransactionLineDirection.CLEARING_CREDIT),
+
+                //second fx to fx
+                /// ////////////////////////
+                customAccountTransferData(foreign2, foreignAmount2,
+                        TransactionLineDirection.DEBIT)
+                        .withFxContext(new CustomAccountTransferDataFxContext(
+                                FxDirection.MULTI,
+                                CustomPerAccountFxTransferDataPolicy.FOREIGN_PRINCIPAL
+                        )),
+                customAccountTransferData(foreign3, foreignAmount2,
+                        TransactionLineDirection.CREDIT, toForeignSecond)
+                        .withFxContext(new CustomAccountTransferDataFxContext(
+                                FxDirection.BID,
+                                CustomPerAccountFxTransferDataPolicy.FOREIGN_FROM_FOREIGN,
+                                foreign1
+                        )),
+                customAccountTransferData(internal1, foreignAmount2,
+                        TransactionLineDirection.CREDIT)
+                        .withFxContext(new CustomAccountTransferDataFxContext(
+                                FxDirection.ASK,
+                                CustomPerAccountFxTransferDataPolicy.FOREIGN_BUY_BASE,
+                                foreign2
+                        )),
+
+                customAccountTransferData(internal1, BigDecimal.ZERO,
+                        TransactionLineDirection.CLEARING_DEBIT,
+                        accumelatedToClearingDebitSecond),
+
+                customAccountTransferData(internal2, foreignAmount2,
+                        TransactionLineDirection.CLEARING_CREDIT)
+
 
         );
 
@@ -409,9 +482,36 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
 
         return new InternalLinearTransferPipelineData(perAccounts,
                 defaultTransferPolicy(),
-                fillDebitPolicyWithContinue(internal2,
-                        fromAccountKey, targetAccountKey, targetClearingAccountKey,
-                        targetToForeignAccountKey, targetClearForeignAccountKey));
+                List.of(
+                        new CustomTransferLedgerPolicy(TransferLedgerPolicyEnum.FILL_CLEARING_DEBIT)
+                                .withAccountId(internal2).order(0),
+
+                        new CustomTransferLedgerPolicy(TransferLedgerPolicyEnum.CONTINUE_TRANSACTION)
+                                .continueTransaction(fromAccountKey,
+                                        targetAccountKey).order(1),
+
+                        new CustomTransferLedgerPolicy(TransferLedgerPolicyEnum.CONTINUE_TRANSACTION)
+                                .continueTransaction(fromAccountKey,
+                                        targetClearingAccountKey).order(2),
+
+                        new CustomTransferLedgerPolicy(TransferLedgerPolicyEnum.CONTINUE_TRANSACTION)
+                                .continueTransaction(fromAccountKey,
+                                        targetToForeignAccountKey).order(3),
+
+                        new CustomTransferLedgerPolicy(TransferLedgerPolicyEnum.CONTINUE_TRANSACTION)
+                                .continueTransaction(targetToForeignAccountKey,
+                                        targetClearForeignAccountKey).order(4),
+
+                        new CustomTransferLedgerPolicy(TransferLedgerPolicyEnum.CONTINUE_TRANSACTION)
+                                .continueTransaction(toForeignFirst,
+                                        accumelatedToClearingDebitFirst).order(5),
+
+                        new CustomTransferLedgerPolicy(TransferLedgerPolicyEnum.CONTINUE_TRANSACTION)
+                                .continueTransaction(toForeignSecond,
+                                        accumelatedToClearingDebitSecond).order(5)
+                )
+
+        );
     }
 
     private InternalLinearTransferPipelineData linearMultiBaseBuyForeign(BigDecimal baseAmount1,
@@ -453,16 +553,14 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
                         TransactionLineDirection.CREDIT)
                         .withFxContext(new CustomAccountTransferDataFxContext(
                                 fxDirection,
-                                CustomPerAccountFxTransferDataPolicy.BASE_BUY_FOREIGN,
-                                base2
+                                CustomPerAccountFxTransferDataPolicy.BASE_BUY_FOREIGN
                         )),
 
                 customAccountTransferData(base3To, baseAmount3,
                         TransactionLineDirection.CREDIT)
                         .withFxContext(new CustomAccountTransferDataFxContext(
                                 fxDirection,
-                                CustomPerAccountFxTransferDataPolicy.BASE_BUY_FOREIGN,
-                                base3
+                                CustomPerAccountFxTransferDataPolicy.BASE_BUY_FOREIGN
                         )),
 
                 customAccountTransferData(internal1, baseAmount1,
@@ -683,7 +781,7 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
 
     }
 
-    private FxRateGetResponse getFirst(Map<CurrencyCode, FxRateGetResponse> map) {
+    private FxRateGetResponse getFirst(Map<String, FxRateGetResponse> map) {
         return map.values().stream().findFirst()
                 .get();
     }
@@ -691,7 +789,7 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
 
     private void withFx(BigDecimal preDefinedConverted,
                         BigDecimal expectedConverted,
-                        FxRateMultiGetResponse fxRateMultiGetResponse,
+                        FxRateMultiGetExplictedResponse fxRateMultiGetResponse,
                         InternalLinearTransferPipelineData data,
                         GetAccountsInfoForTransactionResponse response) {
 
@@ -703,12 +801,14 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
                 .getAccountsInfoForTransaction(any(GetAccountsInfoForTransactionRequest.class));
         doReturn(Mono.just(fxRateMultiGetResponse))
                 .when(fxRateServiceController)
-                .multiGetLatestFxRate(any(FxRateMultiGetLatestRequest.class));
+                .multiGetLatestFxRateExplicted(any(FxRateMultiGetLatestRequest.class));
 
         TransactionCreationPipelineResult result = internalTransferPipeline
                 .customLinearTransfer(data).block();
 
         transactionIds.add(result.getTransactionId());
+
+
 
         Map<String, TransactionLine> transactionLineMap =
                 getTransactionLineMap(result.getTransactionId());
@@ -746,6 +846,8 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
             var trackedDirections = directionContentTestRepository
                     .findByTransactionId(result.getTransactionId()).collectList()
                     .block();
+
+
 
             Assertions.assertNotNull(trackedDirections, "track direction");
             Assertions.assertTrue(!trackedDirections.isEmpty(), "track directions empty");

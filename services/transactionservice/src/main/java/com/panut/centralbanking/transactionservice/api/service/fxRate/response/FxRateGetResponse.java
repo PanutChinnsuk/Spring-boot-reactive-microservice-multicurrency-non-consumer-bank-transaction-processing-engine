@@ -33,9 +33,7 @@ public class FxRateGetResponse {
             case MID -> this.midRate;
             case TREASURY -> this.treasuryRate;
             case NONE -> BigDecimal.ONE;
-            case MULTI -> throw new SystemMisused("FxDirection " + fxDirection +
-                    " is used to define a transaction that contain multiple fx rates only, " +
-                    "which does not relies on a single fxRate data.");
+            case MULTI -> this.askRate;
         };
     }
 
