@@ -25,6 +25,8 @@ public class TransactionServiceWorker extends VersionedUUIDStringEntity {
     @Builder
     public TransactionServiceWorker(WorkerName workerName) {
         this.workerName = workerName;
+
+        setInsert();
     }
 
     public TransactionServiceWorker applyLastWorked() {

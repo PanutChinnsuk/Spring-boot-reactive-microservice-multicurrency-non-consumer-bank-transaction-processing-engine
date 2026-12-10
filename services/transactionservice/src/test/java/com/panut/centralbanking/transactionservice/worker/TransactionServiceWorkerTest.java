@@ -27,11 +27,13 @@ public class TransactionServiceWorkerTest implements IntegrationDevTest {
     @Autowired
     private WorkerISO workerISO;
 
-    private WorkerName workerName = WorkerName.TRANSACTION;
+    private WorkerName tx = WorkerName.TRANSACTION;
+    private WorkerName idem = WorkerName.IDEMPOTENCY;
 
     @BeforeAll
     public void setUp() {
-        workerISO.worker(workerName);
+        workerISO.worker(tx);
+        workerISO.worker(idem);
     }
 
     @Test
@@ -40,11 +42,11 @@ public class TransactionServiceWorkerTest implements IntegrationDevTest {
 
 
         Future<TransactionServiceWorker> c1 = executorService.submit(
-                () -> workerService.initWorker(workerName).block()
+                () -> workerService.initWorker(tx).block()
         );
 
         Future<TransactionServiceWorker> c2 = executorService.submit(
-                () -> workerService.initWorker(workerName).block()
+                () -> workerService.initWorker(tx).block()
         );
 
 
