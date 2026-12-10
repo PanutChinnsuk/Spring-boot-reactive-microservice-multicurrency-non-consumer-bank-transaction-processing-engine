@@ -458,7 +458,7 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
                         .withFxContext(new CustomAccountTransferDataFxContext(
                                 FxDirection.BID,
                                 CustomPerAccountFxTransferDataPolicy.FOREIGN_FROM_FOREIGN,
-                                foreign1
+                                foreign2
                         )),
                 customAccountTransferData(internal1, foreignAmount2,
                         TransactionLineDirection.CREDIT)

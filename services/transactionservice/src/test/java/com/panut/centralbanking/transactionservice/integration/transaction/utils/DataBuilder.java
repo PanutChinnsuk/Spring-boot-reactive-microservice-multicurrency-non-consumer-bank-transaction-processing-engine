@@ -121,12 +121,12 @@ public class DataBuilder {
                                 quote1,
                                 quote2),
 
-                        quote1String + quote3String, new FxRateGetResponse(fxAED,
+                        quote2String + quote3String, new FxRateGetResponse(fxAED,
                                 BigDecimal.valueOf(1565.5111),
                                 BigDecimal.valueOf(1755.1511),
                                 BigDecimal.valueOf(1966.2424),
                                 BigDecimal.valueOf(2222.2190),
-                                quote1,
+                                quote2,
                                 quote3)
                 )
         );

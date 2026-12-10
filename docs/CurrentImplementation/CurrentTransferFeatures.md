@@ -155,7 +155,31 @@ Such as:
 #### 16. Common Case: Foreign to Foreign
 Supports two foreign accounts, both must not be base currency, and must not have the same currency.
 
-![Other Currency Transfer](../../draws/img/transfercase/ForeignToForeign.jpg)
+![Foreign To Foreign Currency Transfer](../../draws/img/transfercase/ForeignToForeign.jpg)
+
+---
+
+#### 17. Common Case: Multi-Leg Many Foreign to Foreign
+Supports multiple foreign currency accounts and one foreign currency account. <br>
+No limit on the number of accounts on many foreign side.
+
+![Foreign To Foreign Currency Transfer](../../draws/img/transfercase/FxToFxMultileg1.jpg)
+
+---
+
+#### 18. Common Case: Multi-Leg Many Foreign to Many Foreign
+Supports multiple foreign currency accounts on both side. <br>
+No limit on the number of accounts on either side.
+
+![Foreign To Foreign Currency Transfer](../../draws/img/transfercase/FxToFxMultileg2.jpg)
+
+---
+
+#### 19. Rare Case: Multi-Leg Nested Chained Many Foreign to Many Foreign
+Supports multiple foreign currency accounts on both side. <br>
+No limit on the number of accounts on either side or on the number of chained accounts.
+
+![Foreign To Foreign Currency Transfer](../../draws/img/transfercase/FxToFxMultileg3.jpg)
 
 ---
 

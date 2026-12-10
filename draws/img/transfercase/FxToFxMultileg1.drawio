@@ -1,0 +1,64 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="-MS9ftbnNWK1Tqi9QfFM">
+    <mxGraphModel dx="933" dy="615" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="-llENBbXHzoBpPI4aPdX-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account THB" vertex="1">
+          <mxGeometry height="60" width="120" x="314" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="-llENBbXHzoBpPI4aPdX-2" edge="1" parent="1" source="-llENBbXHzoBpPI4aPdX-1" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="-llENBbXHzoBpPI4aPdX-3" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="474" y="237" as="sourcePoint" />
+            <mxPoint x="624" y="167" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-llENBbXHzoBpPI4aPdX-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account JPY" vertex="1">
+          <mxGeometry height="60" width="120" x="861" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="-llENBbXHzoBpPI4aPdX-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Internal Accounts (Clearing, Collecting, Tax, Fee)" vertex="1">
+          <mxGeometry height="60" width="205" x="557" y="397" as="geometry" />
+        </mxCell>
+        <mxCell id="-llENBbXHzoBpPI4aPdX-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account AED" vertex="1">
+          <mxGeometry height="60" width="120" x="314" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="-llENBbXHzoBpPI4aPdX-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account CAD" vertex="1">
+          <mxGeometry height="60" width="120" x="314" y="309" as="geometry" />
+        </mxCell>
+        <mxCell id="-llENBbXHzoBpPI4aPdX-7" edge="1" parent="1" source="-llENBbXHzoBpPI4aPdX-5" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="-llENBbXHzoBpPI4aPdX-3" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="535" y="238" as="sourcePoint" />
+            <mxPoint x="825" y="316" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-llENBbXHzoBpPI4aPdX-8" edge="1" parent="1" source="-llENBbXHzoBpPI4aPdX-6" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="-llENBbXHzoBpPI4aPdX-3" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.6755" as="geometry">
+            <mxPoint x="639" y="283" as="sourcePoint" />
+            <mxPoint x="557" y="339" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-llENBbXHzoBpPI4aPdX-9" edge="1" parent="1" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="-llENBbXHzoBpPI4aPdX-4" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.027" as="geometry">
+            <Array as="points">
+              <mxPoint x="449" y="428" />
+            </Array>
+            <mxPoint x="449" y="339" as="sourcePoint" />
+            <mxPoint x="531.42" y="425.34" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-llENBbXHzoBpPI4aPdX-10" edge="1" parent="1" style="endArrow=none;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="473.14" y="427.7" as="sourcePoint" />
+            <mxPoint x="473.14" y="226.3" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-llENBbXHzoBpPI4aPdX-11" edge="1" parent="1" style="endArrow=none;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="501" y="427.77" as="sourcePoint" />
+            <mxPoint x="501" y="117.58000000000001" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
