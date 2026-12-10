@@ -28,9 +28,6 @@ public class AccountOverdraftServiceImpl implements AccountOverdraftService {
                 .amount(data.getAmount())
                 .overdraftedAt(data.getOverdraftedAt()).build())
                 .thenReturn(CommonResult.defaultSuccess())
-                .doOnSuccess(a -> log.info("Successfully overdrafted account."))
-                .onErrorResume(error -> Mono
-                        .just(CommonResult
-                                .defaultFailed(error.getLocalizedMessage())));
+                .doOnSuccess(a -> log.info("Successfully overdrafted account."));
     }
 }

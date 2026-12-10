@@ -9,9 +9,6 @@ public class ListValues {
         if (any == null)
             return false;
 
-        if (any.isEmpty())
-            return false;
-
-        return true;
+        return !any.isEmpty();
     }
 }

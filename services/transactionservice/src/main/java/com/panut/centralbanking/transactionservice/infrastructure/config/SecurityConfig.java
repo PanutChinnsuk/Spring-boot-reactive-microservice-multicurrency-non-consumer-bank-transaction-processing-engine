@@ -1,5 +1,6 @@
 package com.panut.centralbanking.transactionservice.infrastructure.config;
 
+import com.panut.centralbanking.appR2dbccore.autoconfig.IdempotencyAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
@@ -19,4 +20,6 @@ public class SecurityConfig {
                 .logout(logout -> logout.disable())
                 .build();
     }
+
+
 }

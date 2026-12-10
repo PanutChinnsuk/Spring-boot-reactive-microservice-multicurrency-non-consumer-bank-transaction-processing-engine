@@ -1,6 +1,7 @@
 package com.panut.centralbanking.transactionservice.application.idempotency;
 
 
+import com.panut.centralbanking.appR2dbccore.idempotency.IdempotencyHelper;
 import com.panut.centralbanking.appcore.common.response.CommonResult;
 import com.panut.centralbanking.transactionservice.application.worker.WorkerService;
 import com.panut.centralbanking.transactionservice.core.WorkerName;
@@ -25,30 +26,7 @@ public class IdempotencyService {
 
     private WorkerName usingWorker = WorkerName.IDEMPOTENCY;
 
-    private String objectToContent(final Object any) {
-        try {
-            return objectMapper
-                    .writeValueAsString(any);
-        }catch (Exception e) {
-            return """
-                    {
-                        "status" : "Successful Operation"
-                    }
-                    """;
-        }
-    }
 
-    private <T> CommonResult<T> contentToObject(final String json,
-                                   final Class<T> resultObject) {
-        try {
-            var result = objectMapper
-                    .readValue(json, resultObject);
-
-            return new CommonResult<>(result);
-        }catch (Exception e) {
-            return CommonResult.defaultSuccess("Successful Operation.");
-        }
-    }
 
 
     public Mono<Void> setIdempotency(final String idempotencyKey,
@@ -56,7 +34,7 @@ public class IdempotencyService {
         return repository
                 .save(TransactionServiceIdempotency.builder()
                         .idempotencyKey(idempotencyKey)
-                        .content(objectToContent(any))
+                        .content(IdempotencyHelper.objectToContent(any))
                         .build())
                 .then();
     }
@@ -66,7 +44,8 @@ public class IdempotencyService {
                                         final Class<T> resultObject) {
         return repository.findById(idempotencyKey)
                 .map(idem -> {
-                    var response = contentToObject(idem.getContent(),
+                    var response = IdempotencyHelper.
+                            contentToObjectResponse(idem.getContent(),
                             resultObject);
 
                     return response;

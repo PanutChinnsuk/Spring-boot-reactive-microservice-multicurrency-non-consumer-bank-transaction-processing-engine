@@ -1,7 +1,4 @@
-> **DISCLAIMER:** This project was developed after [Monolith Multicurrency Consumer Bank Transaction Processing Engine](https://github.com/PanutChinnsuk/Spring-boot-monolith-multicurrency-consumer-bank-transaction-processing-engine). It builds upon the knowledge and engineering experience gained from the earlier project while taking on the challenge of designing and implementing a substantially different system from the ground up. The newer project adopts a completely new approach to system design, architecture, and implementation, focusing on reactive programming, microservice architecture, non-consumer banking transaction processing, handling larger transaction workloads, and exploring greater scalability through distributed services. Both projects build upon the engineering experience gained from one another while maintaining independently designed and implemented architectures.
-
-
-
+> **Previous Version: [Monolith Multicurrency Consumer Bank Transaction Processing Engine](https://github.com/PanutChinnsuk/Spring-boot-monolith-multicurrency-consumer-bank-transaction-processing-engine)** 
 
 > **Note:** This project is under active development, and its documentation is being progressively written.
 
@@ -33,7 +30,7 @@ Rather than treating financial transactions as simple balance updates, the syste
    - [2.5 Transaction Approval & Execution](docs/FinancialTransactionSystem/ApprovalAndExecution.md)
 3. [Transaction Processing Pipelines](docs/TransactionProcessingPipelines/PIpelinesOverview.md)
    - [3.1 Execution & Ledger Posting Pipelines](docs/TransactionProcessingPipelines/ExecutionLedgerPostingPipeline.md)
-   - [3.2Registration Pipeline](docs/TransactionProcessingPipelines/RegistrationPipeline.md)
+   - [3.2 Registration Pipeline](docs/TransactionProcessingPipelines/RegistrationPipeline.md)
    - [3.3 Validation Pipeline](docs/TransactionProcessingPipelines/ValidationPipeline.md)
    - [3.4 Transaction Creation Pipeline](docs/TransactionProcessingPipelines/TransactionCreationPipeline.md)
    - [3.5 Concurrency Control & Worker Coordination](docs/TransactionProcessingPipelines/ConcurrencyAndWorkers.md)

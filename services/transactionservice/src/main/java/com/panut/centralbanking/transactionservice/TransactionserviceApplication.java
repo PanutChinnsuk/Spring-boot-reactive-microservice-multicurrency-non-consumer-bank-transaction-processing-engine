@@ -1,5 +1,6 @@
 package com.panut.centralbanking.transactionservice;
 
+import com.panut.centralbanking.appR2dbccore.autoconfig.IdempotencyAutoConfiguration;
 import com.panut.centralbanking.appcurrencycore.CurrencyCode;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateGetResponse;
 import com.panut.centralbanking.transactionservice.application.ledgeraccount.LedgerCode;
@@ -39,6 +40,7 @@ public class TransactionserviceApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(TransactionserviceApplication.class, args);
 	}
+
 
 
 	@Bean
