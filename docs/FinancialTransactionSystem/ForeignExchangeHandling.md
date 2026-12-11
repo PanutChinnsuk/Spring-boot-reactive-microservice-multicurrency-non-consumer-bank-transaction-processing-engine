@@ -30,6 +30,16 @@ The converted amount is determined by the applicable exchange rate:
 
 The selected rate type determines which rate is applied during the conversion. The rate selection depends on the transaction's FX direction and the role of the associated transaction line.
 
+## Currency Handling
+
+Foreign exchange transfers involve the conversion and collection of funds across different currencies:
+
+- The source and destination accounts may use different currencies.
+- The transfer amount is expressed in the source account's currency.
+- An applicable FX exchange rate is used to determine the converted amount.
+- The original source amount is collected through the institution's clearing or collecting accounts.
+- The destination receives the converted amount in its respective currency.
+
 ---
 
 > **[To Table of Contents](../../README.md)**
