@@ -1,7 +1,9 @@
 package com.panut.centralbanking.transactionservice;
 
-import com.panut.centralbanking.appR2dbccore.autoconfig.IdempotencyAutoConfiguration;
+
 import com.panut.centralbanking.appcurrencycore.CurrencyCode;
+import com.panut.centralbanking.transactionservice.api.service.account.AccountServiceController;
+import com.panut.centralbanking.transactionservice.api.service.account.request.VerifyAccountsStateRequest;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateGetResponse;
 import com.panut.centralbanking.transactionservice.application.ledgeraccount.LedgerCode;
 import com.panut.centralbanking.transactionservice.application.worker.WorkerService;
@@ -24,6 +26,7 @@ import tools.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;

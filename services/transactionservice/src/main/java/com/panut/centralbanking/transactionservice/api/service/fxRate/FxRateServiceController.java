@@ -10,6 +10,16 @@ import com.panut.centralbanking.transactionservice.api.service.fxRate.request.Fx
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateGetResponse;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateMultiGetExplictedResponse;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateMultiGetResponse;
+import io.github.resilience4j.bulkhead.Bulkhead;
+import io.github.resilience4j.bulkhead.BulkheadRegistry;
+import io.github.resilience4j.circuitbreaker.CircuitBreaker;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
+import io.github.resilience4j.ratelimiter.RateLimiter;
+import io.github.resilience4j.ratelimiter.RateLimiterRegistry;
+import io.github.resilience4j.reactor.circuitbreaker.operator.CircuitBreakerOperator;
+import io.github.resilience4j.reactor.retry.RetryOperator;
+import io.github.resilience4j.retry.Retry;
+import io.github.resilience4j.retry.RetryRegistry;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -18,9 +28,19 @@ import reactor.core.publisher.Mono;
 @Service
 public class FxRateServiceController {
     private final WebClient fxRateServiceWebClient;
+    private final CircuitBreaker circuitBreaker;
+    private final Retry retry;
+    public static final String registryName = "fxRateService";
 
-    public FxRateServiceController(WebClient fxRateServiceWebClient) {
+    public FxRateServiceController(WebClient fxRateServiceWebClient,
+                                   CircuitBreakerRegistry defaultCircuitRegistry,
+                                   RetryRegistry defaultRetryRegistry) {
         this.fxRateServiceWebClient = fxRateServiceWebClient;
+        this.circuitBreaker = defaultCircuitRegistry
+                .circuitBreaker(registryName);
+        this.retry = defaultRetryRegistry
+                .retry(registryName);
+
     }
 
     ParameterizedTypeReference<CommonResult<FxRateGetResponse>> getFxRateResponseType
@@ -43,7 +63,10 @@ public class FxRateServiceController {
                         NotFound.class,
                         LOG_NAME + "getLatestFxRate",
                         getFxRateResponseType)
-                .map(result -> result.getOptionalBody());
+                .map(result -> result.getOptionalBody())
+                .transformDeferred(CircuitBreakerOperator
+                        .of(circuitBreaker))
+                .transformDeferred(RetryOperator.of(retry));
     }
 
     public Mono<FxRateMultiGetResponse> multiGetLatestFxRate(final FxRateMultiGetLatestRequest r) {
@@ -54,7 +77,10 @@ public class FxRateServiceController {
                         NotFound.class,
                         LOG_NAME + "multiGetLatestFxRate",
                         multiGetFxRateResponseType)
-                .map(result -> result.getOptionalBody());
+                .map(result -> result.getOptionalBody())
+                .transformDeferred(CircuitBreakerOperator
+                        .of(circuitBreaker))
+                .transformDeferred(RetryOperator.of(retry));
     }
 
     public Mono<FxRateMultiGetExplictedResponse> multiGetLatestFxRateExplicted(final FxRateMultiGetLatestRequest r) {
@@ -65,7 +91,11 @@ public class FxRateServiceController {
                         NotFound.class,
                         LOG_NAME + "multiGetLatestFxRateExplicted",
                         multiGetFxRateExplictedResponseType)
-                .map(result -> result.getOptionalBody());
+                .map(result -> result.getOptionalBody())
+                .transformDeferred(CircuitBreakerOperator
+                        .of(circuitBreaker))
+                .transformDeferred(RetryOperator.of(retry));
+
     }
 
 
@@ -77,6 +107,9 @@ public class FxRateServiceController {
                         NotFound.class,
                         LOG_NAME + "getLatestFxRate",
                         getFxRateResponseType)
-                .map(result -> result.getOptionalBody());
+                .map(result -> result.getOptionalBody())
+                .transformDeferred(CircuitBreakerOperator
+                        .of(circuitBreaker))
+                .transformDeferred(RetryOperator.of(retry));
     }
 }
