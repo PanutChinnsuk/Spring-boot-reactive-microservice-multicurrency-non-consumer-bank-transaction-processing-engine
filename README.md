@@ -24,7 +24,7 @@ Rather than treating financial transactions as simple balance updates, the syste
 1. [Current Transfer Features](docs/CurrentImplementation/CurrentTransferFeatures.md)
 2. [Financial Transaction System](docs/FinancialTransactionSystem/TransactionSystemOverview.md)
    - [2.1 Transaction Types](docs/FinancialTransactionSystem/TransactionTypes.md)
-   - [2.2 Same-Currency Transfers](docs/FinancialTransactionSystem/SameCurrencyHandling.md)
+   - [2.2 Same Currency Transfers](docs/FinancialTransactionSystem/SameCurrencyHandling.md)
    - [2.3 Foreign Exchange Operations](docs/FinancialTransactionSystem/ForeignExchangeHandling.md)
    - [2.4 Multi-Leg Transaction Processing](docs/FinancialTransactionSystem/MultiLegHandling.md)
    - [2.5 Transaction Approval & Execution](docs/FinancialTransactionSystem/ApprovalAndExecution.md)

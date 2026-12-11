@@ -1,0 +1,28 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="gn-SM5wQziirf49PBfue">
+    <mxGraphModel dx="647" dy="427" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="gzZPUZRG2rryG2n7nP4e-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account A" vertex="1">
+          <mxGeometry height="60" width="120" x="361" y="283" as="geometry" />
+        </mxCell>
+        <mxCell id="gzZPUZRG2rryG2n7nP4e-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Account B" vertex="1">
+          <mxGeometry height="60" width="120" x="596" y="283" as="geometry" />
+        </mxCell>
+        <mxCell id="gzZPUZRG2rryG2n7nP4e-20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Deducted 100" vertex="1">
+          <mxGeometry height="30" width="96" x="373" y="349" as="geometry" />
+        </mxCell>
+        <mxCell id="gzZPUZRG2rryG2n7nP4e-21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Added 100" vertex="1">
+          <mxGeometry height="30" width="96" x="608" y="349" as="geometry" />
+        </mxCell>
+        <mxCell id="gzZPUZRG2rryG2n7nP4e-22" edge="1" parent="1" source="gzZPUZRG2rryG2n7nP4e-1" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="gzZPUZRG2rryG2n7nP4e-5" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="499" y="316" as="sourcePoint" />
+            <mxPoint x="549" y="266" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
