@@ -1,4 +1,4 @@
-package com.panut.centralbanking.transactionservice.infrastructure.config.circultbreaker;
+package com.panut.centralbanking.transactionservice.infrastructure.config.resilience4j;
 
 
 import com.panut.centralbanking.transactionservice.api.service.account.AccountServiceController;
@@ -6,13 +6,8 @@ import com.panut.centralbanking.transactionservice.api.service.fxRate.FxRateServ
 import com.panut.centralbanking.transactionservice.api.service.internalaccount.InternalAccountQueryServiceController;
 import io.github.resilience4j.bulkhead.BulkheadConfig;
 import io.github.resilience4j.bulkhead.BulkheadRegistry;
-import io.github.resilience4j.bulkhead.ThreadPoolBulkheadConfig;
-import io.github.resilience4j.bulkhead.ThreadPoolBulkheadRegistry;
-import io.github.resilience4j.retry.RetryConfig;
-import io.github.resilience4j.retry.RetryRegistry;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.reactive.function.client.ClientResponse;
 
 import java.time.Duration;
 

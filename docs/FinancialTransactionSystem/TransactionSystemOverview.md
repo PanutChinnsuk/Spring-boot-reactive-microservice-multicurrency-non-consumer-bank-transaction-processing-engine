@@ -1,4 +1,4 @@
-# Overview
+# Financial Transaction System
 
 The Ledger System organizes financial transaction records through a hierarchical structure consisting of a Main Transaction and its associated transaction lines. Each line maintains Transfer Data and Ledger Data, representing the operational and accounting aspects of a financial movement, respectively.
 

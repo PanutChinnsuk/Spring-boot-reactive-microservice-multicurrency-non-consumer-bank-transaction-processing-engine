@@ -1,4 +1,4 @@
-package com.panut.centralbanking.transactionservice.infrastructure.config.circultbreaker;
+package com.panut.centralbanking.transactionservice.infrastructure.config.resilience4j;
 
 import com.panut.centralbanking.transactionservice.api.service.account.AccountServiceController;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.FxRateServiceController;
