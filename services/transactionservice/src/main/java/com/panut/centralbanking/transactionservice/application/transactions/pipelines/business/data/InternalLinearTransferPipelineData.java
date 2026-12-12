@@ -1,15 +1,14 @@
 package com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.data;
 
 import com.panut.centralbanking.appcore.exceptions.BusinessException;
+import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.InternalTransferCurrencyPair;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.policies.CustomTransferDataPolicy;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.policies.ledger.CustomTransferLedgerPolicy;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.v1.data.CustomAccountTransferData;
 import lombok.Getter;
 import reactor.core.publisher.Mono;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Getter
@@ -17,6 +16,7 @@ public class InternalLinearTransferPipelineData implements AbstractPipelineTrans
     private final List<CustomAccountTransferData> customDatas;
     private final Set<CustomTransferDataPolicy> transferPolicies;
     private final List<CustomTransferLedgerPolicy> ledgerPolicies;
+    private final List<InternalTransferCurrencyPair> currencyPairs;
 
 
 
@@ -26,9 +26,12 @@ public class InternalLinearTransferPipelineData implements AbstractPipelineTrans
     private final Set<String> ledgerCodes;
 
 
+
+
     public InternalLinearTransferPipelineData(List<CustomAccountTransferData> customDatas,
                                               Set<CustomTransferDataPolicy> transferPolicies,
-                                              List<CustomTransferLedgerPolicy> ledgerPolicies) {
+                                              List<CustomTransferLedgerPolicy> ledgerPolicies,
+                                              List<InternalTransferCurrencyPair> currencyPairs) {
 
 
         this.customDatas = customDatas;
@@ -42,7 +45,9 @@ public class InternalLinearTransferPipelineData implements AbstractPipelineTrans
 
                 )
                 .toList();
-
+        this.currencyPairs = currencyPairs == null
+                ? new ArrayList<>()
+                : currencyPairs;
 
 
         accountIds = customDatas

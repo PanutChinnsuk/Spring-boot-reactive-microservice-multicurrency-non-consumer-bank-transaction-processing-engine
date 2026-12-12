@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class IdempotencyTest implements IntegrationDevTest {
@@ -25,7 +26,8 @@ public class IdempotencyTest implements IntegrationDevTest {
         var randomObject = new FxRateGetResponse("aa", BigDecimal.ONE,
                 BigDecimal.TEN,BigDecimal.ZERO,BigDecimal.TEN,
                 CurrencyCode.AED,
-                CurrencyCode.THB);
+                CurrencyCode.THB,
+                LocalDateTime.now());
 
         var key = UUID.randomUUID().toString();
 

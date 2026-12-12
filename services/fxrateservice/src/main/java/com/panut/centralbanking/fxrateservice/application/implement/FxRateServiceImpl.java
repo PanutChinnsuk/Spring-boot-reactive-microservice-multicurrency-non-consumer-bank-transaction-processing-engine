@@ -18,6 +18,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.function.Function;
@@ -85,10 +86,11 @@ public class FxRateServiceImpl implements FxRateService {
 
     @Override
     public Mono<CommonResult<FxRateMultiGetResponse>> multiGetLatest(final FxRateMultiGetLatestRequest r) {
-        return fxRateQuery
-                .findMultiLatest(r.getBaseCurrencies(),
-                        r.getQuoteCurrencies(),
-                        r.getWithinIds())
+        return Flux.fromIterable(r.getCurrencyPairDataList())
+                .flatMap(data -> {
+                    return fxRateQuery.findLatest(data.getBaseCurrency(),
+                            data.getQuoteCurrency());
+                })
                 .collectList()
                 .map(list -> list.stream()
                         .map(fx -> FxRateGetResponse.toResponse(fx))
@@ -115,10 +117,11 @@ public class FxRateServiceImpl implements FxRateService {
     }
     @Override
     public Mono<CommonResult<FxRateMultiGetExplictedResponse>> multiGetLatestExplicted(final FxRateMultiGetLatestRequest r) {
-        return fxRateQuery
-                .findMultiLatest(r.getBaseCurrencies(),
-                        r.getQuoteCurrencies(),
-                        r.getWithinIds())
+        return Flux.fromIterable(r.getCurrencyPairDataList())
+                .flatMap(data -> {
+                    return fxRateQuery.findLatest(data.getBaseCurrency(),
+                            data.getQuoteCurrency());
+                })
                 .collectList()
                 .map(list -> list.stream()
                         .map(fx -> FxRateGetResponse.toResponse(fx))

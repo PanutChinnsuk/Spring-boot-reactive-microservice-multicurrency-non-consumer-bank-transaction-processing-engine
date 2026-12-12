@@ -5,16 +5,20 @@ import com.panut.centralbanking.appcore.common.response.CommonResult;
 import com.panut.centralbanking.appcore.exceptions.Conflicted;
 import com.panut.centralbanking.appcurrencycore.CurrencyCode;
 import com.panut.centralbanking.fxrateservice.IntegrationDev;
+import com.panut.centralbanking.fxrateservice.api.data.CurrencyPairData;
 import com.panut.centralbanking.fxrateservice.api.request.FxRateCreateRequest;
 import com.panut.centralbanking.fxrateservice.api.request.FxRateGetLatestRequest;
+import com.panut.centralbanking.fxrateservice.api.request.FxRateMultiGetLatestRequest;
 import com.panut.centralbanking.fxrateservice.api.response.FxRateCreatedResponse;
 import com.panut.centralbanking.fxrateservice.api.response.FxRateGetResponse;
 import com.panut.centralbanking.fxrateservice.application.service.FxRateService;
 import com.panut.centralbanking.fxrateservice.infrastructure.repository.FxRateRepository;
+import com.panut.centralbanking.fxrateservice.integration.isolation.FxRateISO;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,6 +30,9 @@ public class FxRateServiceTest implements IntegrationDev {
 
     @Autowired
     private FxRateRepository fxRateRepository;
+
+    @Autowired
+    private FxRateISO iso;
 
 
     private List<String> fxRateIds = new ArrayList<>();
@@ -55,7 +62,6 @@ public class FxRateServiceTest implements IntegrationDev {
 
 
     @Test
-    @Order(1)
     public void shouldGetLatest() {
         FxRateCreateRequest r = fxRateCreateRequest();
 
@@ -76,7 +82,50 @@ public class FxRateServiceTest implements IntegrationDev {
     }
 
     @Test
-    @Order(2)
+    public void shouldGetMultiExplicted() {
+        var fx1 = iso.fxRate(
+                CurrencyCode.ANG,
+                CurrencyCode.THB,
+                LocalDateTime.now().plusDays(1)
+        );
+
+        var fx2 = iso.fxRate(
+                CurrencyCode.CLF,
+                CurrencyCode.USD,
+                LocalDateTime.now().plusDays(3)
+        );
+
+        var result = fxRateService
+                .multiGetLatestExplicted(
+                        new FxRateMultiGetLatestRequest(
+                                List.of(
+                                        new CurrencyPairData(
+                                                fx1.getBaseCurrency(),
+                                                fx1.getQuoteCurrency()
+                                        ),
+                                        new CurrencyPairData(
+                                                fx2.getBaseCurrency(),
+                                                fx2.getQuoteCurrency()
+                                        )
+                                )
+                        )
+                ).block();
+
+        var body = result.getOptionalBody();
+
+        var from1 = body.getFxRateMap()
+                .get(fx1.getBaseCurrency().name() + fx1.getQuoteCurrency().name());
+        var from2 = body.getFxRateMap()
+                .get(fx2.getBaseCurrency().name() + fx2.getQuoteCurrency().name());
+
+        Assertions.assertNotNull(from1);
+        Assertions.assertNotNull(from2);
+
+        Assertions.assertEquals(fx1.getId(), from1.getFxRateId());
+        Assertions.assertEquals(fx2.getId(), from2.getFxRateId());
+    }
+
+    @Test
     public void shouldConflict() {
         FxRateCreateRequest r = fxRateCreateRequest();
 

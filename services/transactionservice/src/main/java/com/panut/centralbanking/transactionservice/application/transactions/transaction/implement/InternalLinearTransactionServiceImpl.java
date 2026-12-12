@@ -22,7 +22,8 @@ public class InternalLinearTransactionServiceImpl implements InternalLinearTrans
         return internalTransferPipeline.customLinearTransfer(
                 new InternalLinearTransferPipelineData(r.getCustomDatas(),
                         r.getTransferPolicies(),
-                        r.getLedgerPolicies())
+                        r.getLedgerPolicies(),
+                        r.getCurrencyPairs())
         );
     }
 }

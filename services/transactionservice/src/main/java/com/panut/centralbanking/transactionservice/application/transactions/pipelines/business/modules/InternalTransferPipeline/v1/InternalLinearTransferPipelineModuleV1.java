@@ -6,6 +6,7 @@ import com.panut.centralbanking.transactionservice.api.service.account.AccountSe
 import com.panut.centralbanking.transactionservice.api.service.account.response.GetAccountsInfoForTransactionResponse;
 import com.panut.centralbanking.transactionservice.api.service.account.response.queryresult.AccountInfoForTransactionQueryResult;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.FxRateServiceController;
+import com.panut.centralbanking.transactionservice.api.service.fxRate.request.CurrencyPairData;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.request.FxRateMultiGetLatestRequest;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateGetResponse;
 import com.panut.centralbanking.transactionservice.application.calculations.conversions.FxRateCurrencyConversion;
@@ -123,12 +124,21 @@ public class InternalLinearTransferPipelineModuleV1 {
                                     pipelineData.requiredFxRate();
                             log.info("CUSTOM TRANSACTION REQUIRED FX RATE? {}", requiredFxRate);
                             if (requiredFxRate) {
-                                Set<CurrencyCode> quoteCurrencies = response.getQuoteCurrencies();
+                                List<CurrencyPairData> currencyPairData = new ArrayList<>();
 
-                                Set<CurrencyCode> baseCurrencies = response.getBaseCurrencies();
+                                pipelineData.getCurrencyPairs().forEach(pair -> {
 
-                                var multiGetRequest = new FxRateMultiGetLatestRequest(baseCurrencies,
-                                        quoteCurrencies);
+                                    var baseCurrency= getAccountsInfoForTransactionResponse
+                                            .getAccount(pair.getBaseAccountId()).getAccountCurrency();
+                                    var quoteQuote = getAccountsInfoForTransactionResponse
+                                            .getAccount(pair.getQuoteAccountId()).getAccountCurrency();
+
+                                    currencyPairData.add(new CurrencyPairData(baseCurrency, quoteQuote));
+
+                                });
+
+
+                                var multiGetRequest = new FxRateMultiGetLatestRequest(currencyPairData);
 
                                 return fxRateServiceController.multiGetLatestFxRateExplicted(
                                                 multiGetRequest)

@@ -4,6 +4,7 @@ import com.panut.centralbanking.appcurrencycore.CurrencyCode;
 import com.panut.centralbanking.transactionservice.api.service.account.AccountServiceController;
 import com.panut.centralbanking.transactionservice.api.service.account.request.GetAccountsInfoForTransactionRequest;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.FxRateServiceController;
+import com.panut.centralbanking.transactionservice.api.service.fxRate.request.CurrencyPairData;
 import com.panut.centralbanking.transactionservice.api.service.fxRate.request.FxRateMultiGetLatestRequest;
 import com.panut.centralbanking.transactionservice.application.ledgeraccount.query.ExpectedLedgerTypes;
 import com.panut.centralbanking.transactionservice.application.ledgeraccount.query.LedgerAccountQuery;
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;
 
 import java.util.Currency;
+import java.util.List;
 import java.util.Set;
 
 @Slf4j
@@ -67,11 +69,17 @@ public class FxToFxTransferPipeline {
 
                     log.info("making sure both account are not equal and not base");
 
+
+
                     var chain = new FxToFxPipelineChain();
                     var explictedFxRateRequest =
                             new FxRateMultiGetLatestRequest(
-                                    Set.of(fromCurrency, CurrencyCode.getBaseCurrency()),
-                                    Set.of(toCurrency, fromCurrency)
+                                    List.of(
+                                            new CurrencyPairData(fromCurrency, toCurrency),
+                                            new CurrencyPairData(CurrencyCode.getBaseCurrency(),
+                                                    fromCurrency)
+                                    )
+
                             );
 
                     return fxRateServiceController.multiGetLatestFxRateExplicted(

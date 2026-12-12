@@ -10,6 +10,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -22,6 +23,7 @@ public class FxRateGetResponse {
     private BigDecimal treasuryRate;
     private CurrencyCode baseCurrency;
     private CurrencyCode quoteCurrency;
+    private LocalDateTime timestamp;
 
 
 

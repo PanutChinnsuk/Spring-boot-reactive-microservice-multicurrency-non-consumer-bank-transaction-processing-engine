@@ -1,29 +1,28 @@
 package com.panut.centralbanking.transactionservice.api.service.fxRate.request;
 
-import com.panut.centralbanking.appcurrencycore.CurrencyCode;
 import jakarta.annotation.Nullable;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
 import java.util.Set;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 public class FxRateMultiGetLatestRequest {
-    private Set<CurrencyCode> baseCurrencies;
-    private Set<CurrencyCode> quoteCurrencies;
+    private List<CurrencyPairData> currencyPairDataList;
 
     @Nullable
     private Set<String> withinIds;
 
-    public FxRateMultiGetLatestRequest(Set<CurrencyCode> baseCurrencies, Set<CurrencyCode> quoteCurrencies) {
-        this.baseCurrencies = baseCurrencies;
-        this.quoteCurrencies = quoteCurrencies;
+    public FxRateMultiGetLatestRequest(final List<CurrencyPairData> currencyPairDataList) {
+        this.currencyPairDataList = currencyPairDataList;
     }
+
+
+
 
 
     public FxRateMultiGetLatestRequest forcedWithinFxRateIds(final Set<String> withinIds) {

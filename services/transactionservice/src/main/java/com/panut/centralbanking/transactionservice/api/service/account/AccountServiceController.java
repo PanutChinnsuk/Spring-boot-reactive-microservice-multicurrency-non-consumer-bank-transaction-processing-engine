@@ -27,7 +27,7 @@ import reactor.core.publisher.Mono;
 @Service
 public class AccountServiceController {
     private final WebClient accountServiceWebClient;
-    private final CircuitBreaker circuitBreaker;
+    private final CircuitBreaker breaker;
     private final Retry retry;
     private final Bulkhead bulkHead;
     private final RateLimiter rateLimiter;
@@ -39,7 +39,7 @@ public class AccountServiceController {
                                     BulkheadRegistry defaultBulkHeadRegistry,
                                     RateLimiterRegistry defaultRateLimiterRegistry) {
         this.accountServiceWebClient = accountServiceWebClient;
-        this.circuitBreaker = defaultCircuitRegistry
+        this.breaker = defaultCircuitRegistry
                 .circuitBreaker(registryName);
         this.retry = defaultRetryRegistry
                 .retry(registryName);
@@ -65,11 +65,11 @@ public class AccountServiceController {
                 LOG_NAME + "verifyAccountStates")
                 .transformDeferred(BulkheadOperator.of(bulkHead))
                 .transformDeferred(RateLimiterOperator.of(rateLimiter))
-                .transformDeferred(CircuitBreakerOperator.of(circuitBreaker))
+                .transformDeferred(CircuitBreakerOperator.of(breaker))
                 .transformDeferred(RetryOperator.of(retry));
     }
 
-
+    
     public Mono<GetAccountsInfoForTransactionResponse> getAccountsInfoForTransaction(
             final GetAccountsInfoForTransactionRequest r) {
         return Retrieves.doRequest(accountServiceWebClient,
@@ -81,7 +81,7 @@ public class AccountServiceController {
                 .map(result -> result.getOptionalBody())
                 .transformDeferred(BulkheadOperator.of(bulkHead))
                 .transformDeferred(RateLimiterOperator.of(rateLimiter))
-                .transformDeferred(CircuitBreakerOperator.of(circuitBreaker))
+                .transformDeferred(CircuitBreakerOperator.of(breaker))
                 .transformDeferred(RetryOperator.of(retry));
     }
 

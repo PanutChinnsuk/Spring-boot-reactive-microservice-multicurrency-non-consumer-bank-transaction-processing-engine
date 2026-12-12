@@ -1,7 +1,8 @@
 package com.panut.centralbanking.transactionservice.application.idempotency;
 
 
-import com.panut.centralbanking.appR2dbccore.idempotency.IdempotencyHelper;
+
+import com.panut.centralbanking.appR2dbccore.idempotency.JsonHelper;
 import com.panut.centralbanking.appcore.common.response.CommonResult;
 import com.panut.centralbanking.transactionservice.application.worker.WorkerService;
 import com.panut.centralbanking.transactionservice.core.WorkerName;
@@ -34,7 +35,7 @@ public class IdempotencyService {
         return repository
                 .save(TransactionServiceIdempotency.builder()
                         .idempotencyKey(idempotencyKey)
-                        .content(IdempotencyHelper.objectToContent(any))
+                        .content(JsonHelper.objectToContent(any))
                         .build())
                 .then();
     }
@@ -44,7 +45,7 @@ public class IdempotencyService {
                                         final Class<T> resultObject) {
         return repository.findById(idempotencyKey)
                 .map(idem -> {
-                    var response = IdempotencyHelper.
+                    var response = JsonHelper.
                             contentToObjectResponse(idem.getContent(),
                             resultObject);
 

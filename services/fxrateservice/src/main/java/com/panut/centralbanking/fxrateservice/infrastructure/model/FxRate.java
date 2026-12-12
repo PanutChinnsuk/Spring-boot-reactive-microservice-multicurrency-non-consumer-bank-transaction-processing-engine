@@ -44,7 +44,8 @@ public class FxRate extends UUIDBasedStringEntity {
                   CurrencyCode quoteCurrency,
                   BigDecimal bidRate,
                   BigDecimal askRate,
-                  BigDecimal treasuryRate) {
+                  BigDecimal treasuryRate,
+                  LocalDateTime timestamp) {
         if (askRate.compareTo(bidRate) <= 0)
             throw new SystemMisused("Ask rate must not be lesser than bid rate.");
 
@@ -56,7 +57,9 @@ public class FxRate extends UUIDBasedStringEntity {
                 baseCurrency.getCurrencyDigits(),
                 RoundingMode.HALF_EVEN);
         this.treasuryRate = treasuryRate;
-        this.timestamp = LocalDateTime.now();
+        this.timestamp = timestamp == null
+                ? LocalDateTime.now()
+                : timestamp;
         setInsert();
     }
 

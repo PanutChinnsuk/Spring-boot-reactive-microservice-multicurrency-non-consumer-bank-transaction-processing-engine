@@ -10,6 +10,7 @@ import com.panut.centralbanking.transactionservice.api.service.fxRate.response.F
 import com.panut.centralbanking.transactionservice.api.service.fxRate.response.FxRateMultiGetResponse;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.*;
 
 
@@ -69,7 +70,8 @@ public class DataBuilder {
                 BigDecimal.valueOf(37.5),
                 BigDecimal.valueOf(40),
                 CurrencyCode.getBaseCurrency(),
-                quouteCurrency);
+                quouteCurrency,
+                LocalDateTime.now());
 
     }
 
@@ -102,7 +104,8 @@ public class DataBuilder {
                                 BigDecimal.valueOf(6.214),
                                 BigDecimal.valueOf(7),
                                 CurrencyCode.getBaseCurrency(),
-                                quote1),
+                                quote1,
+                                LocalDateTime.now()),
                         baseString + quote2String, latestConversion(quote2),
 
                         baseString + quote3String, new FxRateGetResponse(fxAED,
@@ -111,7 +114,8 @@ public class DataBuilder {
                                 BigDecimal.valueOf(175.214),
                                 BigDecimal.valueOf(180.251),
                                 CurrencyCode.getBaseCurrency(),
-                                quote3),
+                                quote3,
+                                LocalDateTime.now()),
 
                         quote1String + quote2String, new FxRateGetResponse(fxAED,
                                 BigDecimal.valueOf(50.25),
@@ -119,7 +123,8 @@ public class DataBuilder {
                                 BigDecimal.valueOf(16.214),
                                 BigDecimal.valueOf(22.251),
                                 quote1,
-                                quote2),
+                                quote2,
+                                LocalDateTime.now()),
 
                         quote2String + quote3String, new FxRateGetResponse(fxAED,
                                 BigDecimal.valueOf(1565.5111),
@@ -127,7 +132,8 @@ public class DataBuilder {
                                 BigDecimal.valueOf(1966.2424),
                                 BigDecimal.valueOf(2222.2190),
                                 quote2,
-                                quote3)
+                                quote3,
+                                LocalDateTime.now())
                 )
         );
 
@@ -146,7 +152,8 @@ public class DataBuilder {
                                 BigDecimal.valueOf(24.525),
                                 BigDecimal.valueOf(25.231),
                                 base1,
-                                quote1),
+                                quote1,
+                                LocalDateTime.now()),
                         base2.name() + quote2.name(), new FxRateGetResponse(
                                 fxCAD,
                                 BigDecimal.valueOf(1.22),
@@ -154,7 +161,8 @@ public class DataBuilder {
                                 BigDecimal.valueOf(1.29),
                                 BigDecimal.valueOf(1.32),
                                 base2,
-                                quote2)
+                                quote2,
+                                LocalDateTime.now())
                 )
 
         );

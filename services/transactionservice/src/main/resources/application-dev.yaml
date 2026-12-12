@@ -1,6 +1,11 @@
 server:
   port: 8006
-  version: 0
+
+
+service-caching:
+  enabled: true
+  expiry-hours: 1
+  version: 1
 
 spring:
 

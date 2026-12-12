@@ -189,7 +189,7 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
 
         return new InternalLinearTransferPipelineData(perAccounts,
                 defaultTransferPolicy(),
-                null);
+                null, null);
     }
 
     private InternalLinearTransferPipelineData linearBaseBuyForeignWithConvertedAmount(BigDecimal baseAmount,
@@ -213,7 +213,7 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
 
         return new InternalLinearTransferPipelineData(perAccounts,
                 defaultTransferPolicy(),
-                null);
+                null, null);
     }
 
     private InternalLinearTransferPipelineData linearBaseBuyForeign(BigDecimal baseAmount,
@@ -244,7 +244,7 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
 
         return new InternalLinearTransferPipelineData(perAccounts,
                 defaultTransferPolicy(),
-                null);
+                null, null);
     }
 
     private InternalLinearTransferPipelineData linearForeignBuyBase(BigDecimal foreignAmount,
@@ -283,7 +283,7 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
 
         return new InternalLinearTransferPipelineData(perAccounts,
                 defaultTransferPolicy(),
-                fillDebitPolicy(internal2));
+                fillDebitPolicy(internal2), null);
     }
 
 
@@ -509,7 +509,7 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
                         new CustomTransferLedgerPolicy(TransferLedgerPolicyEnum.CONTINUE_TRANSACTION)
                                 .continueTransaction(toForeignSecond,
                                         accumelatedToClearingDebitSecond).order(5)
-                )
+                ), null
 
         );
     }
@@ -595,7 +595,7 @@ public class TransactionInternalTransferPipelineLinearTest implements Integratio
 
         return new InternalLinearTransferPipelineData(perAccounts,
                 defaultTransferPolicy(),
-                null);
+                null, null);
     }
 
 

@@ -3,11 +3,10 @@ package com.panut.centralbanking.appR2dbccore.idempotency;
 
 
 import com.panut.centralbanking.appcore.common.response.CommonResult;
-import reactor.core.publisher.Mono;
 import tools.jackson.databind.ObjectMapper;
 
 
-public class IdempotencyHelper {
+public class JsonHelper {
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
 

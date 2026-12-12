@@ -1,5 +1,6 @@
 package com.panut.centralbanking.transactionservice.api.request;
 
+import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.InternalTransferCurrencyPair;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.policies.CustomTransferDataPolicy;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.policies.ledger.CustomTransferLedgerPolicy;
 import com.panut.centralbanking.transactionservice.application.transactions.pipelines.business.modules.InternalTransferPipeline.v1.data.CustomAccountTransferData;
@@ -23,4 +24,6 @@ public class InternalLinearTransferRequest {
     private Set<CustomTransferDataPolicy> transferPolicies;
 
     private List<@Valid CustomTransferLedgerPolicy> ledgerPolicies;
+
+    private List<@Valid InternalTransferCurrencyPair> currencyPairs;
 }
